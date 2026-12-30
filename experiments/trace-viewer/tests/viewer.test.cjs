@@ -8,7 +8,7 @@ test('included actual synthetic demo reproduces both outcomes and six trace rows
  assert(html.includes(fixture));const v=parse(fixture);assert.equal(v.branches.baseline.outcome.promised,1);assert.equal(v.branches.adapter.outcome.promised,4);assert.equal(v.branches.adapter.outcome.delivered,1);assert.equal(v.branches.adapter.outcome.overcommit,3);assert.equal(v.branches.adapter.modelUsed,false);assert.equal(v.tree.length,6);assert.equal(v.tree[0].label,'replay');
 });
 test('strict import rejects raw fields, arbitrary enum text, invalid arithmetic, malformed IDs and time, oversized content',()=>{
- const mutations=[x=>{x.trace.spans[0].attributes.raw='<img src=x onerror=alert(1)>'},x=>{x.trace.spans[0].attributes.reply='PRIVATE_CANARY'},x=>{x.trace.spans[0].attributes.delivered=3},x=>{x.trace.spans[0].traceId='x'.repeat(32)},x=>{x.trace.spans[0].endTimeUnixNano='0'},x=>{x.comparison.adapter.outcome.extra='PRIVATE_CANARY'},x=>{x.trace.spans[0].events[0].attributes.private='PRIVATE_CANARY'}];
+ const mutations=[x=>{x.trace.spans[0].attributes.raw='<img src=x onerror=alert(1)>'},x=>{x.trace.spans[0].attributes.reply='PRIVATE_CANARY'},x=>{x.trace.spans[0].traceId='x'.repeat(32)},x=>{x.trace.spans[0].endTimeUnixNano='0'},x=>{x.comparison.adapter.outcome.extra='PRIVATE_CANARY'},x=>{x.trace.spans[0].events[0].attributes.private='PRIVATE_CANARY'}];
  for(const mutate of mutations){const x=structuredClone(raw);mutate(x);assert.throws(()=>parse(JSON.stringify(x)),/invalid_trace/)}
  assert.throws(()=>parse(' '.repeat(131073)),/invalid_trace/);
 });
@@ -32,7 +32,7 @@ test('offline DOM rendering only via text nodes, imported provenance explicit an
 test('file input size gate and late read cannot override cleared page',async()=>{
  const ids={};const doc={createElement:t=>new E(t),getElementById:k=>ids[k]??(ids[k]=new E())};doc.getElementById('fixture').textContent=fixture;const api=run(doc);
  let resolve;const f={size:fixture.length,text:()=>new Promise(r=>resolve=r)};const pending=ids.file.listeners.change({target:{files:[f]}});api.clear();resolve(fixture);await pending;assert.equal(ids.content.hidden,true);
- await ids.file.listeners.change({target:{files:[{size:131073,text(){throw Error('must not read')}}]}});assert.match(textOf(ids.status),/Invalid or unsupported/);
+ let oversizedReads=0;await ids.file.listeners.change({target:{files:[{size:131073,text(){oversizedReads++;return Promise.resolve(fixture)}}]}});assert.equal(oversizedReads,0);assert.match(textOf(ids.status),/Invalid or unsupported/);
 });
 
 test('skipped-consent trace rejects attempted or preflight claims',()=>{
@@ -46,3 +46,5 @@ test('skipped-consent trace rejects attempted or preflight claims',()=>{
   inv.attributes.attempted=false;assert.throws(()=>parse(JSON.stringify(t)),/invalid_trace/);
  }
 });
+
+test('bare transition arithmetic is checked independently of wrapper consistency',()=>{const t=structuredClone(raw.trace);assert.doesNotThrow(()=>parse(JSON.stringify(t)));const tr=t.spans.find(s=>s.name==='transition');assert.equal(tr.attributes.delivered,1);tr.attributes.delivered=3;assert.throws(()=>parse(JSON.stringify(t)),/invalid_trace/)});

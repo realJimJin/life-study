@@ -1,0 +1,12 @@
+{
+  "name": "life-study-spatial",
+  "version": "0.6.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "commonjs",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs && node --test tests/*.test.cjs"
+  }
+}

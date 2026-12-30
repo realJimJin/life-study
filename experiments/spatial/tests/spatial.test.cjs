@@ -29,3 +29,16 @@ test('shared shader varyings explicitly agree in mediump precision; state labels
  assert.equal(html.split(varying).length-1,2);assert(html.includes('after dawn events, before action'));assert(html.includes('End of day 30, after final action.'));
  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,2);for(const s of scripts)new vm.Script(s[1]);
 });
+
+test('focused buttons accept mapped navigation; keyboard blur releases only its own input',()=>{
+ const emitter=(tagName,key)=>({tagName,dataset:{key},handlers:new Map(),addEventListener(name,fn){this.handlers.set(name,fn)},setPointerCapture(){},fire(name,event={}){this.handlers.get(name)?.({target:this,preventDefault(){},...event})}});
+ const forward=emitter('BUTTON','forward'),right=emitter('BUTTON','right'),reset=emitter('BUTTON'),input=emitter('INPUT'),select=emitter('SELECT'),window=emitter(),document=emitter();document.hidden=false;document.querySelectorAll=()=>[forward,right];
+ const start=html.indexOf('const keys=new Set()'),end=html.indexOf('let pose=',start),handlerStart=html.indexOf('const mapping='),handlerEnd=html.indexOf("canvas.addEventListener('pointerdown'",handlerStart);assert(start>=0&&end>start&&handlerStart>=0&&handlerEnd>handlerStart);
+ const ctx={window,document};vm.runInNewContext(html.slice(start,end)+html.slice(handlerStart,handlerEnd)+';globalThis.checkHeld=held;',ctx);const active=ctx.checkHeld;
+ let prevented=false;window.fire('keydown',{target:reset,key:'w',preventDefault(){prevented=true}});assert(prevented);assert(active('forward'));window.fire('keyup',{target:reset,key:'w'});assert(!active('forward'));
+ window.fire('keydown',{target:input,key:'w'});window.fire('keydown',{target:select,key:'w'});assert(!active('forward'));
+ forward.fire('keydown',{key:' '});assert(active('forward'));forward.fire('blur');right.fire('keyup',{key:' '});window.fire('keyup',{target:right,key:' '});assert(!active('forward'));
+ forward.fire('pointerdown',{pointerId:1});forward.fire('keydown',{key:'Enter'});assert(active('forward'));forward.fire('blur');assert(active('forward'));forward.fire('pointerup');assert(!active('forward'));
+ forward.fire('keydown',{key:'Enter'});forward.fire('keyup',{key:'w'});assert(active('forward'));forward.fire('keyup',{key:'Enter'});assert(!active('forward'));
+ forward.fire('pointerdown',{pointerId:2});window.fire('keydown',{target:reset,key:'d'});right.fire('keydown',{key:' '});window.fire('blur');assert(!active('forward')&&!active('sideRight')&&!active('right'));
+});

@@ -13,7 +13,7 @@ Coverage assumes each accepted Saturday covers one request. The rotation's examp
 ## Boundaries
 **No AI prediction. No forecasts or recommendations.** This is a static, fictional prototype, not a validated world model or a system that judges a person's worth or makes a decision for them. Responses and outcomes are editable assumptions, not a claim about how a person, demographic group, or community will behave. There is no probability or best-move ranking. The simulation does not know whether an actual person would react as shown.
 
-No personal data is requested, collected, stored, transmitted or sent to an external API. Edits remain in tab memory and reset on refresh. Please use fictional, non-identifying content. No analytics or telemetry.
+No personal data is requested, collected, stored, transmitted or sent to an external API. Edits remain in tab memory. The app initializes the defaults on refresh and requests autocomplete be disabled on every editable field. Browser restoration settings or extensions are outside the app’s control. Use Reset scenario before leaving a shared device. Please use fictional, non-identifying content. No analytics or telemetry.
 
 ## Roadmap
 - Improve accessibility and keyboard-first interaction; expand fictional scenarios and replay tools.

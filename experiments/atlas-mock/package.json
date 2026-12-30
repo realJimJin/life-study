@@ -1,0 +1,13 @@
+{
+  "name": "life-study-atlas-mock",
+  "version": "0.6.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "commonjs",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "render": "node render.cjs",
+    "test": "node render.cjs && node --test tests/*.test.cjs",
+    "demo": "node render.cjs && node demo.cjs"
+  }
+}

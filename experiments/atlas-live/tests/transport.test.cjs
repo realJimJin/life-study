@@ -23,6 +23,7 @@ function transport(mode='success'){
    if(mode==='unknown_post')throw Error('PRIVATE_CANARY');
    if(mode==='bad_metadata')return send(201,{...complete,metadata:{task:'atlasChisel'}});
    if(mode==='bad_camera')return send(201,{...complete,response:{frames:[{imageAsset:{assetId:output},camera:{...target,intrinsics:{...target.intrinsics,width:959}}}]}});
+   if(mode==='invalid_id')return send(201,{...complete,id:'op_../PRIVATE_CANARY'});
    if(mode==='wrong_project')return send(201,{...complete,name:name.replace(assetPlan.projectId,'project_other')});
    if(mode==='terminal_failure')return send(201,{...pending,done:true,error:{message:'PRIVATE_CANARY'}});
    if(mode==='forever'||mode==='pending_success'||mode==='id_mismatch')return send(201,pending);
@@ -46,7 +47,7 @@ test('exact approval and quote expiry/cap fail before journal reservation or tra
 test('mock contract: exact fixed routes, accepted ID and strict image/camera resolution, no credentials/raw data',()=>withRoot(async r=>{
  const t=transport('pending_success'),x=await run(r,t);assert.equal(x.status,'success');assert.equal(x.fixture,true);assert.equal(x.realAtlasCalled,false);assert.equal(x.chargedCredits,0);
  assert.deepEqual(t.calls.map(c=>[c.method,c.route]),[['GET','/api/v2/assets/'+rgb.id],['GET','/api/v2/assets/'+depth.id],['POST','/api/v2/tasks:atlasGenerate'],['GET','/api/v2/operations/'+op],['GET','/api/v2/assets/'+output]]);
- assert.deepEqual(JSON.parse(t.calls[2].body),p.body);assert.match(t.calls[2].idempotency,/^[a-f0-9]{64}$/);assert.equal(journal(r,'accepted.json').operationId,op);assert.equal(journal(r,'terminal.json').status,'success');assert(!JSON.stringify([x,journal(r,'reserved.json'),journal(r,'accepted.json'),journal(r,'terminal.json')]).includes('PRIVATE_CANARY'));
+ assert.deepEqual(JSON.parse(t.calls[2].body),p.body);assert.match(t.calls[2].idempotency,/^[a-f0-9]{64}$/);assert.deepEqual(journal(r,'received.json'),{operationId:op,verification:'unverified'});assert.equal(journal(r,'accepted.json').operationId,op);assert.equal(journal(r,'terminal.json').status,'success');assert(!JSON.stringify([x,journal(r,'reserved.json'),journal(r,'accepted.json'),journal(r,'terminal.json')]).includes('PRIVATE_CANARY'));
  assert.equal((await run(r,t)).status,'already_reserved');assert.equal(t.calls.length,5)
 }));
 test('wrong input prevents POST; wrong camera/grid/asset output fail closed after reservation, ID retained when accepted',async()=>{
@@ -118,3 +119,37 @@ test('production HTTPS mock refuses redirects; timeout, transport error and byte
   });
  }
 });
+
+test('mismatched project keeps separate unverified receipt, invalid ID never recorded or exposed',async()=>{
+ for(const mode of ['wrong_project','invalid_id'])await withRoot(async r=>{
+  const t=transport(mode),x=await run(r,t);assert.equal(x.status,'invalid_response');assert.equal(x.accepted,false);
+  const dir=path.join(r,crypto.createHash('sha256').update(assetPlan.projectId).digest('hex'));
+  assert(!fs.existsSync(path.join(dir,'accepted.json')));
+  if(mode==='wrong_project'){assert.deepEqual(journal(r,'received.json'),{operationId:op,verification:'unverified'});assert.deepEqual(x.recovery,{receivedOperationId:op,verification:'unverified',journalDurable:true})}
+  else{assert(!fs.existsSync(path.join(dir,'received.json')));assert(!Object.hasOwn(x,'recovery'))}
+  assert(!JSON.stringify(x).includes('PRIVATE_CANARY'));assert.equal(t.calls.filter(c=>c.method==='POST').length,1);assert.equal(t.calls.length,3);
+  assert.equal((await run(r,t)).status,'already_reserved');assert.equal(t.calls.length,3)
+ })
+});
+test('accepted record write fails after durable unverified receipt; no acceptance or repeat POST',()=>withRoot(async r=>{
+ const t=transport(),originalOpen=fs.openSync,originalWrite=fs.writeFileSync;let acceptFd,faulted=false;
+ fs.openSync=function(file,...args){const fd=originalOpen.call(fs,file,...args);if(typeof file==='string'&&file.endsWith('/accepted.json'))acceptFd=fd;return fd};
+ fs.writeFileSync=function(file,...args){if(file===acceptFd&&!faulted){faulted=true;const e=new Error('PRIVATE_CANARY');e.code='EIO';throw e}return originalWrite.call(fs,file,...args)};
+ let x;try{x=await run(r,t)}finally{fs.openSync=originalOpen;fs.writeFileSync=originalWrite}
+ assert(faulted);assert.equal(x.status,'journal_unavailable');assert.equal(x.accepted,false);assert.deepEqual(x.recovery,{receivedOperationId:op,verification:'unverified',journalDurable:true});
+ assert.deepEqual(journal(r,'received.json'),{operationId:op,verification:'unverified'});const dir=path.join(r,crypto.createHash('sha256').update(assetPlan.projectId).digest('hex'));assert.equal(fs.readFileSync(path.join(dir,'accepted.json'),'utf8'),'');assert.equal(journal(r,'terminal.json').status,'journal_unavailable');assert(!JSON.stringify(x).includes('PRIVATE_CANARY'));
+ assert.equal(t.calls.length,3);assert.equal((await run(r,t)).status,'already_reserved');assert.equal(t.calls.length,3)
+}));
+test('receipt cannot be durably synced: preserve ID only as unverified private result; no acceptance',()=>withRoot(async r=>{
+ const t=transport(),originalOpen=fs.openSync,originalSync=fs.fsyncSync;let receiptFd,faulted=false;
+ fs.openSync=function(file,...args){const fd=originalOpen.call(fs,file,...args);if(typeof file==='string'&&file.endsWith('/received.json'))receiptFd=fd;return fd};
+ fs.fsyncSync=function(fd){if(fd===receiptFd&&!faulted){faulted=true;const e=new Error('PRIVATE_CANARY');e.code='EIO';throw e}return originalSync.call(fs,fd)};
+ let x;try{x=await run(r,t)}finally{fs.openSync=originalOpen;fs.fsyncSync=originalSync}
+ assert(faulted);assert.equal(x.status,'journal_unavailable');assert.equal(x.accepted,false);assert.deepEqual(x.recovery,{receivedOperationId:op,verification:'unverified',journalDurable:false});
+ const dir=path.join(r,crypto.createHash('sha256').update(assetPlan.projectId).digest('hex'));assert(!fs.existsSync(path.join(dir,'accepted.json')));
+ assert(!JSON.stringify(x).includes('PRIVATE_CANARY'));assert.equal(t.calls.length,3);assert.equal((await run(r,t)).status,'already_reserved');assert.equal(t.calls.length,3)
+}));
+test('journal creation failure occurs before requests and never invents recovery evidence',()=>withRoot(async r=>{
+ const t=transport(),notDir=path.join(r,'not-directory');fs.writeFileSync(notDir,'fixture');
+ const x=await run(r,t,{journalRoot:notDir});assert.equal(x.status,'journal_unavailable');assert(!Object.hasOwn(x,'recovery'));assert.equal(x.realAtlasCalled,false);assert.equal(t.calls.length,0)
+}));

@@ -71,6 +71,7 @@ class ProjectJournal{
  reserve(p,q,idempotency){
   atomicRecord(this.#dir,'reserved.json',{schema:'atlas-single-operation-v1',task:TASK,projectHash:sha(p.assetPlan.projectId),requestHash:p.requestHash,approvedCredits:q.approvedCredits,hardCeilingCredits:q.hardCeilingCredits,quoteExpiresAtMs:q.expiresAtMs,keyProjectBindingOperatorAttested:q.keyProjectBindingConfirmed,idempotency});
  }
+ recordReceived(id){check(opId(id),'invalid_response');atomicRecord(this.#dir,'received.json',{operationId:id,verification:'unverified'})}
  accept(id){check(opId(id),'invalid_response');atomicRecord(this.#dir,'accepted.json',{operationId:id})}
  finish(status){check(CODES.includes(status),'provider_failure');atomicRecord(this.#dir,'terminal.json',{status})}
 }
@@ -128,7 +129,7 @@ function terminal(raw){
  check(raw.response&&Array.isArray(raw.response.frames)&&raw.response.frames.length===1,'invalid_response');return true;
 }
 async function execute(p,q,journal,transport,clock=Date.now,pollWait=()=>Promise.resolve()){
- let reserved=false,accepted=false,attempted=false,charged='unknown',status='provider_failure';
+ let reserved=false,accepted=false,attempted=false,charged='unknown',status='provider_failure',receivedId,receivedDurable=false;
  const safeResult=(s,extra={})=>freeze({status:s,requestHash:p.requestHash,task:TASK,chargedCredits:charged,transportAttempted:attempted,...extra});
  const call=async(method,route,body,idempotency,expect)=>{try{attempted=true;return response(await transport(method,route,body,idempotency),expect)}catch(e){if(e instanceof SafeError)throw e;fail('transport_error')}};
  try{
@@ -139,6 +140,9 @@ async function execute(p,q,journal,transport,clock=Date.now,pollWait=()=>Promise
   assetMetadata(await call('GET',PREFIX+'/assets/'+depthAssetId,undefined,undefined,200),depthAssetId,fixture.depthBytes,'depth');
   check(clock()<q.expiresAtMs,'quote_expired');
   const raw=await call('POST',PREFIX+'/tasks:'+TASK,JSON.stringify(p.body),idem,201);
+  // A valid short ID can identify an operation even when project binding or
+  // durable acceptance fails. Never treat this separate evidence as acceptance.
+  if(raw&&opId(raw.id)){receivedId=raw.id;journal.recordReceived(receivedId);receivedDurable=true}
   const id=operationId(raw,project);journal.accept(id);accepted=true;
   let current=raw;for(let n=0;!terminal(current)&&n<3;n++){
    await pollWait();current=await call('GET',PREFIX+'/operations/'+id,undefined,undefined,200);operationId(current,project,id);
@@ -148,7 +152,7 @@ async function execute(p,q,journal,transport,clock=Date.now,pollWait=()=>Promise
   check(cameraMatches(f.camera,p.body.targetCameras[0]),'camera_mismatch');
   assetMetadata(await call('GET',PREFIX+'/assets/'+f.imageAsset.assetId,undefined,undefined,200),f.imageAsset.assetId,null,'output');
   status='success';journal.finish(status);return safeResult(status,{accepted:true,validatedImage:true});
- }catch(e){status=e instanceof SafeError?e.code:'provider_failure';if(reserved){try{journal.finish(status)}catch{/* reservation remains forever, fail closed */}}return safeResult(status,{accepted})}
+ }catch(e){status=e instanceof SafeError?e.code:'provider_failure';if(reserved){try{journal.finish(status)}catch{/* reservation remains forever, fail closed */}}return safeResult(status,{accepted,...(receivedId&&!accepted?{recovery:{receivedOperationId:receivedId,verification:'unverified',journalDurable:receivedDurable}}:{})})}
 }
 // Default local-only. Production route is unreachable until separately supplied explicit operator attestation/consent and key.
 // Do not invoke from CI or public browser. No asset-upload implementation.

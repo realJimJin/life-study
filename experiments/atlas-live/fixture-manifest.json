@@ -1,0 +1,36 @@
+{
+  "schema": "synthetic-rgbd-v1",
+  "fictional": true,
+  "camera": {
+    "extrinsics": {
+      "position": [
+        0,
+        1.75,
+        3
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "coordinateSystem": "rub"
+    },
+    "intrinsics": {
+      "fx": 650,
+      "fy": 650,
+      "cx": 480,
+      "cy": 360,
+      "width": 960,
+      "height": 720
+    }
+  },
+  "zMin": 3.0556328296661377,
+  "zMax": 26.943004608154297,
+  "validPixels": 475134,
+  "noSurfacePixels": 216066,
+  "rgbSha256": "5335ecd02f503808bc22944bde8587e0cecefabb18f4ad349e563c839baaa6c9",
+  "depthSha256": "7af2d9a7f6b61916d2b75d05f48b8f646cd39d6ff6eb91b577c1a136bc395ded",
+  "rgbBytes": 7191,
+  "depthBytes": 13145
+}

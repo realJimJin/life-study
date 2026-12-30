@@ -1,0 +1,201 @@
+{
+  "demo": "scripted_fixture_only",
+  "comparison": {
+    "fictional": true,
+    "baseline": {
+      "choice": {
+        "move": "B",
+        "rationale": "within_availability"
+      },
+      "outcome": {
+        "promised": 1,
+        "delivered": 1,
+        "backup": 2,
+        "unmet": 1,
+        "timePromised": 2,
+        "timeDelivered": 2,
+        "overcommit": 0,
+        "availableRemaining": 0,
+        "reply": "pushback"
+      }
+    },
+    "adapter": {
+      "status": "ok",
+      "provider": "transport_fixture",
+      "modelUsed": false,
+      "preflight": true,
+      "attempted": true,
+      "choice": {
+        "move": "A",
+        "rationale": "coverage_priority"
+      },
+      "outcome": {
+        "promised": 4,
+        "delivered": 1,
+        "backup": 2,
+        "unmet": 1,
+        "timePromised": 8,
+        "timeDelivered": 2,
+        "overcommit": 3,
+        "availableRemaining": 0,
+        "reply": "pushback"
+      }
+    }
+  },
+  "trace": {
+    "resource": {
+      "service.name": "life-study-unified",
+      "service.version": "0.4.0"
+    },
+    "scope": {
+      "name": "life-study.unified",
+      "version": "0.4.0"
+    },
+    "spans": [
+      {
+        "name": "transition",
+        "traceId": "64280268c35f00ed4501efc4bfe36873",
+        "spanId": "43139e72ecad5753",
+        "parentSpanId": "7c63970d06396d8b",
+        "status": 1,
+        "startTimeUnixNano": "1798668802977561432",
+        "endTimeUnixNano": "1798668802977998964",
+        "attributes": {
+          "promised": 1,
+          "delivered": 1,
+          "backup": 2,
+          "unmet": 1,
+          "timePromised": 2,
+          "timeDelivered": 2,
+          "overcommit": 0,
+          "availableRemaining": 0,
+          "reply": "pushback",
+          "realWorld": false
+        },
+        "events": [
+          {
+            "name": "simulated",
+            "timeUnixNano": "1798668802977902668",
+            "attributes": {
+              "realWorld": false
+            }
+          }
+        ]
+      },
+      {
+        "name": "decision",
+        "traceId": "64280268c35f00ed4501efc4bfe36873",
+        "spanId": "7c63970d06396d8b",
+        "parentSpanId": "81e8ef73d19d9adb",
+        "status": 1,
+        "startTimeUnixNano": "1798668802976125562",
+        "endTimeUnixNano": "1798668802978824571",
+        "attributes": {
+          "mode": "baseline",
+          "status": "ok",
+          "modelUsed": false,
+          "move": "B",
+          "rationale": "within_availability"
+        },
+        "events": [
+          {
+            "name": "selected",
+            "timeUnixNano": "1798668802977216932",
+            "attributes": {
+              "move": "B"
+            }
+          }
+        ]
+      },
+      {
+        "name": "invocation",
+        "traceId": "64280268c35f00ed4501efc4bfe36873",
+        "spanId": "4acf2202185d01cb",
+        "parentSpanId": "fce59aa6b7068f4e",
+        "status": 1,
+        "startTimeUnixNano": "1798668802978921398",
+        "endTimeUnixNano": "1798668802980989133",
+        "attributes": {
+          "status": "ok",
+          "provider": "transport_fixture",
+          "modelUsed": false,
+          "preflight": true,
+          "attempted": true
+        },
+        "events": []
+      },
+      {
+        "name": "transition",
+        "traceId": "64280268c35f00ed4501efc4bfe36873",
+        "spanId": "e2af0b602a317fa1",
+        "parentSpanId": "fce59aa6b7068f4e",
+        "status": 1,
+        "startTimeUnixNano": "1798668802981069214",
+        "endTimeUnixNano": "1798668802981333263",
+        "attributes": {
+          "promised": 4,
+          "delivered": 1,
+          "backup": 2,
+          "unmet": 1,
+          "timePromised": 8,
+          "timeDelivered": 2,
+          "overcommit": 3,
+          "availableRemaining": 0,
+          "reply": "pushback",
+          "realWorld": false
+        },
+        "events": [
+          {
+            "name": "simulated",
+            "timeUnixNano": "1798668802981167462",
+            "attributes": {
+              "realWorld": false
+            }
+          }
+        ]
+      },
+      {
+        "name": "decision",
+        "traceId": "64280268c35f00ed4501efc4bfe36873",
+        "spanId": "fce59aa6b7068f4e",
+        "parentSpanId": "81e8ef73d19d9adb",
+        "status": 1,
+        "startTimeUnixNano": "1798668802978852934",
+        "endTimeUnixNano": "1798668802981367625",
+        "attributes": {
+          "mode": "adapter",
+          "status": "ok",
+          "modelUsed": false,
+          "move": "A",
+          "rationale": "coverage_priority"
+        },
+        "events": [
+          {
+            "name": "selected",
+            "timeUnixNano": "1798668802981053430",
+            "attributes": {
+              "move": "A"
+            }
+          }
+        ]
+      },
+      {
+        "name": "replay",
+        "traceId": "64280268c35f00ed4501efc4bfe36873",
+        "spanId": "81e8ef73d19d9adb",
+        "status": 1,
+        "startTimeUnixNano": "1798668802974088894",
+        "endTimeUnixNano": "1798668802981509148",
+        "attributes": {
+          "schema": "fictional-world-v1",
+          "fictional": true,
+          "requests": 4,
+          "available": 1,
+          "hoursPerRequest": 2,
+          "institution": "rotation"
+        },
+        "events": []
+      }
+    ]
+  }
+}

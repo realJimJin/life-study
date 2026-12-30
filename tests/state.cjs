@@ -57,5 +57,41 @@ click('reset');assert.equal(run('state.c.hours'),2);assert.equal(run('state.c.re
 assert.equal(doc.getElementById('comparison').children.length,3);
 // Exhaustively exercise all finite default conditions.
 assert.equal(run(`(()=>{let checks=0;for(let available=0;available<=5;available++)for(let requests=1;requests<=5;requests++)for(let hours=1;hours<=10;hours++)for(const institution of Object.keys(INSTITUTIONS))for(const response of ['supportive','resistant'])for(const move of MOVES){let c={available,requests,hours,institution},o=calculate(move,c,response);assert(o.accepted>=0&&o.other>=0&&o.uncovered>=0);assert.equal(o.accepted+o.other+o.uncovered,requests);assert.equal(o.time,o.accepted*hours);assert.equal(o.outside,Math.max(0,o.accepted-available));checks++}return checks})()`),5400);
-assert(!/<script[^>]+src=|<link[^>]+href=|\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|\binnerHTML\s*=/i.test(html),'External resources, storage, raw HTML insertion');
-console.log('PASS: replay, selection, branch assumptions, custom moves, institution coverage, constraints, reset; 5,400 exhaustive model cases; no external resources/storage.');
+// This is a conservative standalone-source guard, not an HTML parser or a
+// substitute for the optional real-browser request interception test.
+function assertOfflineMarkup(markup) {
+ assert(!/<script[^>]+src=|<link[^>]+href=|\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|\binnerHTML\s*=/i.test(markup),'External resources, storage, raw HTML insertion');
+ // A single self-contained page needs no resource URLs, even relative ones.
+ // Cover passive loads from HTML/SVG attributes, CSS imports and image URLs.
+ assert(!/(?:\s|\/)(?:src|srcset|href|xlink:href|poster|data|background|srcdoc)\s*=/i.test(markup)&&
+  !/\burl\s*\(|@import\b|(?:-webkit-)?image-set\s*\(/i.test(markup)&&
+  !/<meta\b[^>]*\bhttp-equiv\s*=\s*(?:["']\s*)?refresh\b/i.test(markup),
+  'External resources, storage, raw HTML insertion');
+}
+assertOfflineMarkup(html);
+for(const injected of [
+ '<img src="https://example.invalid/test.png">',
+ '<img SRC = //example.invalid/test.png>',
+ '<img/src=https://example.invalid/test.png>',
+ '<source srcset="https://example.invalid/a.png 1x">',
+ '<video poster="https://example.invalid/poster.png"></video>',
+ '<svg><image xlink:href="https://example.invalid/a.svg"/></svg>',
+ '<object data="https://example.invalid/embed"></object>',
+ '<style>.fixture{background:url("https://example.invalid/test.png")}</style>',
+ '<style>@import "https://example.invalid/font.css";</style>',
+ `<div style="background-image:image-set('https://example.invalid/test.png' 1x)"></div>`
+])assert.throws(()=>assertOfflineMarkup(html+injected),/External resources/);
+// Exercise the smoke test's error path with a mocked browser only. This does
+// not claim to run Chromium or to verify actual browser layout.
+async function assertBrowserCleanup() {
+ const smoke=fs.readFileSync(path.resolve(__dirname,'browser-smoke.cjs'),'utf8');
+ let closed=0;const mockedProcess={env:{},exitCode:0},reported=[];
+ const page={on(){},async route(){},async goto(){},locator(){return {async innerText(){return 'intentional failed assertion'}}}};
+ const browser={async newPage(){return page},async close(){closed++}};
+ const mockRequire=id=>id==='playwright'?{chromium:{async launch(){return browser}}}:require(id);
+ await vm.runInNewContext(smoke,{require:mockRequire,__dirname,process:mockedProcess,console:{error:e=>reported.push(e),log(){}}});
+ assert.equal(closed,1,'Browser must close after an assertion fails');
+ assert.equal(mockedProcess.exitCode,1);assert.equal(reported.length,1);
+}
+assertBrowserCleanup().then(()=>console.log('PASS: replay, selection, branch assumptions, custom moves, institution coverage, constraints, reset; 5,400 exhaustive model cases; standalone resource/storage guard; mocked browser cleanup on failure.'))
+ .catch(e=>{console.error(e);process.exitCode=1});

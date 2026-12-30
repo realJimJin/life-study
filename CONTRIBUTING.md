@@ -18,7 +18,7 @@ Run the dependency-free state tests with Node:
 node tests/state.cjs
 ```
 
-The tests execute the actual page script with a lightweight DOM stub. The GitHub Actions state-test job runs that command. A green state test does not establish browser layout or accessibility.
+The tests execute the actual page script with a lightweight DOM stub, reject passive HTML/CSS resource fixtures with a conservative standalone-source guard, and mock a failing browser assertion to verify cleanup. This mock does not launch Chromium. The GitHub Actions state-test job runs that command. A green state test does not establish browser layout or accessibility.
 
 For the existing optional browser smoke test, install Playwright in a disposable test environment using an approved version and have a compatible Chromium executable available. Run from the repository root:
 

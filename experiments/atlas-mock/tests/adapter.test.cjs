@@ -27,13 +27,13 @@ test('one accepted logical submission, stable idempotency, no retry or charged c
  const snapshot=a.snapshot();assert.equal(run(a).status,'already_submitted');assert.deepEqual(a.snapshot(),snapshot);assert.equal(a.stats().postCount,1);const b=new MockAtlasAdapter();run(b);assert.equal(a.snapshot().reservation.idempotency,b.snapshot().reservation.idempotency);
 });
 test('synchronous/async terminal failures and malformed envelope retain accepted ID; no replacement task',()=>{
- for(const scenario of ['terminal_failure','pending_failure','malformed_terminal','path_asset','id_mismatch','pending_forever']){
-  const a=new MockAtlasAdapter(scenario),r=run(a);assert.notEqual(r.status,'success');assert.equal(a.snapshot().operationId,'op_mock_atlas_generate_001');assert.equal(a.stats().postCount,1);assert(a.stats().pollCount<=4);assert.equal(run(a).status,'already_submitted');assert.equal(a.stats().postCount,1);
+ for(const [scenario,expected] of [['terminal_failure','provider_failure'],['pending_failure','provider_failure'],['malformed_terminal','bad_response'],['path_asset','bad_response'],['id_mismatch','bad_response'],['pending_forever','timeout']]){
+  const a=new MockAtlasAdapter(scenario),r=run(a);assert.equal(r.status,expected);assert.equal(a.snapshot().terminal,expected);assert.equal(a.snapshot().operationId,'op_mock_atlas_generate_001');assert.equal(a.stats().postCount,1);assert(a.stats().pollCount<=4);assert.equal(run(a).status,'already_submitted');assert.equal(a.stats().postCount,1);
  }
 });
 test('payment, auth, rate, conflict, transport, timeout, size and invalid JSON stop after one reservation without raw provider leakage',()=>{
- const scenarios=['payment_required','rate_limited','auth_failed','conflict','transport_error','timeout','oversize','bad_response'];
- for(const scenario of scenarios){const a=new MockAtlasAdapter(scenario),r=run(a);assert.notEqual(r.status,'success');assert.equal(a.snapshot().reservedMockCredits,700);assert.equal(a.snapshot().operationId,null);assert.equal(a.stats().postCount,1);assert.equal(a.stats().pollCount,0);assert.equal(run(a).status,'already_submitted');assert(!JSON.stringify([r,a.snapshot(),a.stats()]).includes('PRIVATE_CANARY'))}
+ const scenarios=[['payment_required','payment_required'],['rate_limited','rate_limited'],['auth_failed','auth_failed'],['conflict','conflict'],['transport_error','transport_error'],['timeout','timeout'],['oversize','bad_response'],['bad_response','bad_response']];
+ for(const [scenario,expected] of scenarios){const a=new MockAtlasAdapter(scenario),r=run(a);assert.equal(r.status,expected);assert.equal(a.snapshot().terminal,expected);assert.equal(a.snapshot().reservedMockCredits,700);assert.equal(a.snapshot().operationId,null);assert.equal(a.stats().postCount,1);assert.equal(a.stats().pollCount,0);assert.equal(run(a).status,'already_submitted');assert(!JSON.stringify([r,a.snapshot(),a.stats()]).includes('PRIVATE_CANARY'))}
 });
 test('mock response strips signed URL, raw prompt/request IDs and all runtime network routes',()=>{
  const http=require('node:http'),https=require('node:https'),net=require('node:net');const old=[global.fetch,http.request,https.request,net.connect,net.createConnection];let attempts=0;const deny=()=>{attempts++;throw Error('network forbidden')};

@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const here=n=>path.join(__dirname,n);
+const template=fs.readFileSync(here('template.html'),'utf8'),geo=fs.readFileSync(here('spatial.cjs'),'utf8');
+const generated=execFileSync(process.execPath,[here('../society/demo.cjs')],{encoding:'utf8',timeout:10000,maxBuffer:2*1024*1024});
+const sample=JSON.parse(generated);
+if(sample.schema!=='fictional-society-v1'||sample.fictional!==true||!Array.isArray(sample.scenarios)||sample.scenarios[0]?.id!=='current_gates'||sample.scenarios[0].trajectories?.length!==2||!sample.scenarios[0].trajectories.every(t=>t.report.day===30&&t.report.history.length===30))throw Error('fixture_build_failed');
+const html=template.replace('__GEOMETRY__',geo).replace('__FIXTURE__',JSON.stringify(sample).replace(/</g,'\\u003c'));
+if(html.includes('__GEOMETRY__')||html.includes('__FIXTURE__'))throw Error('fixture_build_failed');
+fs.mkdirSync(here('dist'),{recursive:true});fs.writeFileSync(here('dist/index.html'),html);fs.writeFileSync(here('sample.json'),generated);

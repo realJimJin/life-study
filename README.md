@@ -15,6 +15,10 @@ Coverage assumes each accepted Saturday covers one request. The rotation's examp
 
 No personal data is requested, collected, stored, transmitted or sent to an external API. Edits remain in tab memory and reset on refresh. Please use fictional, non-identifying content. No analytics or telemetry.
 
+## Optional decision audit experiment
+
+[OpenTelemetry decision audit](experiments/otel-audit/README.md) uses the real OpenTelemetry JavaScript SDK to record synthetic decisions and transitions in memory. It is separate from the default standalone page; no model is called, and no trace is sent to a remote collector. Run its independent tests after installing pinned dependencies.
+
 ## Roadmap
 - Improve accessibility and keyboard-first interaction; expand fictional scenarios and replay tools.
 - Separate the model and renderer into independently tested modules.

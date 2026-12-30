@@ -1,0 +1,20 @@
+{
+  "name": "life-study-audit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local OpenTelemetry decision audit experiment. No network at runtime.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "demo": "node demo.cjs"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/sdk-trace": "2.12.2",
+    "@opentelemetry/resources": "2.12.2"
+  },
+  "license": "AGPL-3.0-only"
+}

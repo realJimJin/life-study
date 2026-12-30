@@ -93,3 +93,5 @@ test('production HTTP route is fully mocked: fixed loopback, no redirect/credent
   assert.equal(sockets,0);
  }finally{http.request=orig;net.connect=netOrig}
 });
+
+test('offer_one requires available capacity for every priority rationale',async()=>{for(const rationaleCode of ['coverage_priority','autonomy_priority']){const choice={actionCode:'offer_one',rationaleCode};const {adapter}=fixture(()=>output(choice));const empty={...start,freeDays:0};assert.equal((await adapter.choose(empty,consent)).status,'invalid_response');assert.equal((await compare(adapter,empty,{reaction:'supportive'},consent)).adapter.status,'invalid_response');const valid=await compare(adapter,start,{reaction:'supportive'},consent);assert.equal(valid.adapter.status,'ok');assert.equal(valid.adapter.outcome.promised,1)}});

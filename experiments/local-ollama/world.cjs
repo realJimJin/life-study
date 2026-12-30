@@ -33,6 +33,7 @@ function observeStart(raw){
 function validateChoice(raw,start){
  const c=observeStart(start),r=ownData(raw,['actionCode','rationaleCode'],'invalid_response');
  const actionCode=enumOf(r.actionCode,ACTIONS,'invalid_response'),rationaleCode=enumOf(r.rationaleCode,RATIONALES,'invalid_response');
+ if(actionCode==='offer_one'&&c.freeDays===0)reject('invalid_response');
  if(rationaleCode==='within_availability'&&!(actionCode==='offer_one'&&c.freeDays>0))reject('invalid_response');
  if(rationaleCode==='no_availability'&&!(actionCode==='decline_recurring'&&c.freeDays===0))reject('invalid_response');
  return freeze({actionCode,rationaleCode});

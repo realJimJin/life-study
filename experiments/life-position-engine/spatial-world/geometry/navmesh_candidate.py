@@ -2,6 +2,7 @@
 import math
 from collections import Counter,deque
 CELL=.25; N=16; Y=6; X0=Z0=-2.; FLOOR=0.; CONF=180
+MAX_RAY_STEPS=2048; MAX_TOTAL_RAY_STEPS=20_000_000
 def ray(f,u,v):
     fx,fy,cx,cy=f['K']; a,b,c=(u-cx)/fx,-(v-cy)/fy,-1.
     x,y,z,w=f['q']; t=(2*(y*c-z*b),2*(z*a-x*c),2*(x*b-y*a))
@@ -23,17 +24,24 @@ def candidate(frames):
         if any(type(x) is not int or not 0<=x<=255 for r in c for x in r):raise ValueError('confidence must be uint8')
         total+=len(d)*W
     if total>200000:raise ValueError('explicit reviewed downsample required; no silent truncation')
-    free,floor,occupied=Counter(),Counter(),set()
+    free,floor,occupied=Counter(),Counter(),set();work=0
     for f in frames:
         voxels,floors=set(),set();o=f['p']
         for v,row in enumerate(f['d']):
             for u,d in enumerate(row):
                 if not math.isfinite(d) or not .1<=d<=12 or f['c'][v][u]<CONF:continue
-                r=ray(f,u,v);p=tuple(a+b*d for a,b in zip(o,r));col=column(p)
+                r=ray(f,u,v)
+                length=d*math.hypot(*r)
+                if not math.isfinite(length) or length>MAX_RAY_STEPS*(CELL/4):raise ValueError('ray work budget exceeded')
+                steps=math.ceil(length/(CELL/4))
+                if steps>MAX_RAY_STEPS or work+steps>MAX_TOTAL_RAY_STEPS:raise ValueError('ray work budget exceeded')
+                work+=steps
+                p=tuple(a+b*d for a,b in zip(o,r))
+                if not all(math.isfinite(q) for q in p):raise ValueError('invalid ray endpoint')
+                col=column(p)
                 if col is not None:
                     if abs(p[1]-FLOOR)<=.06:floors.add(col)
                     elif FLOOR+.06<p[1]<=FLOOR+Y*CELL:occupied.add(col)
-                length=d*math.sqrt(sum(x*x for x in r));steps=math.ceil(length/(CELL/4))
                 for i in range(steps):
                     if (1-i/steps)*length<.08:continue
                     q=voxel(tuple(a+b*d*i/steps for a,b in zip(o,r)))

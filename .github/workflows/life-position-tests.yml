@@ -1,15 +1,7 @@
 name: Life position tests
 on:
   push:
-    paths:
-      - "experiments/life-position-engine/**"
-      - "experiments/outputs/life-position-guarded-*/**"
-      - ".github/workflows/life-position-tests.yml"
   pull_request:
-    paths:
-      - "experiments/life-position-engine/**"
-      - "experiments/outputs/life-position-guarded-*/**"
-      - ".github/workflows/life-position-tests.yml"
 permissions:
   contents: read
 jobs:

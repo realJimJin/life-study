@@ -1,4 +1,5 @@
 import math,unittest
+from unittest.mock import patch
 from navmesh_candidate import candidate,route,ray
 def hit_box(o,r):
     t0,t1=0.,math.inf
@@ -35,4 +36,10 @@ class CandidateTest(unittest.TestCase):
         g=candidate([fixture(-.15,box=True),fixture(.15,box=True)])
         self.assertTrue(g['occupied']);self.assertTrue(g['supported']-g['candidate'])
         for x,z in g['candidate']:self.assertTrue(all((x+i,z+j) in g['supported'] for i in (-1,0,1) for j in (-1,0,1)))
+    def test_per_ray_work_cap(self):
+        f=fixture(0);f['K']=(1e-300,1e-300,*f['K'][2:])
+        with self.assertRaisesRegex(ValueError,'ray work budget'):candidate([f])
+    def test_total_work_cap(self):
+        with patch('navmesh_candidate.MAX_TOTAL_RAY_STEPS',1):
+            with self.assertRaisesRegex(ValueError,'ray work budget'):candidate([fixture(0)])
 if __name__=='__main__':unittest.main()

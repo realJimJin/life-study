@@ -3,7 +3,8 @@ const {createHash}=require('node:crypto');
 const {types}=require('node:util');
 const fs=require('node:fs');
 const path=require('node:path');
-const manifest=require('./assets/manifest.json');
+// The checked-in manifest, not generated output, is the fixture authority.
+const manifest=require('./fixture-manifest.json');
 const TASK='atlasGenerate',BASE='https://api.atlas.worldlabs.ai/api/v2',LIMIT=5000,MAX_RESPONSE=256*1024;
 const TEMPLATE='A fictional unoccupied neighborhood street with simple low-rise library and home buildings, daylight, no people, no readable text.';
 const PLAN='plan_mock_atlas_generate_v1';
@@ -27,9 +28,25 @@ function makeBody(){
  const target=JSON.parse(JSON.stringify(cam));target.extrinsics.position[0]+=.5;
  return freeze({contextFrames:[{imageAsset:{assetId:'asset_mock_rgb'},depth:{logDepthAsset:{assetId:'asset_mock_depth'},zMin:manifest.zMin,zMax:manifest.zMax},camera:cam}],targetCameras:[target],prompt:TEMPLATE,enhancePrompt:false,returnDepth:false,purgeContentOnOperationCompletion:true});
 }
-function verifyLocalAssets(){
+const typedArray=Object.getPrototypeOf(Uint8Array.prototype);
+const byteLength=Object.getOwnPropertyDescriptor(typedArray,'byteLength').get;
+const backingBuffer=Object.getOwnPropertyDescriptor(typedArray,'buffer').get;
+function verifyBuffer(value,expectedBytes,expectedHash){
+ // Exact real Buffer bytes only: reject proxies, subclasses, shared backing and
+ // added own properties before hashing. Do not invoke caller accessors.
+ check(value!==null&&typeof value==='object'&&!types.isProxy(value)&&types.isUint8Array(value)&&Buffer.isBuffer(value)&&Object.getPrototypeOf(value)===Buffer.prototype);
+ check(byteLength.call(value)===expectedBytes&&!types.isSharedArrayBuffer(backingBuffer.call(value)));
+ check(Reflect.ownKeys(value).length===expectedBytes&&digest(value)===expectedHash,'bad_plan');
+}
+function verifyLocalAssets(renderedBuffers){
+ // Legacy adapter clients use generated files. An explicitly provided pair
+ // must validate in memory; invalid input never falls back to disk.
  const asset=n=>fs.readFileSync(path.join(__dirname,'assets',n));
- check(digest(asset('rgb.png'))===manifest.rgbSha256&&digest(asset('log-depth.png'))===manifest.depthSha256,'bad_plan');
+ const pair=renderedBuffers===undefined
+  ? {rgbPng:asset('rgb.png'),depthPng:asset('log-depth.png')}
+  : exact(renderedBuffers,['rgbPng','depthPng']);
+ verifyBuffer(pair.rgbPng,manifest.rgbBytes,manifest.rgbSha256);
+ verifyBuffer(pair.depthPng,manifest.depthBytes,manifest.depthSha256);
 }
 const BODY=makeBody(),REQUEST_HASH=hash({task:TASK,body:BODY,assetDigests:[manifest.rgbSha256,manifest.depthSha256]});
 function makeFixtureQuote(credits,issuedAtMs=0,expiresAtMs=60000){
@@ -98,8 +115,8 @@ function makeMockTransport(scenario){
  });
 }
 class MockAtlasAdapter{
- #transport;#journal=new Journal();
- constructor(scenario='success'){this.#transport=makeMockTransport(scenario)}
+ #transport;#journal=new Journal();#renderedBuffers;
+ constructor(scenario='success',renderedBuffers){this.#transport=makeMockTransport(scenario);this.#renderedBuffers=renderedBuffers}
  snapshot(){return this.#journal.snapshot()}
  stats(){return this.#transport.stats()}
  execute(raw){
@@ -108,7 +125,7 @@ class MockAtlasAdapter{
    check(a.enabled===true,'not_enabled');check(int(a.approvedQuoteCredits,1,LIMIT)&&int(a.hardCeilingCredits,1,LIMIT)&&int(a.nowMs,0,Number.MAX_SAFE_INTEGER));
    const q=quotePlan(a.quote,a.nowMs);
    check(a.approvedQuoteCredits===q.credits,'bad_plan');check(q.credits<=a.hardCeilingCredits,'budget_stop');
-   verifyLocalAssets();
+   verifyLocalAssets(this.#renderedBuffers);
    const idempotency=hash([PLAN,TASK,REQUEST_HASH]);this.#journal.reserve(q,idempotency,a.hardCeilingCredits,a.approvedQuoteCredits);
    const request=(method,route,body,idempotency)=>{let r;try{r=this.#transport.request(method,route,body,idempotency)}catch(e){throw new AtlasError(e instanceof AtlasError&&e.code==='timeout'?'timeout':'transport_error')}status(r.httpStatus);return parse(r.body)};
    const accepted=request('POST',BASE+'/tasks:'+TASK,BODY,idempotency);

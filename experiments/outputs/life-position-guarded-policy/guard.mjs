@@ -13,6 +13,9 @@ export function guard(c,suggestion,prior=null){
  if(actual&&hardSatisfied(actual,c.goals)){choice=actual;reason='model_legal_and_feasible';source='actual_model'}
  else if(eligible.length){choice=eligible[0];reason=!actual?'invalid_or_missing_model_choice':'model_hard_goal_violation';source='deterministic_fallback'}
  else{reason='no_feasible_line';source='blocked_no_commit'}
- const replan=prior?{priorCase:prior.id,priorLineId:prior.guarded.lineId,previousProposalInvalidated:true,changedAssumption:c.change,priorLineStillLegal:byId.has(prior.guarded.lineId),priorLineStillFeasible:byId.has(prior.guarded.lineId)&&hardSatisfied(byId.get(prior.guarded.lineId),c.goals)}:null;
+ const priorLineId=prior?.guarded.lineId??null;
+ const priorSequence=priorLineId?.split('/').slice(2).join('/');
+ const sameSequence=priorSequence?all.find(l=>[l.initialMove,...l.steps.map(s=>s.action)].join('/')===priorSequence):null;
+ const replan=prior?{priorCase:prior.id,priorLineId,previousProposalInvalidated:true,changedAssumption:c.change,priorLineStillLegal:!!sameSequence,priorLineStillFeasible:!!sameSequence&&hardSatisfied(sameSequence,c.goals)}:null;
  ck(!choice||hardSatisfied(choice,c.goals),'unsafe commit');return {source,reason,lineId:choice?.lineId??null,metrics:choice?.metrics??null,feasible:!!choice,optimal:!!choice&&compare(choice,eligible[0],c.priority)===0,considered:all.length,feasibleCount:eligible.length,replan};
 }

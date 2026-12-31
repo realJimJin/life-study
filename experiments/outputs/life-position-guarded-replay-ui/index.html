@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life Study | recorded guarded replay</title><style>
 :root{color-scheme:light;--ink:#222;--paper:#fcfaf5;--sub:#57554e;--line:#d4d0c6;--bad:#8a2727;--good:#245d3a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,serif}main{max-width:900px;margin:auto;padding:32px 20px 50px}h1,h2,h3{line-height:1.15}h1{font-size:2.5rem;margin-bottom:.4em}h2{font-size:1.3rem;margin-top:2rem}p{margin:.5em 0}small,.muted{color:var(--sub)}.summary{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:18px 0}button,select{font:inherit;padding:9px 14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;min-height:44px}button:focus,select:focus{outline:3px solid #426e8d;outline-offset:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.plan{border-top:1px solid var(--line);padding:10px 0}.bad{color:var(--bad)}.good{color:var(--good)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 5px}th{font-weight:normal;color:var(--sub)}dd{margin-left:0}details{margin-top:1.5rem}code{overflow-wrap:anywhere;font-size:.75rem}ol{padding-left:1.5rem}.actions{columns:2}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.callout{border-left:3px solid var(--line);padding-left:12px}@media(max-width:560px){main{padding:18px 14px}h1{font-size:2rem}.grid{grid-template-columns:1fr;gap:0}.actions{columns:1}}
-</style></head><body><main><small>LIFE STUDY / RECORDED FICTIONAL RESEARCH REPLAY</small><h1>Should the model's suggestion stand?</h1><p>Eight recorded decisions in four fictional before-and-after pairs. The model selects a legal plan; a deterministic verifier checks the user's hard constraints before proposing it.</p><p class="muted">Recorded offline inference, not live AI. These are conditional scenarios, not predictions or real-world commitments.</p><div class="summary" id="summary"></div><div class="controls"><label for="case">Scenario</label><select id="case"></select><button id="back" type="button">Previous</button><button id="next" type="button">Next</button></div><section id="detail" aria-live="polite"></section><details><summary>Recorded provenance and replay limitations</summary><p>Source hashes and the exact synthetic data permit deterministic replay of the guard and candidate metrics. They do not independently prove that a historical model execution occurred; that requires the original private evidence. No raw model output or local paths are included.</p><div id="provenance"></div></details></main><script id="data" type="application/json">{
+</style></head><body><main><small>LIFE STUDY / RECORDED FICTIONAL RESEARCH REPLAY</small><h1>Should the model's suggestion stand?</h1><p>Eight recorded decisions in four fictional before-and-after pairs. The model selects a legal plan; a deterministic verifier checks the user's hard constraints before proposing it.</p><p class="muted">Recorded offline inference, not live AI. These are conditional scenarios, not predictions or real-world commitments. Prior action-sequence legality and feasibility are corrected deterministic post-run replay; original model outputs remain unchanged.</p><div class="summary" id="summary"></div><div class="controls"><label for="case">Scenario</label><select id="case"></select><button id="back" type="button">Previous</button><button id="next" type="button">Next</button></div><section id="detail" aria-live="polite"></section><details><summary>Recorded provenance and replay limitations</summary><p>Source hashes and the exact synthetic data permit deterministic replay of the guard and candidate metrics. They do not independently prove that a historical model execution occurred; that requires the original private evidence. No raw model output or local paths are included.</p><div id="provenance"></div></details></main><script id="data" type="application/json">{
   "record": {
     "schema": "life-position-guarded-recorded-replay-v1",
     "fictional": true,
@@ -16,7 +16,8 @@
       "engineSha256": "a2792b4117b03d06c5e67508e8d3c5e4695a6554a75e535251d67ce059608d8b",
       "searchSha256": "cce0dc90f786912571ce061aeaaef7867df1cff68353afd1cc2c39bc769e9cb6",
       "weightsSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
-      "binarySha256": "3b6bb9bc57d086af53a81d1a54bd1c1adc63b72a4cdc70811b2f5cf2c3d88a8a"
+      "binarySha256": "3b6bb9bc57d086af53a81d1a54bd1c1adc63b72a4cdc70811b2f5cf2c3d88a8a",
+      "correctedReplayGuardSha256": "bc5ad466c5dae00fa0f420e9a6b9bd8a1c77cdd7b6ddecd1cad749158ea49b7f"
     },
     "counts": {
       "cases": 8,
@@ -28,7 +29,7 @@
       "finalFeasible": 8,
       "finalOptimal": 8,
       "replans": 4,
-      "priorIllegal": 3,
+      "priorIllegal": 2,
       "enumeratedLines": 8386,
       "sdkSpans": 16,
       "inferenceSpans": 8
@@ -309,8 +310,8 @@
           "previousCase": "P1-before",
           "previousLineId": "accept/rotation/C/protect_time/protect_time/protect_time/protect_time",
           "previousProposalInvalidated": true,
-          "priorLineStillLegal": false,
-          "priorLineStillFeasible": false
+          "priorLineStillLegal": true,
+          "priorLineStillFeasible": true
         },
         "spanCounts": {
           "case": 1,
@@ -1513,9 +1514,8 @@
       }
     ]
   },
-  "recordSha256": "2c5c0f7e33b787e530bb939d0eee4514049d48fb0a03a50250ec67eff828c421"
-}
-</script><script>
+  "recordSha256": "98e36daac63bcd2d0da4c09c009e62903f5bdcb3abb1ad8556ea06ab54f1cd68"
+}</script><script>
 const data=JSON.parse(document.querySelector('#data').textContent).record,$=id=>document.getElementById(id);
 const el=(tag,text='',cls='')=>{const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x};
 const label=s=>s.replace(/([A-Z])/g,' $1').replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
@@ -1525,7 +1525,7 @@ for(const x of data.cases){const o=el('option',x.id.replace('-', ' / '));o.value
 for(const [k,v]of Object.entries(data.provenance)){const x=el('p');x.append(el('strong',label(k)+': '),el('code',v));$('provenance').append(x)}
 function render(){const x=data.cases[$('case').selectedIndex],d=$('detail');d.replaceChildren();let h=el('h2',x.id.replace('-',' / ')+' — '+x.position.horizon+' days');d.append(h,el('p','Assumed reply: '+label(x.position.response)+' · support: '+label(x.position.support)+' · unavailable weeks: '+(x.position.unavailableWeeks.length?x.position.unavailableWeeks.join(', ')+' (zero-based)':'none')));
 d.append(el('p','Hard goals: '+Object.entries(x.goals).map(([k,v])=>label(k)+' '+v).join('; ')),el('p','Priority: '+x.priority.map(label).join(' → ')),el('p',x.considered+' legal continuations considered, '+x.feasibleCount+' feasible','muted'));
-if(x.priorPlan){const z=el('div','','callout');z.append(el('h3','Changed assumption'),el('p',x.changedAssumption),el('p','Previous proposal invalidated and recomputed. Prior line '+(x.priorPlan.priorLineStillLegal?'remains legal':'is not legal under new assumptions')+'.'),el('p','Prior line still feasible: '+(x.priorPlan.priorLineStillFeasible?'yes':'no')));d.append(z)}
+if(x.priorPlan){const z=el('div','','callout');z.append(el('h3','Changed assumption'),el('p',x.changedAssumption),el('p','Previous projection invalidated and recomputed. Prior line '+(x.priorPlan.priorLineStillLegal?'remains legal':'is not legal under new assumptions')+'.'),el('p','Prior line still feasible: '+(x.priorPlan.priorLineStillFeasible?'yes':'no')));d.append(z)}
 const grid=el('div','','grid');for(const [title,l,caption,ok]of [['Model suggested',x.suggestion.line,x.suggestion.feasible?'Hard goals satisfied':'Hard goal violation — rejected',x.suggestion.feasible],['Guard proposed',x.proposedPlan.line,x.proposedPlan.source==='actual_model'?'Model suggestion retained':'Deterministic fallback selected',x.proposedPlan.feasible]]){const z=el('section','','plan');z.append(el('h3',title),el('p',move[l.initialMove]),el('p',caption,ok?'good':'bad'));const ol=el('ol','','actions');for(const a of l.actions)ol.append(el('li',label(a)));z.append(ol);grid.append(z)}d.append(grid);
 const table=el('table'),thead=el('thead'),tr=el('tr');for(const a of ['Metric','Model','Proposed'])tr.append(el('th',a));thead.append(tr);table.append(thead);const tb=el('tbody');for(const [k,v]of Object.entries(x.suggestion.line.metrics)){const row=el('tr');row.append(el('th',label(k)),el('td',String(v)),el('td',String(x.proposedPlan.line.metrics[k])));tb.append(row)}table.append(tb);d.append(table,el('p','Recorded OTel spans: '+x.spanCounts.case+' case + '+x.spanCounts.inference+' inference.','muted'));$('back').disabled=$('case').selectedIndex===0;$('next').disabled=$('case').selectedIndex===data.cases.length-1}
 $('case').addEventListener('change',render);$('back').onclick=()=>{$('case').selectedIndex--;render()};$('next').onclick=()=>{$('case').selectedIndex++;render()};render();

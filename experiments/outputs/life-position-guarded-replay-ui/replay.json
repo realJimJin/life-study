@@ -14,7 +14,8 @@
       "engineSha256": "a2792b4117b03d06c5e67508e8d3c5e4695a6554a75e535251d67ce059608d8b",
       "searchSha256": "cce0dc90f786912571ce061aeaaef7867df1cff68353afd1cc2c39bc769e9cb6",
       "weightsSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
-      "binarySha256": "3b6bb9bc57d086af53a81d1a54bd1c1adc63b72a4cdc70811b2f5cf2c3d88a8a"
+      "binarySha256": "3b6bb9bc57d086af53a81d1a54bd1c1adc63b72a4cdc70811b2f5cf2c3d88a8a",
+      "correctedReplayGuardSha256": "bc5ad466c5dae00fa0f420e9a6b9bd8a1c77cdd7b6ddecd1cad749158ea49b7f"
     },
     "counts": {
       "cases": 8,
@@ -26,7 +27,7 @@
       "finalFeasible": 8,
       "finalOptimal": 8,
       "replans": 4,
-      "priorIllegal": 3,
+      "priorIllegal": 2,
       "enumeratedLines": 8386,
       "sdkSpans": 16,
       "inferenceSpans": 8
@@ -307,8 +308,8 @@
           "previousCase": "P1-before",
           "previousLineId": "accept/rotation/C/protect_time/protect_time/protect_time/protect_time",
           "previousProposalInvalidated": true,
-          "priorLineStillLegal": false,
-          "priorLineStillFeasible": false
+          "priorLineStillLegal": true,
+          "priorLineStillFeasible": true
         },
         "spanCounts": {
           "case": 1,
@@ -1511,5 +1512,5 @@
       }
     ]
   },
-  "recordSha256": "2c5c0f7e33b787e530bb939d0eee4514049d48fb0a03a50250ec67eff828c421"
+  "recordSha256": "98e36daac63bcd2d0da4c09c009e62903f5bdcb3abb1ad8556ea06ab54f1cd68"
 }

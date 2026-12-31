@@ -59,6 +59,10 @@
             "binarySha256": {
               "type": "string",
               "pattern": "^[a-f0-9]{64}$"
+            },
+            "correctedReplayGuardSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
             }
           },
           "required": [
@@ -71,7 +75,8 @@
             "engineSha256",
             "searchSha256",
             "weightsSha256",
-            "binarySha256"
+            "binarySha256",
+            "correctedReplayGuardSha256"
           ],
           "additionalProperties": false
         },

@@ -1,19 +1,32 @@
 'use strict';
-// Run with Node and an installed Playwright package + Chromium.
-// Override CHROMIUM_PATH where necessary; tests use file:// and block all HTTP.
+// Run with Node and installed Playwright Chromium or Firefox.
+// BROWSER and VIEWPORT_WIDTH select full smoke run; optional CHROMIUM_PATH.
+// Tests use file:// and context-wide HTTP blocking with service workers disabled.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { chromium } = require('playwright');
+const { chromium, firefox } = require('playwright');
+const kind=process.env.BROWSER||'chromium';
+const width=Number(process.env.VIEWPORT_WIDTH||1280);
+assert(['chromium','firefox'].includes(kind));
+assert([390,1280].includes(width));
 (async () => {
- const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+ const opts={headless:true};
+ if(kind==='chromium'&&process.env.CHROMIUM_PATH)opts.executablePath=process.env.CHROMIUM_PATH;
+ const browser=await ({chromium,firefox})[kind].launch(opts);
  try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  const page=await context.newPage();
   const errors=[], network=[];
   page.on('pageerror', error=>errors.push(error.message));
-  await page.route(/^https?:\/\//, route=>{network.push(route.request().url());return route.abort()});
+  await context.route(/^https?:\/\//, route=>{network.push(route.request().url());return route.abort()});
   await page.goto(pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href);
-  const content = () => page.locator('#comparison').innerText();
+  // One real pointer click: locator.click() may retry if a blur replaces the target.
+  async function physicalSingleClick(locator){
+   await locator.scrollIntoViewIfNeeded();
+   const box=await locator.boundingBox();assert(box&&box.width>0&&box.height>0);
+   await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+  }
   assert.match(await page.locator('#replay').innerText(), /4 requested Saturdays, 1 free/);
   await page.locator('#steps button').nth(1).focus();await page.keyboard.press('Enter');
   assert(await page.locator('#steps button').nth(1).evaluate(el => el===document.activeElement));
@@ -49,10 +62,27 @@ const { chromium } = require('playwright');
   await page.getByRole('button',{name:'Apply assumptions'}).click();
   assert(await page.locator('#outcomeSummary').evaluate(el=>el===document.activeElement));
   assert.match(await page.locator('#comparison tr').nth(1).innerText(), /2 \/ 4[\s\S]*Uncertain; ask and listen[\s\S]*A stated limit/);
+  await page.locator('#hours').fill('');
+  await page.locator('#hours').press('Tab');
+  assert.equal(await page.locator('#hours').inputValue(),'2');
+  assert.match(await page.locator('#comparison tr').nth(1).innerText(), /Uncertain; ask and listen/);
   await page.getByRole('button',{name:'Previous'}).click();
   assert.match(await page.locator('#replay').innerText(), /I understand, but we need to make a plan/);
   await page.getByRole('button',{name:'Supportive response'}).click();
   assert.doesNotMatch(await page.locator('#replay').innerText(), /I understand, but we need to make a plan/);
+  // Return to the exact overridden move/response/institution before editing a real constraint.
+  await page.getByRole('button',{name:'Resistant response'}).click();
+  assert.match(await page.locator('#replay').innerText(), /I understand, but we need to make a plan/);
+  assert.match(await page.locator('#comparison tr').nth(1).innerText(), /Uncertain; ask and listen/);
+  await page.locator('#hours').fill('3');
+  await page.locator('#hours').press('Tab');
+  assert.equal(await page.locator('#hours').inputValue(),'3');
+  assert.doesNotMatch(await page.locator('#comparison tr').nth(1).innerText(), /Uncertain; ask and listen|A stated limit/);
+  assert.doesNotMatch(await page.locator('#responseText').inputValue(), /I understand, but we need to make a plan/);
+  await page.locator('#hours').fill('2');
+  await page.locator('#hours').press('Tab');
+  await page.getByRole('button',{name:'Supportive response'}).click();
+
   await page.locator('#customDetails summary').click();
   await page.locator('#customName').fill('   ');
   await page.getByRole('button',{name:'Add variation'}).click();
@@ -71,14 +101,43 @@ const { chromium } = require('playwright');
   assert.match(await page.locator('#comparison tr').nth(3).innerText(), /Guide only[\s\S]*0h[\s\S]*4 \/ 4/);
   await page.getByRole('button',{name:'Next move'}).click();
   assert.match(await page.locator('#replay').innerText(), /fictional checklist/);
-  await page.locator('#requests').fill('2');await page.locator('#requests').press('Tab');
+  await page.locator('#requests').fill('2');
+  await physicalSingleClick(page.getByRole('button',{name:/Offer one Saturday/}));
+  assert.match(await page.locator('#selectedTitle').innerText(),/Offer one Saturday/);
   assert.match(await page.locator('#replay').innerText(), /2 requested Saturdays, 1 free/);
+  await page.locator('#hours').fill('3');
+  await physicalSingleClick(page.locator('#steps button').nth(1));
+  assert.match(await page.locator('#counter').innerText(), /Position 2 of 4/);
+  assert.match(await page.locator('#comparison tr').nth(1).innerText(), /3h/);
   await page.locator('#available').fill('0');await page.locator('#available').press('Tab');
   await page.getByRole('button',{name:/Offer one Saturday/}).click();
   await page.getByRole('button',{name:'Resistant response'}).click();
   assert.match(await page.locator('#replay').innerText(), /expected your help/);
   assert.doesNotMatch(await page.locator('#replay').innerText(), /One Saturday isn’t enough/);
   assert(await page.locator('input,textarea').evaluateAll(els=>els.every(el=>el.getAttribute('autocomplete')==='off')));
+  // Reset populated live state without reloading first.
+  await page.locator('#outcomeDetails summary').click();
+  await page.locator('#responseText').fill('Fictional reset-only reply');
+  await page.locator('#relationshipText').fill('Fictional reset-only relationship');
+  await page.getByRole('button',{name:'Apply assumptions'}).click();
+  assert.match(await page.locator('#comparison').innerText(), /Fictional reset-only relationship/);
+  await page.locator('#customDetails summary').click();
+  await page.locator('#customName').fill('Fictional reset-only draft');
+  assert.equal(await page.locator('#comparison tr').count(),4);
+  await page.getByRole('button',{name:'Reset scenario'}).click();
+  assert.equal(await page.locator('#comparison tr').count(),3);
+  assert.equal(await page.locator('#available').inputValue(),'1');
+  assert.equal(await page.locator('#requests').inputValue(),'4');
+  assert.equal(await page.locator('#hours').inputValue(),'2');
+  assert(await page.locator('input[name="institution"][value="none"]').isChecked());
+  assert.match(await page.locator('#selectedTitle').innerText(), /Accept every request/);
+  assert.match(await page.locator('#counter').innerText(), /Position 1 of 4/);
+  assert.equal(await page.locator('#supportive').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#customName').inputValue(),'Offer asynchronous help');
+  assert.equal(await page.locator('#customCount').inputValue(),'1');
+  assert.doesNotMatch(await page.locator('#comparison').innerText(), /Fictional reset-only|Guide only/);
+  assert.doesNotMatch(await page.locator('#responseText').inputValue(), /Fictional reset-only/);
+  // Keep reload privacy check separate.
   await page.locator('#customDetails summary').click();
   await page.locator('#customName').fill('Local fictional draft');
   await page.reload();
@@ -99,5 +158,5 @@ const { chromium } = require('playwright');
  } finally {
   await browser.close();
  }
- console.log('PASS: replay, branches, contexts, assumption edits, custom move, constraints/reset, 320/390/768/1280 layout bounds, no page errors or HTTP traffic.');
+ console.log('PASS '+kind+' '+width+'px: replay, branches, contexts, assumption edits, single-click navigation, custom move, constraints/reset, 320/390/768/1280 layout bounds, no page errors or HTTP traffic.');
 })().catch(e=>{console.error(e);process.exitCode=1});

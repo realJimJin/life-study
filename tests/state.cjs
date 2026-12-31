@@ -50,6 +50,11 @@ for(const navigate of [()=>click('next'),()=>click('prev'),()=>doc.getElementByI
  navigate();for(const [id,v] of Object.entries(draft))assert.equal(doc.getElementById(id).value,v,id);
 }
 click('saveOutcome');assert(doc.getElementById('outcomeSummary').focused);assert.equal(run('outcome().uncovered'),2);assert.match(displayed('comparison'),/Uncertain[\s\S]*Clear limit/);
+// Empty, rounded, and clamped-to-same counts are normalization only, not context changes.
+const unchangedStep=run('state.step'),unchangedOverride=run('JSON.stringify(state.overrides)');
+for(const [id,value,expected] of [['hours','',2],['hours','2.2',2],['requests','4.1',4],['available','',1]]){
+ change(id,value);assert.equal(Number(doc.getElementById(id).value),expected);assert.equal(run('state.step'),unchangedStep);assert.equal(run('JSON.stringify(state.overrides)'),unchangedOverride);
+}
 click('prev');assert.match(displayed('replay'),/A fictional reply/);
 click('supportive');assert.doesNotMatch(displayed('replay'),/A fictional reply/);
 for(const [id,v] of Object.entries({customName:'Guide only',customCount:'0',customAction:'<img src=x onerror=alert(1)>',customAutonomy:'Other option'}))doc.getElementById(id).value=v;
@@ -60,7 +65,15 @@ for(const id of ['customName','customAction','customAutonomy']){
 doc.getElementById('customCount').value='9.4';click('saveCustom');assert.equal(doc.getElementById('customCount').value,'5');assert.equal(run('outcome().accepted'),4);
 doc.getElementById('customCount').value='-1';click('saveCustom');assert.equal(doc.getElementById('customCount').value,'0');assert(doc.getElementById('customSummary').focused);assert.equal(run('state.selected'),'D');assert.equal(run('outcome().time'),0);
 click('next');assert.match(displayed('replay'),/<img src=x onerror=alert\(1\)>/);
+// A changed count resets context but does not detach the pending pointer's move/step target.
+const heldMove=doc.getElementById('moves').children[1],heldStep=doc.getElementById('steps').children[2];
 change('requests',2);assert.equal(run('state.c.requests'),2);assert.equal(run('Object.keys(state.overrides).length'),0);
+assert.equal(doc.getElementById('moves').children[1],heldMove);assert.equal(doc.getElementById('steps').children[2],heldStep);
+assert.equal(run('state.step'),0);assert.equal(doc.getElementById('steps').children[0].attributes['aria-current'],'step');
+heldMove.onclick();assert.equal(run('state.selected'),'B');
+const pendingStep=doc.getElementById('steps').children[2];change('hours',3);
+assert.equal(doc.getElementById('steps').children[2],pendingStep);pendingStep.onclick();assert.equal(run('state.step'),2);
+doc.getElementById('steps').children[0].onclick();
 assert.match(displayed('replay'),/2 requested Saturdays, 1 free/);
 change('available',-10);assert.equal(run('state.c.available'),0);
 doc.getElementById('moves').children[1].onclick();click('resistant');assert.match(displayed('replay'),/expected your help/);assert.doesNotMatch(displayed('replay'),/One Saturday isn’t enough/);
@@ -107,13 +120,16 @@ for(const injected of [
 // not claim to run Chromium or to verify actual browser layout.
 async function assertBrowserCleanup() {
  const smoke=fs.readFileSync(path.resolve(__dirname,'browser-smoke.cjs'),'utf8');
- let closed=0;const mockedProcess={env:{},exitCode:0},reported=[];
- const page={on(){},async route(){},async goto(){},locator(){return {async innerText(){return 'intentional failed assertion'}}}};
- const browser={async newPage(){return page},async close(){closed++}};
+ let closed=0,gotos=0;const mockedProcess={env:{},exitCode:0},reported=[];
+ const page={on(){},async goto(){gotos++},locator(){return {async innerText(){return 'intentional failed assertion'}}}};
+ const context={async route(){},async newPage(){return page}};
+ const browser={async newContext(){return context},async close(){closed++}};
  const mockRequire=id=>id==='playwright'?{chromium:{async launch(){return browser}}}:require(id);
  await vm.runInNewContext(smoke,{require:mockRequire,__dirname,process:mockedProcess,console:{error:e=>reported.push(e),log(){}}});
  assert.equal(closed,1,'Browser must close after an assertion fails');
  assert.equal(mockedProcess.exitCode,1);assert.equal(reported.length,1);
+ assert.equal(gotos,1,'Cleanup check must reach the page assertion');
+ assert.equal(reported[0].actual,'intentional failed assertion');
 }
 assertBrowserCleanup().then(()=>console.log('PASS: replay, selection, branch assumptions, custom moves, institution coverage, constraints, reset; 5,400 exhaustive model cases; standalone resource/storage guard; mocked browser cleanup on failure.'))
  .catch(e=>{console.error(e);process.exitCode=1});

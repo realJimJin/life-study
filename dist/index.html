@@ -63,14 +63,18 @@ const movesNow=()=>state.custom?[...MOVES,state.custom]:MOVES;
 const selectedMove=()=>movesNow().find(m=>m.id===state.selected)||MOVES[0];
 const key=(id=state.selected)=>[id,state.response,state.c.institution].join(':');
 const outcome=(m=selectedMove())=>calculate(m,state.c,state.response,state.overrides[key(m.id)]);
-function render(refreshEditor=true){
+function render(refreshEditor=true,preserveNavigation=false){
  const m=selectedMove(),r=outcome(),c=state.c;
  $('selectedTitle').textContent=m.id+' · '+m.title;
  $('contextBadge').textContent=INSTITUTIONS[c.institution].name;
  $('counter').textContent='Position '+(state.step+1)+' of 4';
  $('prev').disabled=state.step===0;$('next').textContent=state.step===3?'↻ Replay variation':'Next move →';
  const stage=['Start','Your move','Response','Aftermath'];
- $('steps').replaceChildren(...stage.map((name,i)=>{const el=txt('button','', 'step'+(state.step===i?' active':state.step>i?' done':''));el.append(txt('b',String(i)),txt('span',name));el.setAttribute('aria-current',state.step===i?'step':'false');el.onclick=()=>{state.step=i;render(false);$('steps').children[i].focus()};return el}));
+ // A count's blur/change may fire between pointer down and click on a navigation button.
+ // Keep those existing targets attached while updating the selected stage.
+ const stepClass=i=>'step'+(state.step===i?' active':state.step>i?' done':'');
+ if(preserveNavigation){for(let i=0;i<stage.length;i++){const el=$('steps').children[i];el.className=stepClass(i);el.setAttribute('aria-current',state.step===i?'step':'false')}}
+ else $('steps').replaceChildren(...stage.map((name,i)=>{const el=txt('button','',stepClass(i));el.append(txt('b',String(i)),txt('span',name));el.setAttribute('aria-current',state.step===i?'step':'false');el.onclick=()=>{state.step=i;render(false);$('steps').children[i].focus()};return el}));
  const replay=$('replay');replay.replaceChildren();
  const headings=[
   'Four responsibilities, one calendar.',
@@ -88,13 +92,13 @@ function render(refreshEditor=true){
  replay.append(txt('div','0'+(state.step+1)+' / '+stage[state.step],'turn'),txt('h3',headings[state.step]),txt('p',bodies[state.step]));
  const notes=['Same starting position for every variation.','The chosen move is a proposed action, not a moral judgment.','Other people’s responses are unknowable. Edit this assumption below.','Compare the independent consequences below. No single score or best life.'];
  replay.append(txt('div',notes[state.step],'note'));
- $('moves').replaceChildren(...movesNow().map(x=>{const b=txt('button','','move');b.setAttribute('aria-pressed',x.id===state.selected?'true':'false');b.append(txt('span',x.id+'.','notation'),txt('span',x.title,'title'),txt('span',x.detail,'detail'));b.onclick=()=>{const changed=state.selected!==x.id;state.selected=x.id;state.step=0;render(changed);$('moves').children[movesNow().findIndex(y=>y.id===x.id)].focus();};return b}));
+ if(!preserveNavigation)$('moves').replaceChildren(...movesNow().map(x=>{const b=txt('button','','move');b.setAttribute('aria-pressed',x.id===state.selected?'true':'false');b.append(txt('span',x.id+'.','notation'),txt('span',x.title,'title'),txt('span',x.detail,'detail'));b.onclick=()=>{const changed=state.selected!==x.id;state.selected=x.id;state.step=0;render(changed);$('moves').children[movesNow().findIndex(y=>y.id===x.id)].focus();};return b}));
  $('supportive').setAttribute('aria-pressed',state.response==='supportive'?'true':'false');$('resistant').setAttribute('aria-pressed',state.response==='resistant'?'true':'false');
  if(refreshEditor){$('responseText').value=r.reply;$('extraCoverage').max=c.requests-r.accepted;$('extraCoverage').value=r.other;$('relationshipText').value=r.relationship;$('autonomyText').value=r.autonomy;}
  $('comparison').replaceChildren(...movesNow().map(x=>{const v=outcome(x),tr=document.createElement('tr');if(x.id===state.selected)tr.className='selected';const title=txt('td',x.id+' · '+x.title,'titlecell');const time=document.createElement('td');time.append(txt('b',v.time+'h'),txt('span',v.accepted+' Saturdays accepted · '+v.outside+' beyond availability','small'));const cov=document.createElement('td');cov.append(txt('b',(c.requests-v.uncovered)+' / '+c.requests),txt('span',v.accepted+' personally · '+v.other+' by others','small'));tr.append(title,time,cov,txt('td',v.relationship),txt('td',v.autonomy));return tr}));
 }
 function syncControls(){for(const id of ['available','requests','hours'])$(id).value=state.c[id];for(const el of document.querySelectorAll('input[name="institution"]'))el.checked=el.value===state.c.institution}
-for(const [id,min,max] of [['available',0,5],['requests',1,5],['hours',1,10]])$(id).addEventListener('change',e=>{state.c[id]=integer(e.target.value,min,max,state.c[id]);e.target.value=state.c[id];state.overrides={};state.step=0;render()});
+for(const [id,min,max] of [['available',0,5],['requests',1,5],['hours',1,10]])$(id).addEventListener('change',e=>{const next=integer(e.target.value,min,max,state.c[id]);e.target.value=next;if(next===state.c[id])return;state.c[id]=next;state.overrides={};state.step=0;render(true,true)});
 for(const el of document.querySelectorAll('input[name="institution"]'))el.addEventListener('change',e=>{state.c.institution=e.target.value;state.step=0;render()});
 $('prev').onclick=()=>{state.step=Math.max(0,state.step-1);render(false)};
 $('next').onclick=()=>{state.step=(state.step+1)%4;render(false)};

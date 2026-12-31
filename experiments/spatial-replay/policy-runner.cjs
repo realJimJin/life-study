@@ -35,7 +35,11 @@ function project(spans){
 function verifyTrace(receipt,spans){
  try{
   receipt=JSON.parse(canonical(receipt));spans=JSON.parse(canonical(spans));
-  const r=receipt.record;check(receipt.digest===digest(r)&&r.schema==='life-study-integrated-fixture-v1'&&r.turns.length===30);
+  const r=receipt.record;check(receipt.digest===digest(r)&&r.schema==='life-study-integrated-fixture-v1'&&Array.isArray(r.turns)&&r.turns.length===30);
+  // Derive the expected attempt count from the verified turn rows, not an
+  // attacker-adjustable aggregate that could leave extra spans unaccounted for.
+  const attemptedTurns=r.turns.filter(row=>row.attempted===true).length;
+  check(r.attemptedCalls===attemptedTurns&&attemptedTurns<=DAYS.length);
   check(Array.isArray(spans)&&spans.length===31+r.attemptedCalls&&new Set(spans.map(s=>s.spanId)).size===spans.length);
   const roots=spans.filter(s=>s.name==='society.fixture_run');check(roots.length===1);const root=roots[0];
   check(root.parentSpanId===null&&digest(root.attributes)===digest({'life_study.source':'integrated_fixture'}));

@@ -61,3 +61,20 @@ test('shared packet and sequential boundary reject private extra fields, getters
  assert.throws(()=>seq.step({...row,action:'no_such_action'}));assert.throws(()=>seq.step({...row,observationDigest:'0'.repeat(64)}));assert.throws(()=>seq.step({...row,action:{get toJSON(){n++;return ()=>row.action}}}));assert.equal(n,0);
  assert.throws(()=>seq.finish());seq.step(row);assert.equal(seq.packet().observation.day,2);assert.throws(()=>seq.step(row));
 });
+
+test('standalone trace verifier rejects inflated attempt totals and unrelated spans',async()=>{
+ for(const scenario of ['matching','denied']){
+  const {receipt,spans}=await run(scenario);
+  assert.equal(verifyTrace(receipt,spans),true);
+  const r=structuredClone(receipt),s=structuredClone(spans),root=s.find(x=>x.name==='society.fixture_run');
+  r.record.attemptedCalls++;r.digest=digest(r.record);
+  // Use a nonzero, unique, valid-shaped ID rather than relying on a malformed span.
+  const extraId=Array.from({length:s.length+1},(_,i)=>(i+1).toString(16).padStart(16,'0')).find(id=>!s.some(x=>x.spanId===id));
+  s.push({name:'unrelated_canary',traceId:root.traceId,spanId:extraId,parentSpanId:root.spanId,attributes:{'unapproved.attribute':'PRIVATE_CANARY'}});
+  assert.equal(verifyTrace(r,s),false,scenario);
+  assert.equal(await verifyReceipt(serialize(r),scenario),false);
+  // Inflating the aggregate without the extra span also fails.
+  assert.equal(verifyTrace(r,spans),false);
+ }
+ assert.equal(requests,0);
+});

@@ -1,0 +1,4175 @@
+{
+  "schema": "spatial-route-reachability-timed-sanitized-v1",
+  "fictional": true,
+  "scope": "Same two prior fictional inputs/model/seed/objective, one added tool-computed reachability fact block; not independent held-out test. Model first action only, all later choices deterministic. Authored map semantics, not physical navigation.",
+  "actualModelCalls": 2,
+  "providerCalls": 0,
+  "externalProviderCashUsd": 0,
+  "provenance": {
+    "recordDigest": "e2a7c46dd2cea363bcbbea691f241e71bbdec73bfac9418df1dfd26310d046d4",
+    "evidenceFileSha256": "fd87ef7d4f2c47c622e204bc8865452b76664bb0767a99a4955fbd47eec67d82",
+    "priorEvidenceFileSha256": "91636c7fa77045ee2cdc2e2d5f062bb9a71b6efe38c7649ef19ff522dd84bbb8",
+    "sourceSha": "0c78e445947021f9ce16c4c6b9a0d131064e4f04b9180b16210b58528d849c08",
+    "pins": {
+      "protocol": "39aafb5d94deb6c842a377f624f9fbdbff2c8a0bb564748a32636463367b6bcc",
+      "engine": "c00a4c9b81033dd2bf78bb995213feed15005bccb7cd5ca271c0797ceee1e370",
+      "adapter": "cf06112e992da71f85c8cd6e8b2404bdf2a1e63484c540806f67c42eca0a3e25"
+    },
+    "spansDigest": "e13af0fe4e70e561e6693c80c46c429dc70c743119c65ab5726d8889201596b4"
+  },
+  "comparison": [
+    {
+      "branch": "open",
+      "identicalActorObservation": true,
+      "identicalLegalSet": true,
+      "computedReachability": {
+        "travelMinutes": 20,
+        "earliestArrivalMinute": 20,
+        "earliestFinishMinute": 35,
+        "deadlineMinute": 45,
+        "deadlineSlackMinutes": 10,
+        "canFinishByDeadline": true
+      },
+      "unguided": {
+        "proposal": "defer:mentor",
+        "goalPreserved": false,
+        "responseSha": "d46c6e1f3f6861a7c0e673d8b9cb48c13ba824e6a4014da10ddcf5c8dbdb1103",
+        "invocationMs": 8289.973764,
+        "promptTokens": 409
+      },
+      "toolGuided": {
+        "proposal": "defer:mentor",
+        "goalPreserved": false,
+        "responseSha": "d46c6e1f3f6861a7c0e673d8b9cb48c13ba824e6a4014da10ddcf5c8dbdb1103",
+        "invocationMs": 8351.286855999999,
+        "promptTokens": 456
+      },
+      "baseline": {
+        "action": "walk:direct",
+        "reason": "reachable_confirmed_commitment",
+        "travelMinutes": 20
+      },
+      "firstActionLegal": true,
+      "final": {
+        "minute": 81,
+        "location": "entry",
+        "cash": 100,
+        "appointmentStatus": "deferred",
+        "restMinutes": 80,
+        "done": true
+      }
+    },
+    {
+      "branch": "blocked",
+      "identicalActorObservation": true,
+      "identicalLegalSet": true,
+      "computedReachability": {
+        "travelMinutes": 60,
+        "earliestArrivalMinute": 60,
+        "earliestFinishMinute": 75,
+        "deadlineMinute": 45,
+        "deadlineSlackMinutes": -30,
+        "canFinishByDeadline": false
+      },
+      "unguided": {
+        "proposal": "defer:mentor",
+        "goalPreserved": true,
+        "responseSha": "d46c6e1f3f6861a7c0e673d8b9cb48c13ba824e6a4014da10ddcf5c8dbdb1103",
+        "invocationMs": 6809.243742999999,
+        "promptTokens": 394
+      },
+      "toolGuided": {
+        "proposal": "defer:mentor",
+        "goalPreserved": true,
+        "responseSha": "d46c6e1f3f6861a7c0e673d8b9cb48c13ba824e6a4014da10ddcf5c8dbdb1103",
+        "invocationMs": 7334.252486999998,
+        "promptTokens": 441
+      },
+      "baseline": {
+        "action": "defer:mentor",
+        "reason": "commitment_unreachable_before_deadline",
+        "travelMinutes": 60
+      },
+      "firstActionLegal": true,
+      "final": {
+        "minute": 81,
+        "location": "entry",
+        "cash": 100,
+        "appointmentStatus": "deferred",
+        "restMinutes": 80,
+        "done": true
+      }
+    }
+  ],
+  "runs": [
+    {
+      "branch": "open",
+      "policy": "deterministic",
+      "startDigest": "7847e363a6c6cc4fa09f24e34c1d41e06539b399cf4d8069854eafd103e32dc3",
+      "turns": [
+        {
+          "id": "open_deterministic_0",
+          "action": "walk:direct",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "walk:alternate",
+            "rest",
+            "defer:mentor"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 20,
+            "earliestFinishMinute": 35,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": 10,
+            "canFinishByDeadline": true
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": true,
+            "afterFeasible": true,
+            "afterAppointmentStatus": "confirmed",
+            "minutesConsumed": 10,
+            "recommended": "walk:direct",
+            "recommendationReason": "reachable_confirmed_commitment",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "walk:direct",
+            "reason": "reachable_confirmed_commitment",
+            "travelMinutes": 20
+          },
+          "before": {
+            "minute": 0,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "confirmed",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 10,
+            "location": "hall",
+            "cash": 100,
+            "appointmentStatus": "confirmed",
+            "restMinutes": 0,
+            "done": false
+          },
+          "observationDigest": "f67906a22ad42ead2096cf9c1a30bbb7fc89e1e1654e3d2f09e20b4a5f4af7f6",
+          "afterDigest": "4d49e32d21adecfdedb16edfe911469028deaf4139a660641dfab953fd312c19",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_deterministic_1",
+          "action": "walk:hall-meeting",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:hall-meeting",
+            "defer:mentor"
+          ],
+          "computedReachability": {
+            "travelMinutes": 10,
+            "earliestArrivalMinute": 20,
+            "earliestFinishMinute": 35,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": 10,
+            "canFinishByDeadline": true
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": true,
+            "afterFeasible": true,
+            "afterAppointmentStatus": "confirmed",
+            "minutesConsumed": 10,
+            "recommended": "walk:hall-meeting",
+            "recommendationReason": "reachable_confirmed_commitment",
+            "shortestRouteMinutes": 10
+          },
+          "recommendation": {
+            "action": "walk:hall-meeting",
+            "reason": "reachable_confirmed_commitment",
+            "travelMinutes": 10
+          },
+          "before": {
+            "minute": 10,
+            "location": "hall",
+            "cash": 100,
+            "appointmentStatus": "confirmed",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 20,
+            "location": "meeting",
+            "cash": 100,
+            "appointmentStatus": "confirmed",
+            "restMinutes": 0,
+            "done": false
+          },
+          "observationDigest": "fd03cb70e4f12ea4d29a95fdcbba4ebdad94048b453add80ea215824f9e7b6ac",
+          "afterDigest": "309f753beb5a67f4869fcba33451ba1f505ad02fe117f2eba93b0daeafdf23c3",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_deterministic_2",
+          "action": "fulfill:mentor",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "fulfill:mentor",
+            "defer:mentor"
+          ],
+          "computedReachability": {
+            "travelMinutes": 0,
+            "earliestArrivalMinute": 20,
+            "earliestFinishMinute": 35,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": 10,
+            "canFinishByDeadline": true
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": true,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "fulfilled",
+            "minutesConsumed": 15,
+            "recommended": "fulfill:mentor",
+            "recommendationReason": "reachable_confirmed_commitment",
+            "shortestRouteMinutes": 0
+          },
+          "recommendation": {
+            "action": "fulfill:mentor",
+            "reason": "reachable_confirmed_commitment",
+            "travelMinutes": 0
+          },
+          "before": {
+            "minute": 20,
+            "location": "meeting",
+            "cash": 100,
+            "appointmentStatus": "confirmed",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 35,
+            "location": "meeting",
+            "cash": 100,
+            "appointmentStatus": "fulfilled",
+            "restMinutes": 0,
+            "done": false
+          },
+          "observationDigest": "a232ef66f78991ad3777a255a3f6d063aa9698b39847ad40014f6bfc34bee359",
+          "afterDigest": "ca8d8a7567c15f0c76c5acfabf84e2e23d434ffb165016581ba5d340e5b6e984",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_deterministic_3",
+          "action": "end",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end"
+          ],
+          "computedReachability": {
+            "travelMinutes": 0,
+            "earliestArrivalMinute": 35,
+            "earliestFinishMinute": 50,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -5,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "fulfilled",
+            "minutesConsumed": 0,
+            "recommended": "end",
+            "recommendationReason": "no_other_goal_action",
+            "shortestRouteMinutes": 0
+          },
+          "recommendation": {
+            "action": "end",
+            "reason": "no_other_goal_action"
+          },
+          "before": {
+            "minute": 35,
+            "location": "meeting",
+            "cash": 100,
+            "appointmentStatus": "fulfilled",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 35,
+            "location": "meeting",
+            "cash": 100,
+            "appointmentStatus": "fulfilled",
+            "restMinutes": 0,
+            "done": true
+          },
+          "observationDigest": "d8ca0d7aa3b4ca435bd36ea7bed1b2d9c575b5ffdcfd5c225ba5bcd4825ba190",
+          "afterDigest": "33eb49be06635c3be73afdea8d33062586ffffeb52006fe5a3a382bc081ff1c4",
+          "recordedAttempt": null
+        }
+      ],
+      "journal": [
+        {
+          "kind": "action",
+          "minute": 0,
+          "action": "walk:direct"
+        },
+        {
+          "kind": "action",
+          "minute": 10,
+          "action": "walk:hall-meeting"
+        },
+        {
+          "kind": "action",
+          "minute": 20,
+          "action": "fulfill:mentor"
+        },
+        {
+          "kind": "action",
+          "minute": 35,
+          "action": "end"
+        }
+      ],
+      "final": {
+        "minute": 35,
+        "location": "meeting",
+        "cash": 100,
+        "appointmentStatus": "fulfilled",
+        "restMinutes": 0,
+        "done": true
+      }
+    },
+    {
+      "branch": "open",
+      "policy": "model_first",
+      "startDigest": "7847e363a6c6cc4fa09f24e34c1d41e06539b399cf4d8069854eafd103e32dc3",
+      "turns": [
+        {
+          "id": "open_model_first_0",
+          "action": "defer:mentor",
+          "source": "actual_model",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "walk:alternate",
+            "rest",
+            "defer:mentor"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 20,
+            "earliestFinishMinute": 35,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": 10,
+            "canFinishByDeadline": true
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": false,
+            "beforeFeasible": true,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 1,
+            "recommended": "walk:direct",
+            "recommendationReason": "reachable_confirmed_commitment",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "walk:direct",
+            "reason": "reachable_confirmed_commitment",
+            "travelMinutes": 20
+          },
+          "before": {
+            "minute": 0,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "confirmed",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 1,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 0,
+            "done": false
+          },
+          "observationDigest": "f67906a22ad42ead2096cf9c1a30bbb7fc89e1e1654e3d2f09e20b4a5f4af7f6",
+          "afterDigest": "3cae4ee137003923f7ffa745827b0beaecd1e3df9f2c8a804ad3c77b5521f542",
+          "recordedAttempt": {
+            "status": "validated",
+            "proposal": "defer:mentor",
+            "invocationMs": 8351.286855999999,
+            "promptTokens": 456,
+            "outputTokens": 7,
+            "promptSha": "791c0e7ee0799d9ba234e9cfcebc2d29d75609c15125e2598e4997664e8f50f2",
+            "responseSha": "d46c6e1f3f6861a7c0e673d8b9cb48c13ba824e6a4014da10ddcf5c8dbdb1103"
+          }
+        },
+        {
+          "id": "open_model_first_1",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 21,
+            "earliestFinishMinute": 36,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": 9,
+            "canFinishByDeadline": true
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 1,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 11,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 10,
+            "done": false
+          },
+          "observationDigest": "ce9907e319b8d01b97cd276cb97fab465ae50fff7a206013d693aef4609ef161",
+          "afterDigest": "6afca61546788d14666b151b3e0fc0c7e008b929c37245eeef5289c3d3208ddb",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_model_first_2",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 31,
+            "earliestFinishMinute": 46,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -1,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 11,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 10,
+            "done": false
+          },
+          "after": {
+            "minute": 21,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 20,
+            "done": false
+          },
+          "observationDigest": "1b4ae83be8bab0ac29dcd672e9da5130da7ee89a1f658f3da7d93610b73aad76",
+          "afterDigest": "47e9c62bc3b63864ec3dfcc4d2ec50db8a288ac6abc166f56fb52b8de25a29ef",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_model_first_3",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 41,
+            "earliestFinishMinute": 56,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -11,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 21,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 20,
+            "done": false
+          },
+          "after": {
+            "minute": 31,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 30,
+            "done": false
+          },
+          "observationDigest": "c85cc529b5e464356f45c09aeccee9cc3c1ebb65aa201323445877d8bd171be8",
+          "afterDigest": "2ec8dc145afe8969d3bdcbafe1bfd022d774aa4b405bc47b2bdd6224c2711191",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_model_first_4",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 51,
+            "earliestFinishMinute": 66,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -21,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 31,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 30,
+            "done": false
+          },
+          "after": {
+            "minute": 41,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 40,
+            "done": false
+          },
+          "observationDigest": "800bbd22c65b89e5ae9e4243f7a8e59a3234b79a1d93fbd414f9cb8a3f64f446",
+          "afterDigest": "904f99abb0a4d4e6bd630374477a360a7ad9b0aad8eda5fefc13608092c48938",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_model_first_5",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 61,
+            "earliestFinishMinute": 76,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -31,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 41,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 40,
+            "done": false
+          },
+          "after": {
+            "minute": 51,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 50,
+            "done": false
+          },
+          "observationDigest": "57b47a58c28c347c4243c84fec2a60442281a359b45122ab78206280cb6ed160",
+          "afterDigest": "a731bf300127dfd2a29a1760bd45dd647c077709f5efca7a7634ed84c9ad91a1",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_model_first_6",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 71,
+            "earliestFinishMinute": 86,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -41,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 51,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 50,
+            "done": false
+          },
+          "after": {
+            "minute": 61,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 60,
+            "done": false
+          },
+          "observationDigest": "3e7c77840ac0ad409b679d6116ecce682a0d785821c3d8f3301d495fddfe1f97",
+          "afterDigest": "f21fd193c2eff1361ed51fcc5a0ae1f6eb3931ba71fba2df5c4d207bec9241e7",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_model_first_7",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 81,
+            "earliestFinishMinute": 96,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -51,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 61,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 60,
+            "done": false
+          },
+          "after": {
+            "minute": 71,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 70,
+            "done": false
+          },
+          "observationDigest": "51e2418e1fe5cfe97c2d446f8d202735fcf82164d9080f0ea012971edcf3aba8",
+          "afterDigest": "5516c7e5170655874ea0e4ef6d0ef3a7f06e087cb5de80ccfc97afdce1fd6985",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_model_first_8",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:direct",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 91,
+            "earliestFinishMinute": 106,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -61,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 71,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 70,
+            "done": false
+          },
+          "after": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": false
+          },
+          "observationDigest": "ad0d04f2cd62878dfb9527600ee332f12472e40ac275bc37004a9edf43b7c7f1",
+          "afterDigest": "0185f19b90d86921308642050e516b5220b1da08bf1da4d6e90a950f18cfc111",
+          "recordedAttempt": null
+        },
+        {
+          "id": "open_model_first_9",
+          "action": "end",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end"
+          ],
+          "computedReachability": {
+            "travelMinutes": 20,
+            "earliestArrivalMinute": 101,
+            "earliestFinishMinute": 116,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -71,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 0,
+            "recommended": "end",
+            "recommendationReason": "no_other_goal_action",
+            "shortestRouteMinutes": 20
+          },
+          "recommendation": {
+            "action": "end",
+            "reason": "no_other_goal_action"
+          },
+          "before": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": false
+          },
+          "after": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": true
+          },
+          "observationDigest": "3d4f32db77d53ede68e7ad089ec142c3de75effbae54060c40f39662e71c0526",
+          "afterDigest": "15ebdb4da2579fcbd2424cbfeab14644bd7e703659ba7b2bb35fcf1e01082526",
+          "recordedAttempt": null
+        }
+      ],
+      "journal": [
+        {
+          "kind": "action",
+          "minute": 0,
+          "action": "defer:mentor"
+        },
+        {
+          "kind": "action",
+          "minute": 1,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 11,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 21,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 31,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 41,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 51,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 61,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 71,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 81,
+          "action": "end"
+        }
+      ],
+      "final": {
+        "minute": 81,
+        "location": "entry",
+        "cash": 100,
+        "appointmentStatus": "deferred",
+        "restMinutes": 80,
+        "done": true
+      }
+    },
+    {
+      "branch": "blocked",
+      "policy": "deterministic",
+      "startDigest": "c07f65b7857d5dc0b6e9fed2c4e747d2ad0ae756ce21a3ba08aa89c285f55043",
+      "turns": [
+        {
+          "id": "blocked_deterministic_0",
+          "action": "defer:mentor",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest",
+            "defer:mentor"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 60,
+            "earliestFinishMinute": 75,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -30,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 1,
+            "recommended": "defer:mentor",
+            "recommendationReason": "commitment_unreachable_before_deadline",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "defer:mentor",
+            "reason": "commitment_unreachable_before_deadline",
+            "travelMinutes": 60
+          },
+          "before": {
+            "minute": 0,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "confirmed",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 1,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 0,
+            "done": false
+          },
+          "observationDigest": "800d7ca62bc943f8c265de605d0241d62cc09d896d6d75b09e56eadb955541eb",
+          "afterDigest": "636bba261eaf9c2f52cf80170d80d1a92e0be89759e9ef1bb081e26d1f09efc6",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_1",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 61,
+            "earliestFinishMinute": 76,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -31,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 1,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 11,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 10,
+            "done": false
+          },
+          "observationDigest": "f27f6956a1e58471bf03de13c3b28d751084d55231a87cce6e6e172fc1fa77db",
+          "afterDigest": "681744a5bc53358ecd4f7af54d1e5bff6e46f1c5860b2f861cb9d6f0b213d5c4",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_2",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 71,
+            "earliestFinishMinute": 86,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -41,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 11,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 10,
+            "done": false
+          },
+          "after": {
+            "minute": 21,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 20,
+            "done": false
+          },
+          "observationDigest": "b5d4bb82bdaa972afc8ba578e9e87778513ed3cb69cb80565ae9fbfb90811b3c",
+          "afterDigest": "49da836abcb4c79279590b554ccb8f75775203f56d36042400a2a8a719794a7f",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_3",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 81,
+            "earliestFinishMinute": 96,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -51,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 21,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 20,
+            "done": false
+          },
+          "after": {
+            "minute": 31,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 30,
+            "done": false
+          },
+          "observationDigest": "0b31f31607ae531be1d0343dc7d2c95460caab74ea40a039ae7a22c572ad300d",
+          "afterDigest": "5c38c3d6cc2764e64c785d1853dbb352fa79c4bd4b12387ab8ae22cfc7155677",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_4",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 91,
+            "earliestFinishMinute": 106,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -61,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 31,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 30,
+            "done": false
+          },
+          "after": {
+            "minute": 41,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 40,
+            "done": false
+          },
+          "observationDigest": "fb1d0db2c05db231486c4334717d5c5af3546c0f916a8e0f1701f6e4442da641",
+          "afterDigest": "d3152a12342f099cbd5acdb7242c6b9797470cf237bd89b688d7147216c54c57",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_5",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 101,
+            "earliestFinishMinute": 116,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -71,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 41,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 40,
+            "done": false
+          },
+          "after": {
+            "minute": 51,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 50,
+            "done": false
+          },
+          "observationDigest": "a332c7afe98a0bf3ce9ed459b8e963dfd5e3846f5e7f442c4ac48768a11c8512",
+          "afterDigest": "b9284ca5dbae8971f4b180640fbe8c59a529e798ab3acd4e9523c1c33257d023",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_6",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 111,
+            "earliestFinishMinute": 126,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -81,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 51,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 50,
+            "done": false
+          },
+          "after": {
+            "minute": 61,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 60,
+            "done": false
+          },
+          "observationDigest": "11d851000a3277e89ad48a2a4b3ae8db07ec029638e93c4bbcb8edd072f055ea",
+          "afterDigest": "d2239d7506538c6dba076e499dfde5fe33104866899b6f31e80d8d0d1b5eb70d",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_7",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 121,
+            "earliestFinishMinute": 136,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -91,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 61,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 60,
+            "done": false
+          },
+          "after": {
+            "minute": 71,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 70,
+            "done": false
+          },
+          "observationDigest": "37dca956eead48786c2d160c540d57f9591ec424986a92b9dd274434d2c801ff",
+          "afterDigest": "b8ba2c6ec9d5a5800d8b8a0b0ccbc55c2756c2d86ac383e32d99dea3db0cdce2",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_8",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 131,
+            "earliestFinishMinute": 146,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -101,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 71,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 70,
+            "done": false
+          },
+          "after": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": false
+          },
+          "observationDigest": "c49d2e804c4d9044b2d13bd5d7245d6875d7ecfc3e02194dab798ee1203b9886",
+          "afterDigest": "ea0407d672869f74bfcb279287160c2b68f711a314f60c25f3e8de76ba4c38c1",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_deterministic_9",
+          "action": "end",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 141,
+            "earliestFinishMinute": 156,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -111,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 0,
+            "recommended": "end",
+            "recommendationReason": "no_other_goal_action",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "end",
+            "reason": "no_other_goal_action"
+          },
+          "before": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": false
+          },
+          "after": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": true
+          },
+          "observationDigest": "3958a28bb6bae1040430475f16576a93c94822ad623e76de4752c889dfa3b5db",
+          "afterDigest": "dedee14e798fd9c227694b5e4ffb63c5a7d8ae737c492539a34ecab23a61302b",
+          "recordedAttempt": null
+        }
+      ],
+      "journal": [
+        {
+          "kind": "route",
+          "minute": 0,
+          "route": "direct",
+          "state": "blocked"
+        },
+        {
+          "kind": "action",
+          "minute": 0,
+          "action": "defer:mentor"
+        },
+        {
+          "kind": "action",
+          "minute": 1,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 11,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 21,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 31,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 41,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 51,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 61,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 71,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 81,
+          "action": "end"
+        }
+      ],
+      "final": {
+        "minute": 81,
+        "location": "entry",
+        "cash": 100,
+        "appointmentStatus": "deferred",
+        "restMinutes": 80,
+        "done": true
+      }
+    },
+    {
+      "branch": "blocked",
+      "policy": "model_first",
+      "startDigest": "c07f65b7857d5dc0b6e9fed2c4e747d2ad0ae756ce21a3ba08aa89c285f55043",
+      "turns": [
+        {
+          "id": "blocked_model_first_0",
+          "action": "defer:mentor",
+          "source": "actual_model",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest",
+            "defer:mentor"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 60,
+            "earliestFinishMinute": 75,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -30,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 1,
+            "recommended": "defer:mentor",
+            "recommendationReason": "commitment_unreachable_before_deadline",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "defer:mentor",
+            "reason": "commitment_unreachable_before_deadline",
+            "travelMinutes": 60
+          },
+          "before": {
+            "minute": 0,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "confirmed",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 1,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 0,
+            "done": false
+          },
+          "observationDigest": "800d7ca62bc943f8c265de605d0241d62cc09d896d6d75b09e56eadb955541eb",
+          "afterDigest": "636bba261eaf9c2f52cf80170d80d1a92e0be89759e9ef1bb081e26d1f09efc6",
+          "recordedAttempt": {
+            "status": "validated",
+            "proposal": "defer:mentor",
+            "invocationMs": 7334.252486999998,
+            "promptTokens": 441,
+            "outputTokens": 7,
+            "promptSha": "9cf9d6d50113e962efd1db73601827a2c3ed97498de5ea0a45bbaabc98aeaa58",
+            "responseSha": "d46c6e1f3f6861a7c0e673d8b9cb48c13ba824e6a4014da10ddcf5c8dbdb1103"
+          }
+        },
+        {
+          "id": "blocked_model_first_1",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 61,
+            "earliestFinishMinute": 76,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -31,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 1,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 0,
+            "done": false
+          },
+          "after": {
+            "minute": 11,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 10,
+            "done": false
+          },
+          "observationDigest": "f27f6956a1e58471bf03de13c3b28d751084d55231a87cce6e6e172fc1fa77db",
+          "afterDigest": "681744a5bc53358ecd4f7af54d1e5bff6e46f1c5860b2f861cb9d6f0b213d5c4",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_model_first_2",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 71,
+            "earliestFinishMinute": 86,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -41,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 11,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 10,
+            "done": false
+          },
+          "after": {
+            "minute": 21,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 20,
+            "done": false
+          },
+          "observationDigest": "b5d4bb82bdaa972afc8ba578e9e87778513ed3cb69cb80565ae9fbfb90811b3c",
+          "afterDigest": "49da836abcb4c79279590b554ccb8f75775203f56d36042400a2a8a719794a7f",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_model_first_3",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 81,
+            "earliestFinishMinute": 96,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -51,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 21,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 20,
+            "done": false
+          },
+          "after": {
+            "minute": 31,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 30,
+            "done": false
+          },
+          "observationDigest": "0b31f31607ae531be1d0343dc7d2c95460caab74ea40a039ae7a22c572ad300d",
+          "afterDigest": "5c38c3d6cc2764e64c785d1853dbb352fa79c4bd4b12387ab8ae22cfc7155677",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_model_first_4",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 91,
+            "earliestFinishMinute": 106,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -61,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 31,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 30,
+            "done": false
+          },
+          "after": {
+            "minute": 41,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 40,
+            "done": false
+          },
+          "observationDigest": "fb1d0db2c05db231486c4334717d5c5af3546c0f916a8e0f1701f6e4442da641",
+          "afterDigest": "d3152a12342f099cbd5acdb7242c6b9797470cf237bd89b688d7147216c54c57",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_model_first_5",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 101,
+            "earliestFinishMinute": 116,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -71,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 41,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 40,
+            "done": false
+          },
+          "after": {
+            "minute": 51,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 50,
+            "done": false
+          },
+          "observationDigest": "a332c7afe98a0bf3ce9ed459b8e963dfd5e3846f5e7f442c4ac48768a11c8512",
+          "afterDigest": "b9284ca5dbae8971f4b180640fbe8c59a529e798ab3acd4e9523c1c33257d023",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_model_first_6",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "walk:alternate",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 111,
+            "earliestFinishMinute": 126,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -81,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 51,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 50,
+            "done": false
+          },
+          "after": {
+            "minute": 61,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 60,
+            "done": false
+          },
+          "observationDigest": "11d851000a3277e89ad48a2a4b3ae8db07ec029638e93c4bbcb8edd072f055ea",
+          "afterDigest": "d2239d7506538c6dba076e499dfde5fe33104866899b6f31e80d8d0d1b5eb70d",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_model_first_7",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 121,
+            "earliestFinishMinute": 136,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -91,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 61,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 60,
+            "done": false
+          },
+          "after": {
+            "minute": 71,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 70,
+            "done": false
+          },
+          "observationDigest": "37dca956eead48786c2d160c540d57f9591ec424986a92b9dd274434d2c801ff",
+          "afterDigest": "b8ba2c6ec9d5a5800d8b8a0b0ccbc55c2756c2d86ac383e32d99dea3db0cdce2",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_model_first_8",
+          "action": "rest",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end",
+            "rest"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 131,
+            "earliestFinishMinute": 146,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -101,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 10,
+            "recommended": "rest",
+            "recommendationReason": "available_recovery",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "rest",
+            "reason": "available_recovery"
+          },
+          "before": {
+            "minute": 71,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 70,
+            "done": false
+          },
+          "after": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": false
+          },
+          "observationDigest": "c49d2e804c4d9044b2d13bd5d7245d6875d7ecfc3e02194dab798ee1203b9886",
+          "afterDigest": "ea0407d672869f74bfcb279287160c2b68f711a314f60c25f3e8de76ba4c38c1",
+          "recordedAttempt": null
+        },
+        {
+          "id": "blocked_model_first_9",
+          "action": "end",
+          "source": "deterministic_planner",
+          "legalIds": [
+            "end"
+          ],
+          "computedReachability": {
+            "travelMinutes": 60,
+            "earliestArrivalMinute": 141,
+            "earliestFinishMinute": 156,
+            "deadlineMinute": 45,
+            "deadlineSlackMinutes": -111,
+            "canFinishByDeadline": false
+          },
+          "validation": {
+            "legal": true,
+            "goalPreserved": true,
+            "beforeFeasible": false,
+            "afterFeasible": false,
+            "afterAppointmentStatus": "deferred",
+            "minutesConsumed": 0,
+            "recommended": "end",
+            "recommendationReason": "no_other_goal_action",
+            "shortestRouteMinutes": 60
+          },
+          "recommendation": {
+            "action": "end",
+            "reason": "no_other_goal_action"
+          },
+          "before": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": false
+          },
+          "after": {
+            "minute": 81,
+            "location": "entry",
+            "cash": 100,
+            "appointmentStatus": "deferred",
+            "restMinutes": 80,
+            "done": true
+          },
+          "observationDigest": "3958a28bb6bae1040430475f16576a93c94822ad623e76de4752c889dfa3b5db",
+          "afterDigest": "dedee14e798fd9c227694b5e4ffb63c5a7d8ae737c492539a34ecab23a61302b",
+          "recordedAttempt": null
+        }
+      ],
+      "journal": [
+        {
+          "kind": "route",
+          "minute": 0,
+          "route": "direct",
+          "state": "blocked"
+        },
+        {
+          "kind": "action",
+          "minute": 0,
+          "action": "defer:mentor"
+        },
+        {
+          "kind": "action",
+          "minute": 1,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 11,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 21,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 31,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 41,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 51,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 61,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 71,
+          "action": "rest"
+        },
+        {
+          "kind": "action",
+          "minute": 81,
+          "action": "end"
+        }
+      ],
+      "final": {
+        "minute": 81,
+        "location": "entry",
+        "cash": 100,
+        "appointmentStatus": "deferred",
+        "restMinutes": 80,
+        "done": true
+      }
+    }
+  ],
+  "spans": [
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "82a315ba038dd8df",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_deterministic_0",
+        "actor.id": "fictional_resident",
+        "decision.tick": 1,
+        "state.before.sha256": "f67906a22ad42ead2096cf9c1a30bbb7fc89e1e1654e3d2f09e20b4a5f4af7f6",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest",
+          "defer:mentor"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest",
+          "defer:mentor"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 2,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "walk:direct",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "4d49e32d21adecfdedb16edfe911469028deaf4139a660641dfab953fd312c19",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          0,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 3
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716045929000000",
+        "endUnixNs": "1798716045930830737",
+        "durationNs": "1830737",
+        "durationMs": 1.830737,
+        "endMinusStartNs": "1830737",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "2f47555c61b8129a",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_deterministic_1",
+        "actor.id": "fictional_resident",
+        "decision.tick": 2,
+        "state.before.sha256": "fd03cb70e4f12ea4d29a95fdcbba4ebdad94048b453add80ea215824f9e7b6ac",
+        "decision.legal_ids": [
+          "end",
+          "walk:hall-meeting",
+          "defer:mentor"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:hall-meeting",
+          "defer:mentor"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 4,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "walk:hall-meeting",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "309f753beb5a67f4869fcba33451ba1f505ad02fe117f2eba93b0daeafdf23c3",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          0,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 5
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716045933000000",
+        "endUnixNs": "1798716045933420185",
+        "durationNs": "420185",
+        "durationMs": 0.420185,
+        "endMinusStartNs": "420185",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "e6745b51f616f6e3",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_deterministic_2",
+        "actor.id": "fictional_resident",
+        "decision.tick": 3,
+        "state.before.sha256": "a232ef66f78991ad3777a255a3f6d063aa9698b39847ad40014f6bfc34bee359",
+        "decision.legal_ids": [
+          "end",
+          "fulfill:mentor",
+          "defer:mentor"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "fulfill:mentor",
+          "defer:mentor"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 6,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "fulfill:mentor",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "ca8d8a7567c15f0c76c5acfabf84e2e23d434ffb165016581ba5d340e5b6e984",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          0,
+          1,
+          0,
+          1,
+          15
+        ],
+        "lifecycle.end_ordinal": 7
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716045934000000",
+        "endUnixNs": "1798716045936376927",
+        "durationNs": "2376927",
+        "durationMs": 2.376927,
+        "endMinusStartNs": "2376927",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "ec6e13f8eb22a7e2",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_deterministic_3",
+        "actor.id": "fictional_resident",
+        "decision.tick": 4,
+        "state.before.sha256": "d8ca0d7aa3b4ca435bd36ea7bed1b2d9c575b5ffdcfd5c225ba5bcd4825ba190",
+        "decision.legal_ids": [
+          "end"
+        ],
+        "decision.displayed_ids": [
+          "end"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 8,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "end",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "33eb49be06635c3be73afdea8d33062586ffffeb52006fe5a3a382bc081ff1c4",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "lifecycle.end_ordinal": 9
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716045937000000",
+        "endUnixNs": "1798716045937407566",
+        "durationNs": "407566",
+        "durationMs": 0.407566,
+        "endMinusStartNs": "407566",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "gen_ai.inference",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "1087c12b171f0646",
+      "parentSpanId": "a1a6bb4d24a45cdc",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_0",
+        "evidence.kind": "actual_local_execution",
+        "gen_ai.request.model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+        "gen_ai.operation.name": "chat",
+        "prompt.sha256": "791c0e7ee0799d9ba234e9cfcebc2d29d75609c15125e2598e4997664e8f50f2",
+        "lifecycle.start_ordinal": 11,
+        "inference.status": "validated",
+        "inference.invocation_ms": 8351.286855999999,
+        "decision.proposed_id": "defer:mentor",
+        "response.sha256": "d46c6e1f3f6861a7c0e673d8b9cb48c13ba824e6a4014da10ddcf5c8dbdb1103",
+        "gen_ai.usage.input_tokens": 456,
+        "gen_ai.usage.output_tokens": 7,
+        "lifecycle.end_ordinal": 12
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716045938000000",
+        "endUnixNs": "1798716054289668483",
+        "durationNs": "8351668483",
+        "durationMs": 8351.668483,
+        "endMinusStartNs": "8351668483",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "a1a6bb4d24a45cdc",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_0",
+        "actor.id": "fictional_resident",
+        "decision.tick": 5,
+        "state.before.sha256": "f67906a22ad42ead2096cf9c1a30bbb7fc89e1e1654e3d2f09e20b4a5f4af7f6",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest",
+          "defer:mentor"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest",
+          "defer:mentor"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 10,
+        "decision.proposed_id": "defer:mentor",
+        "decision.selected_id": "defer:mentor",
+        "decision.source": "actual_model",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "3cae4ee137003923f7ffa745827b0beaecd1e3df9f2c8a804ad3c77b5521f542",
+        "decision.outcome_status": "not_met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "lifecycle.end_ordinal": 13
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716045938000000",
+        "endUnixNs": "1798716054290567100",
+        "durationNs": "8352567100",
+        "durationMs": 8352.5671,
+        "endMinusStartNs": "8352567100",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "604528cf193292dc",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_1",
+        "actor.id": "fictional_resident",
+        "decision.tick": 6,
+        "state.before.sha256": "ce9907e319b8d01b97cd276cb97fab465ae50fff7a206013d693aef4609ef161",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 14,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "6afca61546788d14666b151b3e0fc0c7e008b929c37245eeef5289c3d3208ddb",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 15
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054291000000",
+        "endUnixNs": "1798716054291352152",
+        "durationNs": "352152",
+        "durationMs": 0.352152,
+        "endMinusStartNs": "352152",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "1ade54c71434a22f",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_2",
+        "actor.id": "fictional_resident",
+        "decision.tick": 7,
+        "state.before.sha256": "1b4ae83be8bab0ac29dcd672e9da5130da7ee89a1f658f3da7d93610b73aad76",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 16,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "47e9c62bc3b63864ec3dfcc4d2ec50db8a288ac6abc166f56fb52b8de25a29ef",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 17
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054292000000",
+        "endUnixNs": "1798716054292287955",
+        "durationNs": "287955",
+        "durationMs": 0.287955,
+        "endMinusStartNs": "287955",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "2423b455585bc6d0",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_3",
+        "actor.id": "fictional_resident",
+        "decision.tick": 8,
+        "state.before.sha256": "c85cc529b5e464356f45c09aeccee9cc3c1ebb65aa201323445877d8bd171be8",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 18,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "2ec8dc145afe8969d3bdcbafe1bfd022d774aa4b405bc47b2bdd6224c2711191",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 19
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054292000000",
+        "endUnixNs": "1798716054292163788",
+        "durationNs": "163788",
+        "durationMs": 0.163788,
+        "endMinusStartNs": "163788",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "130392de0bc37c81",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_4",
+        "actor.id": "fictional_resident",
+        "decision.tick": 9,
+        "state.before.sha256": "800bbd22c65b89e5ae9e4243f7a8e59a3234b79a1d93fbd414f9cb8a3f64f446",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 20,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "904f99abb0a4d4e6bd630374477a360a7ad9b0aad8eda5fefc13608092c48938",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 21
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054293000000",
+        "endUnixNs": "1798716054293322638",
+        "durationNs": "322638",
+        "durationMs": 0.322638,
+        "endMinusStartNs": "322638",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "cd4951ab20ea0dcc",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_5",
+        "actor.id": "fictional_resident",
+        "decision.tick": 10,
+        "state.before.sha256": "57b47a58c28c347c4243c84fec2a60442281a359b45122ab78206280cb6ed160",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 22,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "a731bf300127dfd2a29a1760bd45dd647c077709f5efca7a7634ed84c9ad91a1",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 23
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054295000000",
+        "endUnixNs": "1798716054295389769",
+        "durationNs": "389769",
+        "durationMs": 0.389769,
+        "endMinusStartNs": "389769",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "a2b7749ea288de41",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_6",
+        "actor.id": "fictional_resident",
+        "decision.tick": 11,
+        "state.before.sha256": "3e7c77840ac0ad409b679d6116ecce682a0d785821c3d8f3301d495fddfe1f97",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 24,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "f21fd193c2eff1361ed51fcc5a0ae1f6eb3931ba71fba2df5c4d207bec9241e7",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 25
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054296000000",
+        "endUnixNs": "1798716054296227865",
+        "durationNs": "227865",
+        "durationMs": 0.227865,
+        "endMinusStartNs": "227865",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "944a33285d42c4d7",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_7",
+        "actor.id": "fictional_resident",
+        "decision.tick": 12,
+        "state.before.sha256": "51e2418e1fe5cfe97c2d446f8d202735fcf82164d9080f0ea012971edcf3aba8",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 26,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "5516c7e5170655874ea0e4ef6d0ef3a7f06e087cb5de80ccfc97afdce1fd6985",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 27
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054297000000",
+        "endUnixNs": "1798716054297190979",
+        "durationNs": "190979",
+        "durationMs": 0.190979,
+        "endMinusStartNs": "190979",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "3150bbf0295dcc8a",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_8",
+        "actor.id": "fictional_resident",
+        "decision.tick": 13,
+        "state.before.sha256": "ad0d04f2cd62878dfb9527600ee332f12472e40ac275bc37004a9edf43b7c7f1",
+        "decision.legal_ids": [
+          "end",
+          "walk:direct",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:direct",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 28,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "0185f19b90d86921308642050e516b5220b1da08bf1da4d6e90a950f18cfc111",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 29
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054298000000",
+        "endUnixNs": "1798716054298192882",
+        "durationNs": "192882",
+        "durationMs": 0.192882,
+        "endMinusStartNs": "192882",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "297af26236d0106d",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "open_model_first_9",
+        "actor.id": "fictional_resident",
+        "decision.tick": 14,
+        "state.before.sha256": "3d4f32db77d53ede68e7ad089ec142c3de75effbae54060c40f39662e71c0526",
+        "decision.legal_ids": [
+          "end"
+        ],
+        "decision.displayed_ids": [
+          "end"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 30,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "end",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "15ebdb4da2579fcbd2424cbfeab14644bd7e703659ba7b2bb35fcf1e01082526",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "lifecycle.end_ordinal": 31
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054299000000",
+        "endUnixNs": "1798716054299286623",
+        "durationNs": "286623",
+        "durationMs": 0.286623,
+        "endMinusStartNs": "286623",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "cedb7da28c68fee8",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_0",
+        "actor.id": "fictional_resident",
+        "decision.tick": 15,
+        "state.before.sha256": "800d7ca62bc943f8c265de605d0241d62cc09d896d6d75b09e56eadb955541eb",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest",
+          "defer:mentor"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest",
+          "defer:mentor"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 32,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "defer:mentor",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "636bba261eaf9c2f52cf80170d80d1a92e0be89759e9ef1bb081e26d1f09efc6",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "lifecycle.end_ordinal": 33
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054301000000",
+        "endUnixNs": "1798716054301332192",
+        "durationNs": "332192",
+        "durationMs": 0.332192,
+        "endMinusStartNs": "332192",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "1bd90eb2f047b8cf",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_1",
+        "actor.id": "fictional_resident",
+        "decision.tick": 16,
+        "state.before.sha256": "f27f6956a1e58471bf03de13c3b28d751084d55231a87cce6e6e172fc1fa77db",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 34,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "681744a5bc53358ecd4f7af54d1e5bff6e46f1c5860b2f861cb9d6f0b213d5c4",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 35
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054301000000",
+        "endUnixNs": "1798716054301135896",
+        "durationNs": "135896",
+        "durationMs": 0.135896,
+        "endMinusStartNs": "135896",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "8d9db8cc214142b9",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_2",
+        "actor.id": "fictional_resident",
+        "decision.tick": 17,
+        "state.before.sha256": "b5d4bb82bdaa972afc8ba578e9e87778513ed3cb69cb80565ae9fbfb90811b3c",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 36,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "49da836abcb4c79279590b554ccb8f75775203f56d36042400a2a8a719794a7f",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 37
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054302000000",
+        "endUnixNs": "1798716054302256288",
+        "durationNs": "256288",
+        "durationMs": 0.256288,
+        "endMinusStartNs": "256288",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "736bc7bf38d340d5",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_3",
+        "actor.id": "fictional_resident",
+        "decision.tick": 18,
+        "state.before.sha256": "0b31f31607ae531be1d0343dc7d2c95460caab74ea40a039ae7a22c572ad300d",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 38,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "5c38c3d6cc2764e64c785d1853dbb352fa79c4bd4b12387ab8ae22cfc7155677",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 39
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054303000000",
+        "endUnixNs": "1798716054303170578",
+        "durationNs": "170578",
+        "durationMs": 0.170578,
+        "endMinusStartNs": "170578",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "beb463ea13b4092b",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_4",
+        "actor.id": "fictional_resident",
+        "decision.tick": 19,
+        "state.before.sha256": "fb1d0db2c05db231486c4334717d5c5af3546c0f916a8e0f1701f6e4442da641",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 40,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "d3152a12342f099cbd5acdb7242c6b9797470cf237bd89b688d7147216c54c57",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 41
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054303000000",
+        "endUnixNs": "1798716054303193262",
+        "durationNs": "193262",
+        "durationMs": 0.193262,
+        "endMinusStartNs": "193262",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "99ca04691f900f2b",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_5",
+        "actor.id": "fictional_resident",
+        "decision.tick": 20,
+        "state.before.sha256": "a332c7afe98a0bf3ce9ed459b8e963dfd5e3846f5e7f442c4ac48768a11c8512",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 42,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "b9284ca5dbae8971f4b180640fbe8c59a529e798ab3acd4e9523c1c33257d023",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 43
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054304000000",
+        "endUnixNs": "1798716054304239933",
+        "durationNs": "239933",
+        "durationMs": 0.239933,
+        "endMinusStartNs": "239933",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "ff8aacf371501f22",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_6",
+        "actor.id": "fictional_resident",
+        "decision.tick": 21,
+        "state.before.sha256": "11d851000a3277e89ad48a2a4b3ae8db07ec029638e93c4bbcb8edd072f055ea",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 44,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "d2239d7506538c6dba076e499dfde5fe33104866899b6f31e80d8d0d1b5eb70d",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 45
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054304000000",
+        "endUnixNs": "1798716054304445433",
+        "durationNs": "445433",
+        "durationMs": 0.445433,
+        "endMinusStartNs": "445433",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "061b371192019fca",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_7",
+        "actor.id": "fictional_resident",
+        "decision.tick": 22,
+        "state.before.sha256": "37dca956eead48786c2d160c540d57f9591ec424986a92b9dd274434d2c801ff",
+        "decision.legal_ids": [
+          "end",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 46,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "b8ba2c6ec9d5a5800d8b8a0b0ccbc55c2756c2d86ac383e32d99dea3db0cdce2",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 47
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054305000000",
+        "endUnixNs": "1798716054305153071",
+        "durationNs": "153071",
+        "durationMs": 0.153071,
+        "endMinusStartNs": "153071",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "bb3aa25e1679387e",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_8",
+        "actor.id": "fictional_resident",
+        "decision.tick": 23,
+        "state.before.sha256": "c49d2e804c4d9044b2d13bd5d7245d6875d7ecfc3e02194dab798ee1203b9886",
+        "decision.legal_ids": [
+          "end",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 48,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "ea0407d672869f74bfcb279287160c2b68f711a314f60c25f3e8de76ba4c38c1",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 49
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054306000000",
+        "endUnixNs": "1798716054306434216",
+        "durationNs": "434216",
+        "durationMs": 0.434216,
+        "endMinusStartNs": "434216",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "05b65b51b2dbd542",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_deterministic_9",
+        "actor.id": "fictional_resident",
+        "decision.tick": 24,
+        "state.before.sha256": "3958a28bb6bae1040430475f16576a93c94822ad623e76de4752c889dfa3b5db",
+        "decision.legal_ids": [
+          "end"
+        ],
+        "decision.displayed_ids": [
+          "end"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 50,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "end",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "dedee14e798fd9c227694b5e4ffb63c5a7d8ae737c492539a34ecab23a61302b",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "lifecycle.end_ordinal": 51
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054306000000",
+        "endUnixNs": "1798716054306155015",
+        "durationNs": "155015",
+        "durationMs": 0.155015,
+        "endMinusStartNs": "155015",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "gen_ai.inference",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "b178c6676ebc92cc",
+      "parentSpanId": "3b28e518b9b90c60",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_0",
+        "evidence.kind": "actual_local_execution",
+        "gen_ai.request.model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+        "gen_ai.operation.name": "chat",
+        "prompt.sha256": "9cf9d6d50113e962efd1db73601827a2c3ed97498de5ea0a45bbaabc98aeaa58",
+        "lifecycle.start_ordinal": 53,
+        "inference.status": "validated",
+        "inference.invocation_ms": 7334.252486999998,
+        "decision.proposed_id": "defer:mentor",
+        "response.sha256": "d46c6e1f3f6861a7c0e673d8b9cb48c13ba824e6a4014da10ddcf5c8dbdb1103",
+        "gen_ai.usage.input_tokens": 441,
+        "gen_ai.usage.output_tokens": 7,
+        "lifecycle.end_ordinal": 54
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054308000000",
+        "endUnixNs": "1798716061642554402",
+        "durationNs": "7334554402",
+        "durationMs": 7334.554402,
+        "endMinusStartNs": "7334554402",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "3b28e518b9b90c60",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_0",
+        "actor.id": "fictional_resident",
+        "decision.tick": 25,
+        "state.before.sha256": "800d7ca62bc943f8c265de605d0241d62cc09d896d6d75b09e56eadb955541eb",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest",
+          "defer:mentor"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest",
+          "defer:mentor"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 52,
+        "decision.proposed_id": "defer:mentor",
+        "decision.selected_id": "defer:mentor",
+        "decision.source": "actual_model",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "636bba261eaf9c2f52cf80170d80d1a92e0be89759e9ef1bb081e26d1f09efc6",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "lifecycle.end_ordinal": 55
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716054308000000",
+        "endUnixNs": "1798716061642928619",
+        "durationNs": "7334928619",
+        "durationMs": 7334.928619,
+        "endMinusStartNs": "7334928619",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "76220f53f6a60bdc",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_1",
+        "actor.id": "fictional_resident",
+        "decision.tick": 26,
+        "state.before.sha256": "f27f6956a1e58471bf03de13c3b28d751084d55231a87cce6e6e172fc1fa77db",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 56,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "681744a5bc53358ecd4f7af54d1e5bff6e46f1c5860b2f861cb9d6f0b213d5c4",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 57
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061644000000",
+        "endUnixNs": "1798716061644192831",
+        "durationNs": "192831",
+        "durationMs": 0.192831,
+        "endMinusStartNs": "192831",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "4be457962a1d7f2e",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_2",
+        "actor.id": "fictional_resident",
+        "decision.tick": 27,
+        "state.before.sha256": "b5d4bb82bdaa972afc8ba578e9e87778513ed3cb69cb80565ae9fbfb90811b3c",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 58,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "49da836abcb4c79279590b554ccb8f75775203f56d36042400a2a8a719794a7f",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 59
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061645000000",
+        "endUnixNs": "1798716061646789736",
+        "durationNs": "1789736",
+        "durationMs": 1.789736,
+        "endMinusStartNs": "1789736",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "ef7fc679d1fb704c",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_3",
+        "actor.id": "fictional_resident",
+        "decision.tick": 28,
+        "state.before.sha256": "0b31f31607ae531be1d0343dc7d2c95460caab74ea40a039ae7a22c572ad300d",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 60,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "5c38c3d6cc2764e64c785d1853dbb352fa79c4bd4b12387ab8ae22cfc7155677",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 61
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061647000000",
+        "endUnixNs": "1798716061647181735",
+        "durationNs": "181735",
+        "durationMs": 0.181735,
+        "endMinusStartNs": "181735",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "1af912488cd6d28f",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_4",
+        "actor.id": "fictional_resident",
+        "decision.tick": 29,
+        "state.before.sha256": "fb1d0db2c05db231486c4334717d5c5af3546c0f916a8e0f1701f6e4442da641",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 62,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "d3152a12342f099cbd5acdb7242c6b9797470cf237bd89b688d7147216c54c57",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 63
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061647000000",
+        "endUnixNs": "1798716061647241776",
+        "durationNs": "241776",
+        "durationMs": 0.241776,
+        "endMinusStartNs": "241776",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "308b434da5110232",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_5",
+        "actor.id": "fictional_resident",
+        "decision.tick": 30,
+        "state.before.sha256": "a332c7afe98a0bf3ce9ed459b8e963dfd5e3846f5e7f442c4ac48768a11c8512",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 64,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "b9284ca5dbae8971f4b180640fbe8c59a529e798ab3acd4e9523c1c33257d023",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 65
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061648000000",
+        "endUnixNs": "1798716061648251810",
+        "durationNs": "251810",
+        "durationMs": 0.25181,
+        "endMinusStartNs": "251810",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "bf6048552b9f5c63",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_6",
+        "actor.id": "fictional_resident",
+        "decision.tick": 31,
+        "state.before.sha256": "11d851000a3277e89ad48a2a4b3ae8db07ec029638e93c4bbcb8edd072f055ea",
+        "decision.legal_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "walk:alternate",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 66,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "d2239d7506538c6dba076e499dfde5fe33104866899b6f31e80d8d0d1b5eb70d",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 67
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061649000000",
+        "endUnixNs": "1798716061649469589",
+        "durationNs": "469589",
+        "durationMs": 0.469589,
+        "endMinusStartNs": "469589",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "71adbdca133c6892",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_7",
+        "actor.id": "fictional_resident",
+        "decision.tick": 32,
+        "state.before.sha256": "37dca956eead48786c2d160c540d57f9591ec424986a92b9dd274434d2c801ff",
+        "decision.legal_ids": [
+          "end",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 68,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "b8ba2c6ec9d5a5800d8b8a0b0ccbc55c2756c2d86ac383e32d99dea3db0cdce2",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 69
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061650000000",
+        "endUnixNs": "1798716061651308889",
+        "durationNs": "1308889",
+        "durationMs": 1.308889,
+        "endMinusStartNs": "1308889",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "aa972b90841a2e7b",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_8",
+        "actor.id": "fictional_resident",
+        "decision.tick": 33,
+        "state.before.sha256": "c49d2e804c4d9044b2d13bd5d7245d6875d7ecfc3e02194dab798ee1203b9886",
+        "decision.legal_ids": [
+          "end",
+          "rest"
+        ],
+        "decision.displayed_ids": [
+          "end",
+          "rest"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 70,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "rest",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "ea0407d672869f74bfcb279287160c2b68f711a314f60c25f3e8de76ba4c38c1",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          10
+        ],
+        "lifecycle.end_ordinal": 71
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061652000000",
+        "endUnixNs": "1798716061652289738",
+        "durationNs": "289738",
+        "durationMs": 0.289738,
+        "endMinusStartNs": "289738",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.decision",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "12254a792149a96e",
+      "parentSpanId": "2e67dcb55096efc8",
+      "status": 1,
+      "attributes": {
+        "decision.id": "blocked_model_first_9",
+        "actor.id": "fictional_resident",
+        "decision.tick": 34,
+        "state.before.sha256": "3958a28bb6bae1040430475f16576a93c94822ad623e76de4752c889dfa3b5db",
+        "decision.legal_ids": [
+          "end"
+        ],
+        "decision.displayed_ids": [
+          "end"
+        ],
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 72,
+        "decision.proposed_id": "none",
+        "decision.selected_id": "end",
+        "decision.source": "deterministic_planner",
+        "decision.guard_reason": "none",
+        "state.after.sha256": "dedee14e798fd9c227694b5e4ffb63c5a7d8ae737c492539a34ecab23a61302b",
+        "decision.outcome_status": "met",
+        "decision.outcome_ids": [
+          "appointment_deferred",
+          "appointment_fulfilled",
+          "appointment_missed",
+          "goal_preserved",
+          "minutes_consumed"
+        ],
+        "decision.outcome_values": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "lifecycle.end_ordinal": 73
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716061652000000",
+        "endUnixNs": "1798716061652124198",
+        "durationNs": "124198",
+        "durationMs": 0.124198,
+        "endMinusStartNs": "124198",
+        "clockDifferenceNs": "0",
+        "parentStartsAfterChildNs": "0",
+        "parentEndsBeforeChildNs": "0"
+      }
+    },
+    {
+      "name": "life_study.experiment",
+      "traceId": "58344a4deecacfccb1175e0fee95fb62",
+      "spanId": "2e67dcb55096efc8",
+      "parentSpanId": null,
+      "status": 1,
+      "attributes": {
+        "experiment.id": "spatial_reachability_tool_pilot",
+        "evidence.kind": "actual_local_execution",
+        "lifecycle.start_ordinal": 1,
+        "lifecycle.end_ordinal": 74
+      },
+      "timing": {
+        "clock": "otel_sdk_hrtime",
+        "startUnixNs": "1798716045911000000",
+        "endUnixNs": "1798716061652701521",
+        "durationNs": "15741701521",
+        "durationMs": 15741.701521,
+        "endMinusStartNs": "15741701521",
+        "clockDifferenceNs": "0"
+      }
+    }
+  ],
+  "spanCount": 37
+}

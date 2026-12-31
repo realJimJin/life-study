@@ -1,0 +1,184 @@
+{
+  "record": {
+    "kind": "actual_stdio_mcp_synthetic_receipts",
+    "fictional": true,
+    "protocolVersion": "2025-06-18",
+    "tools": [
+      "life_study_sources",
+      "life_study_propose",
+      "life_study_review"
+    ],
+    "receipts": [
+      {
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "life-study-local-fixture-client",
+            "version": "1.0.0"
+          }
+        },
+        "result": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "serverInfo": {
+            "name": "life-study-intake-fixtures",
+            "version": "0.1.0"
+          },
+          "instructions": "Synthetic fixture data only. Host launch grants restrict reading. No user confirmations, personal records, or external connections."
+        }
+      },
+      {
+        "method": "tools/list",
+        "params": {},
+        "result": {
+          "tools": [
+            {
+              "name": "life_study_sources",
+              "description": "List fixture categories and host-granted read scopes. No real connector access.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "life_study_propose",
+              "description": "Stage only selected fictional fields with source evidence; never confirms them.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "fields"
+                ],
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "calendar",
+                      "finance",
+                      "work"
+                    ]
+                  },
+                  "fields": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 2,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "dailyHours",
+                        "commitments",
+                        "cash",
+                        "weeklyCost",
+                        "incomeOpportunity",
+                        "pay"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "life_study_review",
+              "description": "Review synthetic intake with pending proposals, source evidence, and missing required facts; no confirmation.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "life_study_propose",
+          "arguments": {
+            "source": "calendar",
+            "fields": [
+              "dailyHours",
+              "commitments"
+            ]
+          }
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"mode\":\"synthetic_fixture_only\",\"proposed\":[{\"id\":\"fact-1\",\"field\":\"dailyHours\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":4,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"estimate\",\"supersedes\":null,\"evidence\":{\"sourceRef\":\"fixture/calendar/7-day-window\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Conservative minimum available hours over seven fixture days after protected time\"}},{\"id\":\"fact-2\",\"field\":\"commitments\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":[{\"label\":\"Fictional school appointment\",\"dueDay\":3,\"hours\":2,\"status\":\"confirmed\"}],\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null,\"evidence\":{\"sourceRef\":\"fixture/calendar/7-day-window\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Explicit fixture appointment; user has not confirmed intake\"}}],\"unknown\":[],\"confirmationRequired\":true}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "life_study_propose",
+          "arguments": {
+            "source": "finance",
+            "fields": [
+              "cash",
+              "weeklyCost"
+            ]
+          }
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"mode\":\"synthetic_fixture_only\",\"proposed\":[{\"id\":\"fact-3\",\"field\":\"cash\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":600,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null,\"evidence\":{\"sourceRef\":\"fixture/finance/available-usd\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Unrestricted cash in fictional balance snapshot, integer USD\"}},{\"id\":\"fact-4\",\"field\":\"weeklyCost\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":60,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null,\"evidence\":{\"sourceRef\":\"fixture/finance/available-usd\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Explicit recurring weekly expense fixture, not extrapolated from balance\"}}],\"unknown\":[],\"confirmationRequired\":true}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "life_study_propose",
+          "arguments": {
+            "source": "work",
+            "fields": [
+              "incomeOpportunity",
+              "pay"
+            ]
+          }
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"mode\":\"synthetic_fixture_only\",\"proposed\":[{\"id\":\"fact-5\",\"field\":\"incomeOpportunity\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":\"variable\",\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null,\"evidence\":{\"sourceRef\":\"fixture/work/variable-income\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Fixture explicitly marks variable work; no guaranteed shifts\"}}],\"unknown\":[{\"field\":\"pay\",\"reason\":\"No compatible verified fixture value; never substitute zero or expected pay\"}],\"confirmationRequired\":true}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "life_study_review",
+          "arguments": {}
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"mode\":\"synthetic_fixture_only\",\"current\":{\"cash\":{\"id\":\"fact-3\",\"field\":\"cash\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":600,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null},\"dailyHours\":{\"id\":\"fact-1\",\"field\":\"dailyHours\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":4,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"estimate\",\"supersedes\":null},\"weeklyCost\":{\"id\":\"fact-4\",\"field\":\"weeklyCost\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":60,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null},\"pay\":null,\"incomeOpportunity\":{\"id\":\"fact-5\",\"field\":\"incomeOpportunity\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":\"variable\",\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null},\"prototype\":null,\"mentorConsent\":null,\"horizon\":null,\"scenario\":null,\"commitments\":{\"id\":\"fact-2\",\"field\":\"commitments\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":[{\"label\":\"Fictional school appointment\",\"dueDay\":3,\"hours\":2,\"status\":\"confirmed\"}],\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null},\"skills\":null,\"goals\":null,\"numericGoals\":null,\"identityContext\":null,\"locationConstraints\":null},\"pending\":{\"cash\":{\"id\":\"fact-3\",\"field\":\"cash\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":600,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null},\"dailyHours\":{\"id\":\"fact-1\",\"field\":\"dailyHours\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":4,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"estimate\",\"supersedes\":null},\"weeklyCost\":{\"id\":\"fact-4\",\"field\":\"weeklyCost\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":60,\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null},\"pay\":null,\"incomeOpportunity\":{\"id\":\"fact-5\",\"field\":\"incomeOpportunity\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":\"variable\",\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null},\"prototype\":null,\"mentorConsent\":null,\"horizon\":null,\"scenario\":null,\"commitments\":{\"id\":\"fact-2\",\"field\":\"commitments\",\"scope\":\"synthetic\",\"status\":\"proposed\",\"value\":[{\"label\":\"Fictional school appointment\",\"dueDay\":3,\"hours\":2,\"status\":\"confirmed\"}],\"source\":\"synthetic_fixture\",\"observedAt\":\"2026-12-31T00:00:00.000Z\",\"recordedAt\":\"2026-12-31T00:00:00.000Z\",\"confidence\":\"exact\",\"supersedes\":null},\"skills\":null,\"goals\":null,\"numericGoals\":null,\"identityContext\":null,\"locationConstraints\":null},\"readiness\":{\"ready\":false,\"missing\":[\"cash\",\"dailyHours\",\"weeklyCost\",\"incomeOpportunity\",\"commitments\",\"goals\"],\"proposed\":[\"cash\",\"dailyHours\",\"weeklyCost\",\"incomeOpportunity\",\"commitments\"],\"confirmedMeans\":\"confirmed by user, not independently verified\"},\"evidence\":{\"fact-1\":{\"sourceRef\":\"fixture/calendar/7-day-window\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Conservative minimum available hours over seven fixture days after protected time\"},\"fact-2\":{\"sourceRef\":\"fixture/calendar/7-day-window\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Explicit fixture appointment; user has not confirmed intake\"},\"fact-3\":{\"sourceRef\":\"fixture/finance/available-usd\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Unrestricted cash in fictional balance snapshot, integer USD\"},\"fact-4\":{\"sourceRef\":\"fixture/finance/available-usd\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Explicit recurring weekly expense fixture, not extrapolated from balance\"},\"fact-5\":{\"sourceRef\":\"fixture/work/variable-income\",\"asOf\":\"2026-12-31T00:00:00.000Z\",\"method\":\"Fixture explicitly marks variable work; no guaranteed shifts\"}}}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "recordSha256": "8ead9df62831394dfb3406595b80831c57d2f595c8e6bfde7d1212b8c3e1836e"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "life-study-spatial-replay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline synthetic spatial replay and local SDK lineage.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node ../atlas-mock/render.cjs && node --test tests/*.test.cjs",
+    "demo": "node ../atlas-mock/render.cjs && node replay.cjs"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/sdk-trace": "2.12.2",
+    "@opentelemetry/resources": "2.12.2"
+  },
+  "license": "AGPL-3.0-only"
+}

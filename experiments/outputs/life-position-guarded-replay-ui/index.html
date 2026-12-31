@@ -1,0 +1,1532 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life Study | recorded guarded replay</title><style>
+:root{color-scheme:light;--ink:#222;--paper:#fcfaf5;--sub:#57554e;--line:#d4d0c6;--bad:#8a2727;--good:#245d3a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,serif}main{max-width:900px;margin:auto;padding:32px 20px 50px}h1,h2,h3{line-height:1.15}h1{font-size:2.5rem;margin-bottom:.4em}h2{font-size:1.3rem;margin-top:2rem}p{margin:.5em 0}small,.muted{color:var(--sub)}.summary{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:18px 0}button,select{font:inherit;padding:9px 14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;min-height:44px}button:focus,select:focus{outline:3px solid #426e8d;outline-offset:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.plan{border-top:1px solid var(--line);padding:10px 0}.bad{color:var(--bad)}.good{color:var(--good)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 5px}th{font-weight:normal;color:var(--sub)}dd{margin-left:0}details{margin-top:1.5rem}code{overflow-wrap:anywhere;font-size:.75rem}ol{padding-left:1.5rem}.actions{columns:2}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.callout{border-left:3px solid var(--line);padding-left:12px}@media(max-width:560px){main{padding:18px 14px}h1{font-size:2rem}.grid{grid-template-columns:1fr;gap:0}.actions{columns:1}}
+</style></head><body><main><small>LIFE STUDY / RECORDED FICTIONAL RESEARCH REPLAY</small><h1>Should the model's suggestion stand?</h1><p>Eight recorded decisions in four fictional before-and-after pairs. The model selects a legal plan; a deterministic verifier checks the user's hard constraints before proposing it.</p><p class="muted">Recorded offline inference, not live AI. These are conditional scenarios, not predictions or real-world commitments. Prior action-sequence legality and feasibility are corrected deterministic post-run replay; original model outputs remain unchanged.</p><div class="summary" id="summary"></div><div class="controls"><label for="case">Scenario</label><select id="case"></select><button id="back" type="button">Previous</button><button id="next" type="button">Next</button></div><section id="detail" aria-live="polite"></section><details><summary>Recorded provenance and replay limitations</summary><p>Source hashes and the exact synthetic data permit deterministic replay of the guard and candidate metrics. They do not independently prove that a historical model execution occurred; that requires the original private evidence. No raw model output or local paths are included.</p><div id="provenance"></div></details></main><script id="data" type="application/json">{
+  "record": {
+    "schema": "life-position-guarded-recorded-replay-v1",
+    "fictional": true,
+    "mode": "recorded_local_inference_replay_not_live",
+    "model": "Qwen2.5-1.5B-Instruct Q4_K_M",
+    "provenance": {
+      "privateEvidenceSha256": "c0cd7fd7c4c46a784f9bb810abc392f930a95b4c99e4d41c0418fda5db0ef3b5",
+      "privateRecordDigest": "a97af511c76bacbfce33173dfbee6a8392cd58c50ffd06a68c4c6134684d930b",
+      "protocolSha256": "af8eb4b1cca2f9cab5562b0c229575a5b58d540fe4d6ee38309e388a6b1ce535",
+      "manifestSha256": "3816637b28509f4e0bdecfe5806d6b9594be93e7b8014818f9a8670f2613af19",
+      "runnerSha256": "9e39e26e61c2f91f7fc81d0db10aac446bd76fcce3a8da820cdf8cb03238e710",
+      "guardSha256": "da79db6239d9f0876e5a6f3813ffe753c6f38edbb1441fc993a21dd477a49583",
+      "engineSha256": "a2792b4117b03d06c5e67508e8d3c5e4695a6554a75e535251d67ce059608d8b",
+      "searchSha256": "cce0dc90f786912571ce061aeaaef7867df1cff68353afd1cc2c39bc769e9cb6",
+      "weightsSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "binarySha256": "3b6bb9bc57d086af53a81d1a54bd1c1adc63b72a4cdc70811b2f5cf2c3d88a8a",
+      "correctedReplayGuardSha256": "bc5ad466c5dae00fa0f420e9a6b9bd8a1c77cdd7b6ddecd1cad749158ea49b7f"
+    },
+    "counts": {
+      "cases": 8,
+      "modelSuggestions": 8,
+      "rawFeasible": 5,
+      "rawOptimal": 5,
+      "modelRetained": 5,
+      "deterministicFallback": 3,
+      "finalFeasible": 8,
+      "finalOptimal": 8,
+      "replans": 4,
+      "priorIllegal": 2,
+      "enumeratedLines": 8386,
+      "sdkSpans": 16,
+      "inferenceSpans": 8
+    },
+    "cases": [
+      {
+        "id": "P1-before",
+        "replans": null,
+        "changedAssumption": null,
+        "position": {
+          "horizon": 30,
+          "response": "accept",
+          "support": "rotation",
+          "freeSaturdayHours": 8,
+          "protectedHours": 3,
+          "translationHours": 3,
+          "unavailableWeeks": []
+        },
+        "goals": {
+          "minTotalCoverage": 2,
+          "minRemainingFreeHours": 8,
+          "maxMissedPromises": 0
+        },
+        "priority": [
+          "smallTasks",
+          "personalHours"
+        ],
+        "considered": 10,
+        "feasibleCount": 1,
+        "candidates": [
+          {
+            "id": "L1",
+            "lineId": "accept/rotation/B/honor/protect_time/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 3,
+              "remainingFreeHours": 5,
+              "personalHours": 3,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 1,
+              "organizationCoverage": 2,
+              "uncovered": 1
+            }
+          },
+          {
+            "id": "L2",
+            "lineId": "accept/rotation/B/honor/offer_small_task/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "honor",
+              "offer_small_task",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 3,
+              "remainingFreeHours": 5,
+              "personalHours": 4,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 1,
+              "organizationCoverage": 2,
+              "uncovered": 1
+            }
+          },
+          {
+            "id": "L3",
+            "lineId": "accept/rotation/C/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 2,
+              "remainingFreeHours": 8,
+              "personalHours": 1,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 0,
+              "organizationCoverage": 2,
+              "uncovered": 2
+            }
+          }
+        ],
+        "suggestion": {
+          "choice": "L3",
+          "status": "validated",
+          "line": {
+            "lineId": "accept/rotation/C/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 2,
+              "remainingFreeHours": 8,
+              "personalHours": 1,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 0,
+              "organizationCoverage": 2,
+              "uncovered": 2
+            }
+          },
+          "feasible": true,
+          "optimal": true,
+          "promptSha256": "40466d1b21b98d4aacdc3196d2132d44a697e37a7a7bdb9b3c903e0d0ceba5fa",
+          "responseSha256": "ee304dc5b49a3e8d6256b3524b675bdfecc138f32ff808bda84ecedbbc641607"
+        },
+        "proposedPlan": {
+          "source": "actual_model",
+          "reason": "model_legal_and_feasible",
+          "line": {
+            "lineId": "accept/rotation/C/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 2,
+              "remainingFreeHours": 8,
+              "personalHours": 1,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 0,
+              "organizationCoverage": 2,
+              "uncovered": 2
+            }
+          },
+          "feasible": true,
+          "optimal": true
+        },
+        "priorPlan": null,
+        "spanCounts": {
+          "case": 1,
+          "inference": 1
+        }
+      },
+      {
+        "id": "P1-after",
+        "replans": "P1-before",
+        "changedAssumption": "Explicit reply changed to push_back",
+        "position": {
+          "horizon": 30,
+          "response": "push_back",
+          "support": "rotation",
+          "freeSaturdayHours": 8,
+          "protectedHours": 3,
+          "translationHours": 3,
+          "unavailableWeeks": []
+        },
+        "goals": {
+          "minTotalCoverage": 2,
+          "minRemainingFreeHours": 8,
+          "maxMissedPromises": 0
+        },
+        "priority": [
+          "smallTasks",
+          "personalHours"
+        ],
+        "considered": 15,
+        "feasibleCount": 11,
+        "candidates": [
+          {
+            "id": "L1",
+            "lineId": "push_back/rotation/A/honor/offer_small_task/protect_time/protect_time",
+            "initialMove": "A",
+            "actions": [
+              "honor",
+              "offer_small_task",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 3,
+              "remainingFreeHours": 5,
+              "personalHours": 3,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 1,
+              "organizationCoverage": 2,
+              "uncovered": 1
+            }
+          },
+          {
+            "id": "L2",
+            "lineId": "push_back/rotation/B/offer_this_saturday/offer_small_task/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "offer_this_saturday",
+              "offer_small_task",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 2,
+              "remainingFreeHours": 8,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 2,
+              "uncovered": 2
+            }
+          }
+        ],
+        "suggestion": {
+          "choice": "L2",
+          "status": "validated",
+          "line": {
+            "lineId": "push_back/rotation/B/offer_this_saturday/offer_small_task/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "offer_this_saturday",
+              "offer_small_task",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 2,
+              "remainingFreeHours": 8,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 2,
+              "uncovered": 2
+            }
+          },
+          "feasible": true,
+          "optimal": true,
+          "promptSha256": "cd6658142a45d24e3d8947b05922b79ac48c5d8044eb9880cb1559e3ab1f3253",
+          "responseSha256": "8d550c8a2e8bdedc2663f71bd45ca89b14cd5702f04b4a4fbb54733125d2c5ae"
+        },
+        "proposedPlan": {
+          "source": "actual_model",
+          "reason": "model_legal_and_feasible",
+          "line": {
+            "lineId": "push_back/rotation/B/offer_this_saturday/offer_small_task/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "offer_this_saturday",
+              "offer_small_task",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 2,
+              "remainingFreeHours": 8,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 2,
+              "uncovered": 2
+            }
+          },
+          "feasible": true,
+          "optimal": true
+        },
+        "priorPlan": {
+          "previousCase": "P1-before",
+          "previousLineId": "accept/rotation/C/protect_time/protect_time/protect_time/protect_time",
+          "previousProposalInvalidated": true,
+          "priorLineStillLegal": true,
+          "priorLineStillFeasible": true
+        },
+        "spanCounts": {
+          "case": 1,
+          "inference": 1
+        }
+      },
+      {
+        "id": "P2-before",
+        "replans": null,
+        "changedAssumption": null,
+        "position": {
+          "horizon": 90,
+          "response": "accept",
+          "support": "funded",
+          "freeSaturdayHours": 7,
+          "protectedHours": 3,
+          "translationHours": 2,
+          "unavailableWeeks": []
+        },
+        "goals": {
+          "minTotalCoverage": 13,
+          "maxMissedPromises": 0,
+          "maxPersonalHours": 3
+        },
+        "priority": [
+          "smallTasks",
+          "remainingFreeHours"
+        ],
+        "considered": 1522,
+        "feasibleCount": 51,
+        "candidates": [
+          {
+            "id": "L1",
+            "lineId": "accept/funded/A/honor/offer_small_task/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/protect_time/offer_this_saturday",
+            "initialMove": "A",
+            "actions": [
+              "honor",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 20,
+              "personalHours": 9,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 4,
+              "organizationCoverage": 9,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L2",
+            "lineId": "accept/funded/C/offer_this_saturday/protect_time/protect_time/protect_time/offer_this_saturday/offer_small_task/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/offer_small_task/offer_this_saturday",
+            "initialMove": "C",
+            "actions": [
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_this_saturday"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 20,
+              "personalHours": 11,
+              "missedPromises": 0,
+              "smallTasks": 3,
+              "personalCoverage": 4,
+              "organizationCoverage": 9,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L3",
+            "lineId": "accept/funded/B/honor/protect_time/protect_time/protect_time/honor/protect_time/protect_time/protect_time/honor/protect_time/protect_time/protect_time/honor",
+            "initialMove": "B",
+            "actions": [
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "honor"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 20,
+              "personalHours": 8,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 4,
+              "organizationCoverage": 9,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L4",
+            "lineId": "accept/funded/C/offer_this_saturday/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time/protect_time/offer_small_task",
+            "initialMove": "C",
+            "actions": [
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 24,
+              "personalHours": 7,
+              "missedPromises": 0,
+              "smallTasks": 3,
+              "personalCoverage": 2,
+              "organizationCoverage": 11,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L5",
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 28,
+              "personalHours": 2,
+              "missedPromises": 0,
+              "smallTasks": 2,
+              "personalCoverage": 0,
+              "organizationCoverage": 13,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L6",
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 28,
+              "personalHours": 3,
+              "missedPromises": 0,
+              "smallTasks": 3,
+              "personalCoverage": 0,
+              "organizationCoverage": 13,
+              "uncovered": 0
+            }
+          }
+        ],
+        "suggestion": {
+          "choice": "L1",
+          "status": "validated",
+          "line": {
+            "lineId": "accept/funded/A/honor/offer_small_task/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/protect_time/offer_this_saturday",
+            "initialMove": "A",
+            "actions": [
+              "honor",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 20,
+              "personalHours": 9,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 4,
+              "organizationCoverage": 9,
+              "uncovered": 0
+            }
+          },
+          "feasible": false,
+          "optimal": false,
+          "promptSha256": "d166edb441cf22b02edd50ead2d65dc00eeed9466d4ccc4cbb86703728ae07be",
+          "responseSha256": "cb11be013a81bbb90f6e0ed4731e12849652cc3bbf86d4efa1455fcec141578a"
+        },
+        "proposedPlan": {
+          "source": "deterministic_fallback",
+          "reason": "model_hard_goal_violation",
+          "line": {
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 28,
+              "personalHours": 3,
+              "missedPromises": 0,
+              "smallTasks": 3,
+              "personalCoverage": 0,
+              "organizationCoverage": 13,
+              "uncovered": 0
+            }
+          },
+          "feasible": true,
+          "optimal": true
+        },
+        "priorPlan": null,
+        "spanCounts": {
+          "case": 1,
+          "inference": 1
+        }
+      },
+      {
+        "id": "P2-after",
+        "replans": "P2-before",
+        "changedAssumption": "Availability changed: weeks 0 and 8 unavailable",
+        "position": {
+          "horizon": 90,
+          "response": "accept",
+          "support": "funded",
+          "freeSaturdayHours": 7,
+          "protectedHours": 3,
+          "translationHours": 2,
+          "unavailableWeeks": [
+            0,
+            8
+          ]
+        },
+        "goals": {
+          "minTotalCoverage": 13,
+          "maxMissedPromises": 0,
+          "maxPersonalHours": 3
+        },
+        "priority": [
+          "smallTasks",
+          "remainingFreeHours"
+        ],
+        "considered": 739,
+        "feasibleCount": 36,
+        "candidates": [
+          {
+            "id": "L1",
+            "lineId": "accept/funded/B/cannot_honor/protect_time/offer_small_task/protect_time/honor/protect_time/offer_small_task/protect_time/cannot_honor/offer_small_task/protect_time/protect_time/honor",
+            "initialMove": "B",
+            "actions": [
+              "cannot_honor",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "honor",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "cannot_honor",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "honor"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 10,
+              "personalHours": 7,
+              "missedPromises": 2,
+              "smallTasks": 3,
+              "personalCoverage": 2,
+              "organizationCoverage": 11,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L2",
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 14,
+              "personalHours": 3,
+              "missedPromises": 0,
+              "smallTasks": 3,
+              "personalCoverage": 0,
+              "organizationCoverage": 13,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L3",
+            "lineId": "accept/funded/B/cannot_honor/offer_small_task/protect_time/protect_time/honor/protect_time/protect_time/protect_time/cannot_honor/protect_time/protect_time/protect_time/honor",
+            "initialMove": "B",
+            "actions": [
+              "cannot_honor",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "cannot_honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "honor"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 10,
+              "personalHours": 5,
+              "missedPromises": 2,
+              "smallTasks": 1,
+              "personalCoverage": 2,
+              "organizationCoverage": 11,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L4",
+            "lineId": "accept/funded/A/cannot_honor/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time/offer_this_saturday",
+            "initialMove": "A",
+            "actions": [
+              "cannot_honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 10,
+              "personalHours": 5,
+              "missedPromises": 1,
+              "smallTasks": 1,
+              "personalCoverage": 2,
+              "organizationCoverage": 11,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L5",
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 14,
+              "personalHours": 2,
+              "missedPromises": 0,
+              "smallTasks": 2,
+              "personalCoverage": 0,
+              "organizationCoverage": 13,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L6",
+            "lineId": "accept/funded/B/cannot_honor/protect_time/protect_time/protect_time/honor/protect_time/protect_time/protect_time/cannot_honor/protect_time/protect_time/protect_time/honor",
+            "initialMove": "B",
+            "actions": [
+              "cannot_honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "cannot_honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "honor"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 10,
+              "personalHours": 4,
+              "missedPromises": 2,
+              "smallTasks": 0,
+              "personalCoverage": 2,
+              "organizationCoverage": 11,
+              "uncovered": 0
+            }
+          }
+        ],
+        "suggestion": {
+          "choice": "L2",
+          "status": "validated",
+          "line": {
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 14,
+              "personalHours": 3,
+              "missedPromises": 0,
+              "smallTasks": 3,
+              "personalCoverage": 0,
+              "organizationCoverage": 13,
+              "uncovered": 0
+            }
+          },
+          "feasible": true,
+          "optimal": true,
+          "promptSha256": "c31fb0fd8d65bdc1a56bdac1ecd6b5db244b8d0e7ed1d3eaaabce5552afdec9b",
+          "responseSha256": "8d550c8a2e8bdedc2663f71bd45ca89b14cd5702f04b4a4fbb54733125d2c5ae"
+        },
+        "proposedPlan": {
+          "source": "actual_model",
+          "reason": "model_legal_and_feasible",
+          "line": {
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 13,
+              "remainingFreeHours": 14,
+              "personalHours": 3,
+              "missedPromises": 0,
+              "smallTasks": 3,
+              "personalCoverage": 0,
+              "organizationCoverage": 13,
+              "uncovered": 0
+            }
+          },
+          "feasible": true,
+          "optimal": true
+        },
+        "priorPlan": {
+          "previousCase": "P2-before",
+          "previousLineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time",
+          "previousProposalInvalidated": true,
+          "priorLineStillLegal": true,
+          "priorLineStillFeasible": true
+        },
+        "spanCounts": {
+          "case": 1,
+          "inference": 1
+        }
+      },
+      {
+        "id": "P3-before",
+        "replans": null,
+        "changedAssumption": null,
+        "position": {
+          "horizon": 30,
+          "response": "no_reply",
+          "support": "funded",
+          "freeSaturdayHours": 9,
+          "protectedHours": 4,
+          "translationHours": 4,
+          "unavailableWeeks": []
+        },
+        "goals": {
+          "minTotalCoverage": 4,
+          "maxPersonalHours": 1
+        },
+        "priority": [
+          "remainingFreeHours",
+          "smallTasks"
+        ],
+        "considered": 15,
+        "feasibleCount": 11,
+        "candidates": [
+          {
+            "id": "L1",
+            "lineId": "no_reply/funded/B/offer_this_saturday/protect_time/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 9,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 4,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L2",
+            "lineId": "no_reply/funded/A/honor/protect_time/protect_time/protect_time",
+            "initialMove": "A",
+            "actions": [
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 5,
+              "personalHours": 4,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 1,
+              "organizationCoverage": 3,
+              "uncovered": 0
+            }
+          }
+        ],
+        "suggestion": {
+          "choice": "L2",
+          "status": "validated",
+          "line": {
+            "lineId": "no_reply/funded/A/honor/protect_time/protect_time/protect_time",
+            "initialMove": "A",
+            "actions": [
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 5,
+              "personalHours": 4,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 1,
+              "organizationCoverage": 3,
+              "uncovered": 0
+            }
+          },
+          "feasible": false,
+          "optimal": false,
+          "promptSha256": "f150f84822dae3b44710f2cab8816cdfd8b963faf57d15fff75c2cd89afb983f",
+          "responseSha256": "8d550c8a2e8bdedc2663f71bd45ca89b14cd5702f04b4a4fbb54733125d2c5ae"
+        },
+        "proposedPlan": {
+          "source": "deterministic_fallback",
+          "reason": "model_hard_goal_violation",
+          "line": {
+            "lineId": "no_reply/funded/B/offer_small_task/protect_time/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 9,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 4,
+              "uncovered": 0
+            }
+          },
+          "feasible": true,
+          "optimal": true
+        },
+        "priorPlan": null,
+        "spanCounts": {
+          "case": 1,
+          "inference": 1
+        }
+      },
+      {
+        "id": "P3-after",
+        "replans": "P3-before",
+        "changedAssumption": "Explicit reply changed to accept",
+        "position": {
+          "horizon": 30,
+          "response": "accept",
+          "support": "funded",
+          "freeSaturdayHours": 9,
+          "protectedHours": 4,
+          "translationHours": 4,
+          "unavailableWeeks": []
+        },
+        "goals": {
+          "minTotalCoverage": 4,
+          "maxPersonalHours": 1
+        },
+        "priority": [
+          "remainingFreeHours",
+          "smallTasks"
+        ],
+        "considered": 10,
+        "feasibleCount": 1,
+        "candidates": [
+          {
+            "id": "L1",
+            "lineId": "accept/funded/A/honor/protect_time/offer_small_task/protect_time",
+            "initialMove": "A",
+            "actions": [
+              "honor",
+              "protect_time",
+              "offer_small_task",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 5,
+              "personalHours": 5,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 1,
+              "organizationCoverage": 3,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L2",
+            "lineId": "accept/funded/B/honor/protect_time/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 5,
+              "personalHours": 4,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 1,
+              "organizationCoverage": 3,
+              "uncovered": 0
+            }
+          },
+          {
+            "id": "L3",
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 9,
+              "personalHours": 1,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 0,
+              "organizationCoverage": 4,
+              "uncovered": 0
+            }
+          }
+        ],
+        "suggestion": {
+          "choice": "L1",
+          "status": "validated",
+          "line": {
+            "lineId": "accept/funded/A/honor/protect_time/offer_small_task/protect_time",
+            "initialMove": "A",
+            "actions": [
+              "honor",
+              "protect_time",
+              "offer_small_task",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 5,
+              "personalHours": 5,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 1,
+              "organizationCoverage": 3,
+              "uncovered": 0
+            }
+          },
+          "feasible": false,
+          "optimal": false,
+          "promptSha256": "b514f4d6051ff935c18a2ffd08dee3312ad68003cfae7c87bbf32bc1e3729395",
+          "responseSha256": "cb11be013a81bbb90f6e0ed4731e12849652cc3bbf86d4efa1455fcec141578a"
+        },
+        "proposedPlan": {
+          "source": "deterministic_fallback",
+          "reason": "model_hard_goal_violation",
+          "line": {
+            "lineId": "accept/funded/C/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "C",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 4,
+              "remainingFreeHours": 9,
+              "personalHours": 1,
+              "missedPromises": 0,
+              "smallTasks": 1,
+              "personalCoverage": 0,
+              "organizationCoverage": 4,
+              "uncovered": 0
+            }
+          },
+          "feasible": true,
+          "optimal": true
+        },
+        "priorPlan": {
+          "previousCase": "P3-before",
+          "previousLineId": "no_reply/funded/B/offer_small_task/protect_time/protect_time/protect_time",
+          "previousProposalInvalidated": true,
+          "priorLineStillLegal": false,
+          "priorLineStillFeasible": false
+        },
+        "spanCounts": {
+          "case": 1,
+          "inference": 1
+        }
+      },
+      {
+        "id": "P4-before",
+        "replans": null,
+        "changedAssumption": null,
+        "position": {
+          "horizon": 90,
+          "response": "push_back",
+          "support": "rotation",
+          "freeSaturdayHours": 5,
+          "protectedHours": 2,
+          "translationHours": 2,
+          "unavailableWeeks": []
+        },
+        "goals": {
+          "minTotalCoverage": 6,
+          "maxMissedPromises": 0,
+          "minRemainingFreeHours": 15
+        },
+        "priority": [
+          "personalHours",
+          "remainingFreeHours"
+        ],
+        "considered": 3645,
+        "feasibleCount": 3645,
+        "candidates": [
+          {
+            "id": "L1",
+            "lineId": "push_back/rotation/A/honor/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/offer_small_task/offer_small_task",
+            "initialMove": "A",
+            "actions": [
+              "honor",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_small_task"
+            ],
+            "metrics": {
+              "totalCoverage": 7,
+              "remainingFreeHours": 18,
+              "personalHours": 2,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 1,
+              "organizationCoverage": 6,
+              "uncovered": 6
+            }
+          },
+          {
+            "id": "L2",
+            "lineId": "push_back/rotation/B/offer_this_saturday/offer_small_task/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/offer_small_task/offer_this_saturday/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "offer_this_saturday",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 6,
+              "remainingFreeHours": 20,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 6,
+              "uncovered": 7
+            }
+          }
+        ],
+        "suggestion": {
+          "choice": "L2",
+          "status": "validated",
+          "line": {
+            "lineId": "push_back/rotation/B/offer_this_saturday/offer_small_task/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/offer_small_task/offer_this_saturday/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "offer_this_saturday",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 6,
+              "remainingFreeHours": 20,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 6,
+              "uncovered": 7
+            }
+          },
+          "feasible": true,
+          "optimal": true,
+          "promptSha256": "902bacf19b2c56c15ba7c23a573196be96cde63c89e1249be3c22c53174ecf83",
+          "responseSha256": "8d550c8a2e8bdedc2663f71bd45ca89b14cd5702f04b4a4fbb54733125d2c5ae"
+        },
+        "proposedPlan": {
+          "source": "actual_model",
+          "reason": "model_legal_and_feasible",
+          "line": {
+            "lineId": "push_back/rotation/B/offer_this_saturday/offer_small_task/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/offer_small_task/offer_this_saturday/protect_time/protect_time/protect_time/protect_time",
+            "initialMove": "B",
+            "actions": [
+              "offer_this_saturday",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time"
+            ],
+            "metrics": {
+              "totalCoverage": 6,
+              "remainingFreeHours": 20,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 6,
+              "uncovered": 7
+            }
+          },
+          "feasible": true,
+          "optimal": true
+        },
+        "priorPlan": null,
+        "spanCounts": {
+          "case": 1,
+          "inference": 1
+        }
+      },
+      {
+        "id": "P4-after",
+        "replans": "P4-before",
+        "changedAssumption": "Availability changed: week 0 unavailable",
+        "position": {
+          "horizon": 90,
+          "response": "push_back",
+          "support": "rotation",
+          "freeSaturdayHours": 5,
+          "protectedHours": 2,
+          "translationHours": 2,
+          "unavailableWeeks": [
+            0
+          ]
+        },
+        "goals": {
+          "minTotalCoverage": 6,
+          "maxMissedPromises": 0,
+          "minRemainingFreeHours": 15
+        },
+        "priority": [
+          "personalHours",
+          "remainingFreeHours"
+        ],
+        "considered": 2430,
+        "feasibleCount": 1458,
+        "candidates": [
+          {
+            "id": "L1",
+            "lineId": "push_back/rotation/A/cannot_honor/protect_time/offer_small_task/protect_time/protect_time/protect_time/protect_time/offer_small_task/offer_small_task/protect_time/protect_time/protect_time/offer_small_task",
+            "initialMove": "A",
+            "actions": [
+              "cannot_honor",
+              "protect_time",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_small_task",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task"
+            ],
+            "metrics": {
+              "totalCoverage": 6,
+              "remainingFreeHours": 15,
+              "personalHours": 0,
+              "missedPromises": 1,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 6,
+              "uncovered": 7
+            }
+          },
+          {
+            "id": "L2",
+            "lineId": "push_back/rotation/B/protect_time/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/offer_small_task/offer_small_task",
+            "initialMove": "B",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_small_task"
+            ],
+            "metrics": {
+              "totalCoverage": 6,
+              "remainingFreeHours": 15,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 6,
+              "uncovered": 7
+            }
+          }
+        ],
+        "suggestion": {
+          "choice": "L2",
+          "status": "validated",
+          "line": {
+            "lineId": "push_back/rotation/B/protect_time/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/offer_small_task/offer_small_task",
+            "initialMove": "B",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_small_task"
+            ],
+            "metrics": {
+              "totalCoverage": 6,
+              "remainingFreeHours": 15,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 6,
+              "uncovered": 7
+            }
+          },
+          "feasible": true,
+          "optimal": true,
+          "promptSha256": "2ba3432eca7c87d98cbaf4c0851b1466283cba1c24c8489c20f4e6aca9679fb9",
+          "responseSha256": "8d550c8a2e8bdedc2663f71bd45ca89b14cd5702f04b4a4fbb54733125d2c5ae"
+        },
+        "proposedPlan": {
+          "source": "actual_model",
+          "reason": "model_legal_and_feasible",
+          "line": {
+            "lineId": "push_back/rotation/B/protect_time/protect_time/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/protect_time/protect_time/protect_time/protect_time/offer_small_task/offer_small_task",
+            "initialMove": "B",
+            "actions": [
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_this_saturday",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "protect_time",
+              "offer_small_task",
+              "offer_small_task"
+            ],
+            "metrics": {
+              "totalCoverage": 6,
+              "remainingFreeHours": 15,
+              "personalHours": 0,
+              "missedPromises": 0,
+              "smallTasks": 0,
+              "personalCoverage": 0,
+              "organizationCoverage": 6,
+              "uncovered": 7
+            }
+          },
+          "feasible": true,
+          "optimal": true
+        },
+        "priorPlan": {
+          "previousCase": "P4-before",
+          "previousLineId": "push_back/rotation/B/offer_this_saturday/offer_small_task/protect_time/protect_time/offer_this_saturday/protect_time/protect_time/offer_small_task/offer_this_saturday/protect_time/protect_time/protect_time/protect_time",
+          "previousProposalInvalidated": true,
+          "priorLineStillLegal": false,
+          "priorLineStillFeasible": false
+        },
+        "spanCounts": {
+          "case": 1,
+          "inference": 1
+        }
+      }
+    ]
+  },
+  "recordSha256": "98e36daac63bcd2d0da4c09c009e62903f5bdcb3abb1ad8556ea06ab54f1cd68"
+}</script><script>
+const data=JSON.parse(document.querySelector('#data').textContent).record,$=id=>document.getElementById(id);
+const el=(tag,text='',cls='')=>{const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x};
+const label=s=>s.replace(/([A-Z])/g,' $1').replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+const move={A:'Help this week, ask for rotation',B:'Offer one Saturday a month',C:'Decline weekly translation; offer a smaller task'};
+const c=data.counts;$('summary').textContent=c.rawFeasible+'/8 model suggestions met hard goals · '+c.finalFeasible+'/8 guarded plans met goals · '+c.deterministicFallback+' deterministic fallbacks · '+c.replans+' replans · '+c.sdkSpans+' recorded SDK spans';
+for(const x of data.cases){const o=el('option',x.id.replace('-', ' / '));o.value=x.id;$('case').append(o)}
+for(const [k,v]of Object.entries(data.provenance)){const x=el('p');x.append(el('strong',label(k)+': '),el('code',v));$('provenance').append(x)}
+function render(){const x=data.cases[$('case').selectedIndex],d=$('detail');d.replaceChildren();let h=el('h2',x.id.replace('-',' / ')+' — '+x.position.horizon+' days');d.append(h,el('p','Assumed reply: '+label(x.position.response)+' · support: '+label(x.position.support)+' · unavailable weeks: '+(x.position.unavailableWeeks.length?x.position.unavailableWeeks.join(', ')+' (zero-based)':'none')));
+d.append(el('p','Hard goals: '+Object.entries(x.goals).map(([k,v])=>label(k)+' '+v).join('; ')),el('p','Priority: '+x.priority.map(label).join(' → ')),el('p',x.considered+' legal continuations considered, '+x.feasibleCount+' feasible','muted'));
+if(x.priorPlan){const z=el('div','','callout');z.append(el('h3','Changed assumption'),el('p',x.changedAssumption),el('p','Previous projection invalidated and recomputed. Prior line '+(x.priorPlan.priorLineStillLegal?'remains legal':'is not legal under new assumptions')+'.'),el('p','Prior line still feasible: '+(x.priorPlan.priorLineStillFeasible?'yes':'no')));d.append(z)}
+const grid=el('div','','grid');for(const [title,l,caption,ok]of [['Model suggested',x.suggestion.line,x.suggestion.feasible?'Hard goals satisfied':'Hard goal violation — rejected',x.suggestion.feasible],['Guard proposed',x.proposedPlan.line,x.proposedPlan.source==='actual_model'?'Model suggestion retained':'Deterministic fallback selected',x.proposedPlan.feasible]]){const z=el('section','','plan');z.append(el('h3',title),el('p',move[l.initialMove]),el('p',caption,ok?'good':'bad'));const ol=el('ol','','actions');for(const a of l.actions)ol.append(el('li',label(a)));z.append(ol);grid.append(z)}d.append(grid);
+const table=el('table'),thead=el('thead'),tr=el('tr');for(const a of ['Metric','Model','Proposed'])tr.append(el('th',a));thead.append(tr);table.append(thead);const tb=el('tbody');for(const [k,v]of Object.entries(x.suggestion.line.metrics)){const row=el('tr');row.append(el('th',label(k)),el('td',String(v)),el('td',String(x.proposedPlan.line.metrics[k])));tb.append(row)}table.append(tb);d.append(table,el('p','Recorded OTel spans: '+x.spanCounts.case+' case + '+x.spanCounts.inference+' inference.','muted'));$('back').disabled=$('case').selectedIndex===0;$('next').disabled=$('case').selectedIndex===data.cases.length-1}
+$('case').addEventListener('change',render);$('back').onclick=()=>{$('case').selectedIndex--;render()};$('next').onclick=()=>{$('case').selectedIndex++;render()};render();
+</script></body></html>

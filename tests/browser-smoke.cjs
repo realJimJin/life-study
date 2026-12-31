@@ -153,6 +153,46 @@ assert([390,1280].includes(width));
    assert(dim.doc<=dim.viewport,`Page overflows at ${width}: ${JSON.stringify(dim)}`);
    assert(await page.locator('#next').isVisible());
   }
+  // Real max-length unbroken user text must wrap without hiding or clipping content.
+  const longName='W'.repeat(54),longAction='W'.repeat(260),longReply='W'.repeat(300),
+    longRelationship='W'.repeat(130),longAutonomy='W'.repeat(140);
+  await page.locator('#customDetails summary').click();
+  await page.locator('#customName').fill(longName);
+  await page.locator('#customAction').fill(longAction);
+  await page.locator('#customAutonomy').fill('W'.repeat(100));
+  await page.getByRole('button',{name:'Add variation'}).click();
+  await page.locator('#outcomeDetails summary').click();
+  await page.locator('#responseText').fill(longReply);
+  await page.locator('#relationshipText').fill(longRelationship);
+  await page.locator('#autonomyText').fill(longAutonomy);
+  await page.getByRole('button',{name:'Apply assumptions'}).click();
+  async function assertTextFits(locator,expected,label){
+   assert((await locator.textContent()).includes(expected),label+' lost text');
+   const fits=await locator.evaluate(el=>{
+    const bounds=el.getBoundingClientRect(),range=document.createRange();
+    range.selectNodeContents(el);
+    return el.scrollWidth<=el.clientWidth+1&&Array.from(range.getClientRects()).every(r=>r.left>=bounds.left-1&&r.right<=bounds.right+1);
+   });
+   assert(fits,label+' has overflowing text');
+  }
+  for(const narrowWidth of [320,390,768,1280]){
+   await page.setViewportSize({width:narrowWidth,height:840});
+   await assertTextFits(page.locator('#selectedTitle'),longName,'selected title '+narrowWidth);
+   await assertTextFits(page.locator('#moves button').nth(3).locator('.title'),longName,'move label '+narrowWidth);
+   await page.locator('#steps button').nth(1).click();
+   await assertTextFits(page.locator('#replay h3'),longName,'replay move title '+narrowWidth);
+   await assertTextFits(page.locator('#replay p'),longAction,'replay action '+narrowWidth);
+   await page.locator('#steps button').nth(2).click();
+   await assertTextFits(page.locator('#replay h3'),longReply,'replay reply '+narrowWidth);
+   await page.locator('#steps button').nth(3).click();
+   await assertTextFits(page.locator('#replay p'),longRelationship,'replay relationship '+narrowWidth);
+   const row=page.locator('#comparison tr').nth(3);
+   await assertTextFits(row.locator('td').nth(0),longName,'summary title '+narrowWidth);
+   await assertTextFits(row.locator('td').nth(3),longRelationship,'summary relationship '+narrowWidth);
+   await assertTextFits(row.locator('td').nth(4),longAutonomy,'summary autonomy '+narrowWidth);
+   const dim=await page.evaluate(()=>({viewport:window.innerWidth,doc:document.documentElement.scrollWidth}));
+   assert(dim.doc<=dim.viewport,'Long input overflows page at '+narrowWidth);
+  }
   assert.equal(errors.length,0,errors.join('\n'));
   assert.equal(network.length,0,network.join('\n'));
  } finally {

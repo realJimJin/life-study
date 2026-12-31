@@ -18,16 +18,16 @@ Run the dependency-free state tests with Node:
 node tests/state.cjs
 ```
 
-The tests execute the actual page script with a lightweight DOM stub, reject passive HTML/CSS resource fixtures with a conservative standalone-source guard, and mock a failing browser assertion to verify cleanup. This mock does not launch Chromium. The GitHub Actions state-test job runs that command. A green state test does not establish browser layout or accessibility.
+The tests execute the actual page script with a lightweight DOM stub, reject passive HTML/CSS resource fixtures with a conservative standalone-source guard, and mock a failing browser assertion to verify cleanup. This mock does not launch Chromium. The GitHub Actions state-test job runs that command; a separate browser matrix checks the actual UI. A green state test does not establish browser layout or accessibility.
 
-For the existing optional browser smoke test, install Playwright in a disposable test environment using an approved version and have a compatible Chromium executable available. Run from the repository root:
+The pinned GitHub Actions browser matrix runs Chromium and Firefox at 390 and 1280 CSS pixels, and checks responsive bounds at 320, 390, 768 and 1280 pixels. Use a compatible Playwright install in a disposable test environment for local browser checks:
 
 ```sh
-NODE_PATH=/absolute/path/to/test-only/node_modules \
-  CHROMIUM_PATH=/absolute/path/to/chromium node tests/browser-smoke.cjs
+BROWSER=chromium VIEWPORT_WIDTH=390 node tests/browser-smoke.cjs
+BROWSER=firefox VIEWPORT_WIDTH=1280 node tests/browser-smoke.cjs
 ```
 
-Replace both paths with the installed locations. If Playwright is already resolvable locally, omit `NODE_PATH`. The test loads the page via file:// and blocks HTTP traffic. It currently launches Chromium with `--no-sandbox`; use an isolated, disposable runner for synthetic fixtures only, never a normal browsing profile or an environment with credentials. Do not disable browser protections for ordinary use. A missing browser or test dependency is a setup blocker, not a passing result.
+If Playwright is not locally resolvable, set `NODE_PATH` to its installed test-only node_modules; for Chromium, `CHROMIUM_PATH` may point to a compatible executable. The test loads file://, blocks HTTP at the context level, disables service workers and closes its browser even on failure. Do not use a normal browsing profile or an environment with credentials. A missing browser/test dependency is a blocked check, not a pass. See the pinned workflow for the exact CI setup.
 
 ## Pick a first task
 

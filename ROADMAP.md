@@ -4,13 +4,13 @@ This is a proposed, testable sequence, not a promise of completed features or re
 
 ## Current baseline
 
-The volunteer scenario in `dist/index.html` compares accepting all requests, offering one Saturday, and declining the recurring commitment. Users can explore imagined responses, rewind, edit assumptions and vary institutional capacity. Time and coverage follow explicit rules; relationship and autonomy outcomes are editable descriptions. The standalone page runs without a server or external requests. The state tests and optional browser smoke script are already included.
+The volunteer scenario in `dist/index.html` compares accepting all requests, offering one Saturday, and declining the recurring commitment. Users can explore imagined responses, rewind, edit assumptions and vary institutional capacity. Time and coverage follow explicit rules; relationship and autonomy outcomes are editable descriptions. The standalone page runs without a server or external requests. State checks and Chromium/Firefox browser smoke tests run in CI.
 
 ## Milestone 1 — Make the prototype easier to trust
 
 | Starter task | Deliverable and acceptance criteria |
 | --- | --- |
-| Browser smoke in CI | Add a separate, least-privilege job for the existing `tests/browser-smoke.cjs`. Pin the browser/test dependency versions and actions. Use only a disposable runner; resolve the current no-sandbox launch safely. All replay, response, context, custom-move and reset checks pass at 320/390/768/1280 pixels. Fail on page errors, outbound HTTP or page-wide overflow. No secrets or live-service dependencies. |
+| Extend browser smoke coverage | Maintain the pinned Playwright Chromium/Firefox matrix on isolated CI runners; add regressions for new layout and interaction defects. Check 320/390/768/1280 pixels; fail on page errors, outbound HTTP or page-wide overflow. No secrets or live-service dependencies. |
 | Scenario schema | Propose a versioned, documented schema for fictional scenario IDs, starting conditions, move IDs, response branches, context assumptions and outcomes. Add a validator and at least one valid and invalid fixture without changing current default behavior. Reject missing IDs, duplicate keys, invalid numeric ranges and invalid branch references. Preserve deterministic expected calculations and the one-file offline entry point. |
 | Accessibility | Audit the existing controls with keyboard only; add accessible names where needed, meaningful focus restoration and status updates without relying on color. Include manual test evidence at narrow widths and with enlarged text; add a regression for the reproduced defect. Do not claim full WCAG conformance from automated checks alone. |
 | Privacy and consent design | Document what the existing app does with state, what it never records, and the design constraints for any later research. Test that reset/refresh do not retain user text and that the default page emits no network traffic. Propose informed-consent and withdrawal flows using fictional examples only. No participant recruitment or actual collection. |

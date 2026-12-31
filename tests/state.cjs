@@ -30,6 +30,14 @@ const change=(id,value)=>{const el=doc.getElementById(id);el.value=String(value)
 const selectInstitution=v=>{const el=radios.find(x=>x.value===v);el.listeners.change({target:el})};
 const displayed=id=>doc.getElementById(id).textContent;
 assert.match(displayed('replay'),/4 requested Saturdays, 1 free/);
+change('requests',1);change('hours',1);
+assert.match(displayed('replay'),/1 Saturday of translation \(1 hour each\)/);
+assert.match(displayed('comparison'),/1 Saturday accepted/);
+assert.doesNotMatch(displayed('comparison'),/1 Saturdays accepted/);
+doc.getElementById('steps').children[3].onclick();
+assert.match(displayed('replay'),/accepts 1 request \(1 hour\)/);
+click('reset');
+assert.match(displayed('replay'),/4 requested Saturdays, 1 free/);
 doc.getElementById('steps').children[1].onclick();assert.equal(run('state.step'),1);assert(doc.getElementById('steps').children[1].focused);
 doc.getElementById('steps').children[0].onclick();assert(doc.getElementById('steps').children[0].focused);
 assert.match(displayed('comparison'), /8h[\s\S]*3 beyond availability[\s\S]*4 \/ 4/);

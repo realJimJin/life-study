@@ -1,32 +1,59 @@
 # Life Study
 
-A small, private-by-design prototype for rehearsing fictional decisions. Study a variation as you would study a chess game: fix a starting situation, explore one possible move and imagined response, then rewind and compare alternatives.
+**Study decisions the way you study chess variations.** Fix a fictional starting position, take a different action, replay what follows, and examine the trade-offs. Life Study is an open-source decision-rehearsal and simulation research sandbox, not a life coach or prediction of anyone's future.
 
-## Run locally
-Open `dist/index.html` in a modern browser. No build, installation, web service, credentials, network calls, or account is needed. Alternatively, serve the directory with `python3 -m http.server --bind 127.0.0.1 --directory dist 8000` and open `http://127.0.0.1:8000`.
+A volunteer with one free Saturday and four requests faces different choices if the organization introduces a funded interpreter or rotation. The goal is to study both individual decisions and the institutions that shape them. [The motivating essay](https://realjimjin.com/writing/i-want-to-watch-someone-better-than-me-play-my-life) · [Related work](https://realjimjin.com/work)
 
-## Scenario and model
-The fictional volunteer has one free Saturday per month, four requests and two hours per request by default. Three example moves accept all requests, accept one subject to availability, and decline the recurring commitment. Add your own move if helpful. Select an imagined supportive or resistant response, or change the response and assumptions for that branch. Change the community's institutional capacity (no backup, volunteer rotation, or paid interpreter).
+## Run the first study
 
-Coverage assumes each accepted Saturday covers one request. The rotation's example capacity is two requests; the paid interpreter's example capacity is all remaining requests. This is an assumption of funding and availability, not a finding. Time is the accepted count times hours; commitments beyond the user's stated availability are shown explicitly. Other coverage cannot exceed remaining demand. Relationship effects and autonomy are separately described rather than scored.
+```sh
+git clone https://github.com/realJimJin/life-study.git
+cd life-study
+# Until the playable branch is integrated:
+test -f dist/index.html || (git fetch origin pull/1/head && git switch --detach FETCH_HEAD)
+git rev-parse HEAD
+node tests/state.cjs
+```
 
-## Boundaries
-**No AI prediction. No forecasts or recommendations.** This is a static, fictional prototype, not a validated world model or a system that judges a person's worth or makes a decision for them. Responses and outcomes are editable assumptions, not a claim about how a person, demographic group, or community will behave. There is no probability or best-move ranking. The simulation does not know whether an actual person would react as shown.
+Open `dist/index.html` in your browser. No build, install, account or network connection is needed to use the standalone file. Choose a move, step through imagined responses, edit assumptions, rewind, and compare. Use fictional, non-identifying text only; edits stay in tab memory under normal browser operation. Refresh and Reset restore defaults; browser extensions and restoration settings are outside the app's control.
 
-No personal data is requested, collected, stored, transmitted or sent to an external API. Edits remain in tab memory. The app initializes the defaults on refresh and requests autocomplete be disabled on every editable field. Browser restoration settings or extensions are outside the app’s control. Use Reset scenario before leaving a shared device. Please use fictional, non-identifying content. No analytics or telemetry.
+The state suite checks 5,400 bounded rule cases. Pinned Chromium and Firefox CI smoke tests check real interactions, reset, keyboard focus and narrow layouts; see [contribution instructions](CONTRIBUTING.md).
 
-## Roadmap
-- Improve accessibility and keyboard-first interaction; expand fictional scenarios and replay tools.
-- Separate the model and renderer into independently tested modules.
-- If future research involves models or people, use explicit participant consent, minimize data, make assumptions inspectable and correctable, and compare outputs against independently observed outcomes with appropriately calibrated uncertainty. Never treat generative responses or synthetic populations as proof of what an individual will do.
-- Keep comparison plural: time, responsibility, relationships and autonomy may conflict. Never collapse them into an overall score.
+## Research architecture
 
-## Contributing
-Open an issue or draft PR describing a small, testable change. Preserve the fictional framing, local operation, and privacy defaults. Do not include personal histories, identifiable examples, or unlicensed material; provide fictional test fixtures. Verify start-to-finish interactions, all branches and mobile layout. Discuss any backend, data-collection or predictive feature before implementing it. See the repository's license for applicable terms.
+```text
+Fictional starting state + rules + keyed external events
+                         ↓
+              public observation → policy
+                         ↓
+          legal action → deterministic transition
+                         ↓
+          before/after replay → local evidence
+```
 
-License: GNU Affero General Public License v3.0 (AGPL-3.0-only). See [LICENSE](LICENSE).
+In the research experiments, the world governs consequences. Policies see no future events or hidden state; alternative trajectories share external events and recompute later legal actions from their own resulting state. Money, learning, obligations, energy and service remain separate dimensions. Local OpenTelemetry experiments inspect execution and provenance without raw prompts or personal stories. We are exploring Fei-Fei Li's World Labs approach to spatial world models as a possible visualization layer, not an authoritative social or physical simulator. Atlas is not connected to the default product.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution workflow and [ROADMAP.md](ROADMAP.md) for the initial milestones.
+## Research evidence
 
-## Tests
-Run `node tests/state.cjs` (no dependencies). It exercises the actual page JavaScript with a lightweight DOM stub, including exhaustive constrained model cases, a conservative standalone markup guard with deliberately injected passive HTML/CSS resources, and a mocked failed-assertion browser cleanup test. These checks do not establish actual browser network behavior or layout. For full browser integration and responsive layout, install Playwright and Chromium, then run `CHROMIUM_PATH=/path/to/chromium node tests/browser-smoke.cjs`. These optional tests do not affect the standalone app. The browser test blocks HTTP requests.
+The default branch began as a scaffold. These are separate research/review branches; don't assume they are integrated into the standalone app.
+
+| Study | Reproducible evidence |
+| --- | --- |
+| [#1 Decision board](https://github.com/realJimJin/life-study/pull/1) | Standalone fictional rehearsal; 5,400 cases and browser CI |
+| [#5 Trace runner](https://github.com/realJimJin/life-study/pull/5) | Six real local SDK spans for one fixture comparison |
+| [#7 Society kernel](https://github.com/realJimJin/life-study/pull/7) / [#12 benchmark](https://github.com/realJimJin/life-study/pull/12) | Persistent 30-day world; 24 schedules × 3 scripted policies |
+| [#14 Replay](https://github.com/realJimJin/life-study/pull/14) | Six decision forks, bounded fixture receipts, 34 local spans, 22 hosted dedicated tests |
+| [#15 Decision effects](https://github.com/realJimJin/life-study/pull/15) | Same-state legal counterfactuals; 25 hosted dedicated tests |
+
+Check out the linked branch separately; Node 22+. From its repository root:
+
+```sh
+# #7 (dependency-free)
+(cd experiments/society && npm test && npm run demo --silent)
+# #5 (with its ancestor modules)
+(cd experiments/unified-runner && npm ci --ignore-scripts --no-audit --no-fund && npm test && npm run demo)
+# #15 (with #14 ancestry)
+(cd experiments/spatial-replay && npm ci --ignore-scripts --no-audit --no-fund && npm test && node decision-fork.cjs && node policy-runner.cjs matching && node decision-effects.cjs matching)
+```
+
+All result values are synthetic. Fixture policies are not model inference; no empirical human-behavior or real-world causal claim. The standalone app has no telemetry. Real model/Atlas experiments and consenting human-data research need separate safeguards and evidence. Keep contributions fictional, reproducible, and independently reviewable. [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [License: AGPL-3.0-only](LICENSE).

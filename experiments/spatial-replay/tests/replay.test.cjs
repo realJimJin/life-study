@@ -9,6 +9,19 @@ for(const [mod,names] of [['node:http',['request','get']],['node:https',['reques
  const m=require(mod);for(const n of names)m[n]=deny;
 }
 require('node:net').Socket.prototype.connect=deny;
+// Fail on any attempted generated asset read/write, even if the caller catches it.
+const fs=require('node:fs'),path=require('node:path');
+const assets=path.resolve(__dirname,'../../atlas-mock/assets');
+let generatedAssetAttempts=0;
+for(const name of ['readFileSync','writeFileSync','mkdirSync']){
+ const original=fs[name];
+ fs[name]=function(file,...rest){
+  if(typeof file==='string'&&(path.resolve(file)===assets||path.resolve(file).startsWith(assets+path.sep))){
+   generatedAssetAttempts++;throw Error('generated asset access forbidden');
+  }
+  return original.call(this,file,...rest);
+ };
+}
 const {run,verifyEvidence,verifyLineage,canonical}=require('../replay.cjs');
 const {World,defaults,baseline}=require('../../society/engine.cjs');
 let rendered,plain;
@@ -30,6 +43,50 @@ test('actual local SDK, bounded one-camera mock, canonical replay and same symbo
  assert.equal(verifyLineage(rendered.evidence,rendered.spans),true);
  assert.equal(verifyLineage(plain.evidence,plain.spans),true);
  assert.equal(networkAttempts,0);
+ assert.equal(generatedAssetAttempts,0);
+});
+test('pinned evidence and lineage are verified in memory without generated assets',()=>{
+ assert.equal(rendered.evidence.digest,'0847a239ed929a4780edde5845db32b3a65af01c3b3801c207dab9ef3b49de17');
+ assert.equal(plain.evidence.digest,'c074de3482b898fb2932d33c91f0b1ca609d59418ad8260838a7aeb3cfa1ae41');
+ assert.equal(rendered.evidence.record.checkpointStateDigest,'8d4201b29a54680591d1ab3c048f4dacc8f25e0edd6f1e95835a5a7be181b2c0');
+ for(const x of [rendered,plain]){
+  assert.equal(verifyEvidence(JSON.stringify(x.evidence)),true);
+  assert.equal(verifyLineage(x.evidence,x.spans),true);
+ }
+ assert.equal(generatedAssetAttempts,0);
+});
+test('optional mock buffers must match pinned sizes and hashes; no fallback or reservation on failure',()=>{
+ const {render}=require('../../atlas-mock/render.cjs');
+ const {MockAtlasAdapter,makeFixtureQuote}=require('../../atlas-mock/adapter.cjs');
+ const {rgbPng,depthPng}=render();
+ const valid={rgbPng,depthPng};
+ const request={enabled:true,quote:makeFixtureQuote(700),approvedQuoteCredits:700,hardCeilingCredits:700,nowMs:0};
+ const good=new MockAtlasAdapter('pending_success',valid);
+ assert.equal(good.execute(request).status,'success');
+ assert.equal(good.stats().postCount,1);assert.equal(good.stats().pollCount,1);
+ let invoked=0;const trap=()=>{invoked++;throw Error('unexpected accessor')};
+ const corruptRgb=Buffer.from(rgbPng),corruptDepth=Buffer.from(depthPng);
+ corruptRgb[0]^=1;corruptDepth[0]^=1;
+ const extraProperty=Buffer.from(rgbPng);
+ Object.defineProperty(extraProperty,'length',{get:trap});
+ const fakeBuffer=Object.create(Buffer.prototype);
+ const shared=Buffer.from(new SharedArrayBuffer(rgbPng.length));rgbPng.copy(shared);
+ const accessor={get rgbPng(){return trap()},depthPng};
+ for(const buffers of [
+  null,{}, {...valid,extra:true},accessor,new Proxy(valid,{get:trap,ownKeys:trap,getPrototypeOf:trap}),
+  {...valid,rgbPng:Buffer.alloc(rgbPng.length-1)}, {...valid,depthPng:Buffer.alloc(depthPng.length+1)},
+  {...valid,rgbPng:corruptRgb}, {...valid,depthPng:corruptDepth},
+  {...valid,rgbPng:new Uint8Array(rgbPng)}, {...valid,rgbPng:fakeBuffer},
+  {...valid,rgbPng:new Proxy(rgbPng,{get:trap,getPrototypeOf:trap})},
+  {...valid,rgbPng:extraProperty}, {...valid,rgbPng:shared}
+ ]){
+  const mock=new MockAtlasAdapter('pending_success',buffers);
+  const result=mock.execute(request);
+  assert.equal(result.status,'bad_plan');
+  assert.equal(mock.stats().postCount,0);assert.equal(mock.stats().pollCount,0);
+  assert.equal(mock.snapshot().reservation,null);
+ }
+ assert.equal(invoked,0);assert.equal(generatedAssetAttempts,0);assert.equal(networkAttempts,0);
 });
 test('canonical replay rejects edited state/actions/camera/retention even with recomputed digest',()=>{
  const {createHash}=require('node:crypto');
@@ -96,4 +153,5 @@ test('separate runs reset local in-memory trace; replay evidence deterministic d
  assert.notEqual(root(plain).traceId,root(rendered).traceId);
  assert.equal(second.spans.length,32);
  assert.equal(networkAttempts,0);
+ assert.equal(generatedAssetAttempts,0);
 });

@@ -8,8 +8,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node ../atlas-mock/render.cjs && node --test tests/*.test.cjs",
-    "demo": "node ../atlas-mock/render.cjs && node replay.cjs"
+    "test": "node --test tests/*.test.cjs",
+    "demo": "node replay.cjs"
   },
   "dependencies": {
     "@opentelemetry/api": "1.9.1",

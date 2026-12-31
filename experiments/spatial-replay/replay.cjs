@@ -44,7 +44,7 @@ function spatialCheckpoint(){
  const r=render();
  check(digest(r.manifest)===digest(fixture));
  check(sha(r.rgbPng)===fixture.rgbSha256&&sha(r.depthPng)===fixture.depthSha256);
- const mock=new MockAtlasAdapter('pending_success');
+ const mock=new MockAtlasAdapter('pending_success',{rgbPng:r.rgbPng,depthPng:r.depthPng});
  const result=mock.execute({enabled:true,quote:makeFixtureQuote(700),approvedQuoteCredits:700,hardCeilingCredits:700,nowMs:0});
  const stats=mock.stats();
  check(result.status==='success'&&result.fixture===true&&result.realAtlasCalled===false&&result.chargedCredits===0&&stats.postCount===1&&stats.pollCount===1);

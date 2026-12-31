@@ -11,7 +11,7 @@ npm test
 npm run demo
 ```
 
-The scripts first generate ignored procedural PNG assets using the existing atlas-mock renderer. They do not call the live Atlas transport. Offline staging tests used the existing installed SDK via NODE_PATH, without an install or package fetch. There is no collector/export endpoint; the actual SDK creates local in-memory spans and flushes, resets, then shuts down for each run. The demo writes bounded JSON to stdout; it does not write an archive or send it elsewhere. No source artifact includes generated PNGs, node_modules or runtime evidence.
+The scripts regenerate the procedural PNG bytes in memory using the existing atlas-mock renderer. The adapter checks the exact sizes and hashes against the checked-in fixture manifest before reserving its mock operation. Neither `run`, `verifyEvidence`, nor `verifyLineage` needs pre-generated files. The legacy atlas-mock scripts still use generated files when no in-memory pair is provided. No live Atlas transport is called. Offline staging tests used the existing installed SDK via NODE_PATH, without an install or package fetch. There is no collector/export endpoint; the actual SDK creates local in-memory spans and flushes, resets, then shuts down for each run. The demo writes bounded JSON to stdout; it does not write an archive or send it elsewhere. No source artifact includes generated PNGs, node_modules or runtime evidence.
 
 ## What is linked and what is not
 

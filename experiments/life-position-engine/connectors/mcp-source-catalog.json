@@ -1,0 +1,143 @@
+{
+  "schema": "life-study-source-catalog-v1",
+  "purpose": "Build a reviewable position from facts the user authorizes, including constraints, resources, opportunities and preferences.",
+  "scope": "Connector capability inventory only; no new personal records read. Service tool availability does not imply account connectivity or app integration.",
+  "sources": [
+    {
+      "id": "time",
+      "priority": 1,
+      "candidate": "Google Calendar / Notion Calendar",
+      "facts": [
+        "protected commitments",
+        "known deadline windows",
+        "busy/free intervals"
+      ],
+      "minimalRead": "User-selected calendars, next 14 or 30 days, busy/free first; selected commitment details only if needed and separately approved.",
+      "cannotInfer": "Free time, energy, willingness, travel or unpublished commitments from empty slots.",
+      "freshness": "Refresh before planning and after schedule changes; user confirms usable time.",
+      "status": "Host capability exists; standalone application integration not implemented"
+    },
+    {
+      "id": "money",
+      "priority": 1,
+      "candidate": "Connected finance accounts",
+      "facts": [
+        "available cash excluding credit",
+        "known recurring expenses",
+        "minimum cash floor",
+        "known income and unpaid obligations"
+      ],
+      "minimalRead": "Account-level balance and aggregate recurring expenses over user-selected period; exclude transaction narratives, account numbers and unrelated accounts.",
+      "cannotInfer": "Guaranteed future payments, spendable credit, financial advice or exact cash runway without verified obligations.",
+      "freshness": "As-of balance; review recurring expenses monthly and before material changes.",
+      "status": "Connector tools available; actual reads and app adapter not authorized or tested"
+    },
+    {
+      "id": "opportunities",
+      "priority": 1,
+      "candidate": "Gmail + verified job/grant listings + project/CRM records",
+      "facts": [
+        "confirmed deadlines",
+        "offer status",
+        "actual compensation terms",
+        "time/location requirements",
+        "application status"
+      ],
+      "minimalRead": "Search a user-approved project or thread and date interval; only selected messages/fields; no bulk inbox ingest or external sends.",
+      "cannotInfer": "Offer likelihood, pay where absent, commitment from a preliminary discussion, or someone's intent.",
+      "freshness": "Refresh selected records on changes; distinguish lead/applied/offer/accepted.",
+      "status": "Connector tools available; app adapter not connected"
+    },
+    {
+      "id": "capability",
+      "priority": 2,
+      "candidate": "GitHub + selected Drive/Notion portfolio/course records",
+      "facts": [
+        "demonstrated work",
+        "completed projects",
+        "open obligations",
+        "documented skills",
+        "stated training plans"
+      ],
+      "minimalRead": "User-selected repositories/docs and recent relevant status; summarize evidence without copying credentials or proprietary content.",
+      "cannotInfer": "Skill level from stars, commits, title or credentials alone; proficiency should be confirmed or assessed.",
+      "freshness": "On selected project updates or explicit review.",
+      "status": "Connector tools available; app adapter not connected"
+    },
+    {
+      "id": "relationships",
+      "priority": 2,
+      "candidate": "User-selected communication threads and contact records",
+      "facts": [
+        "explicit invitations",
+        "confirmed commitments",
+        "accepted introductions",
+        "declined requests",
+        "contact channel restrictions"
+      ],
+      "minimalRead": "One named conversation at a time; prefer metadata and explicit commitments; no full contact graph or all message bodies.",
+      "cannotInfer": "Private intentions, willingness, ethnicity, attraction, friendship strength or future cooperation.",
+      "freshness": "Confirmed interactions only; expiration on tentative availability.",
+      "status": "Some communication connectors available; personal access not requested"
+    },
+    {
+      "id": "capacity",
+      "priority": 3,
+      "candidate": "Optional health source: Apple Health, InBody Partner API",
+      "facts": [
+        "user-selected sleep/activity summaries",
+        "self-reported available energy",
+        "explicitly selected body-composition trends, with units and measurement time",
+        "explicit health or accessibility constraints"
+      ],
+      "minimalRead": "Optional aggregate only with separate authorization. No diagnosis, clinical records or continuous surveillance by default.",
+      "cannotInfer": "Medical conditions, productivity, or safe training load from body composition/activity alone. Lean body mass is not skeletal muscle mass.",
+      "freshness": "Use timestamped aggregates; ask user to correct subjective capacity.",
+      "status": "Official InBody consumer Partner API exists; individual consent and provider approval required. No direct adapter credentials or real health reads. Apple Health may provide synced aggregates, not all InBody fields.",
+      "references": [
+        {
+          "title": "Official InBody Partner API overview",
+          "url": "https://inbody.com/kr/en/products/category/software/23"
+        },
+        {
+          "title": "Official InBody result sheet export guide",
+          "url": "https://lbwebfaq.inbodyusa.com/support/solutions/articles/69000822845-how-to-print-or-save-as-pdf"
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "priority": 1,
+      "candidate": "Conversational user review / user-chosen personal notes",
+      "facts": [
+        "what the user wants",
+        "hard boundaries",
+        "non-negotiable duties",
+        "goal priorities",
+        "identity context they choose to share",
+        "acceptable risk"
+      ],
+      "minimalRead": "Ask directly or use explicitly selected statement; never infer protected identity, beliefs, values or preferences from unrelated records.",
+      "cannotInfer": "What a person should value, hidden motives, or demographic constraints from name, race or location.",
+      "freshness": "Editable, explicit confirmation; reconcile contradictions.",
+      "status": "Conversation direct input; provenance-aware local intake prototype exists"
+    }
+  ],
+  "pipeline": [
+    "authorize narrow source scope",
+    "read minimal facts",
+    "normalize source and as-of timestamp",
+    "stage proposed facts with uncertainty and conflicts",
+    "user reviews or withdraws",
+    "compile compatible decision state or block with exact missing facts",
+    "simulate alternative legal actions with assumptions and outcome ranges",
+    "record actual decisions and validation with OpenTelemetry"
+  ],
+  "rules": [
+    "No external messages or purchases from simulation.",
+    "No raw personal records in a public or synthetic demo.",
+    "Missing facts remain unknown, never silently zero or defaults.",
+    "Different sources cannot silently override confirmed conflicts.",
+    "Real-world predictions are conditional and uncertain; simulation is not advice or permission to act."
+  ]
+}

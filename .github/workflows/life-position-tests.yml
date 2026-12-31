@@ -21,5 +21,6 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - run: node --test experiments/life-position-engine/*.test.mjs experiments/life-position-engine/position02/*.test.mjs experiments/outputs/life-position-guarded-policy/*.test.mjs
+      - run: node --test experiments/life-position-engine/*.test.mjs experiments/life-position-engine/position02/*.test.mjs experiments/life-position-engine/position-v2/*.test.mjs experiments/life-position-engine/spatial-world/*.test.mjs experiments/life-position-engine/connectors/*.test.mjs experiments/life-position-engine/intake/*.test.mjs experiments/outputs/life-position-guarded-policy/*.test.mjs
       - run: node experiments/outputs/life-position-guarded-replay-ui/verify-replay.mjs
+      - run: cd experiments/life-position-engine/spatial-world/geometry && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_navmesh_candidate

@@ -1,0 +1,36 @@
+name: Spatial replay tests
+on:
+  push:
+    branches:
+      - main
+      - 'prototype/**'
+    paths:
+      - 'experiments/spatial-replay/**'
+      - 'experiments/society/**'
+      - 'experiments/atlas-mock/**'
+      - '.github/workflows/spatial-replay-tests.yml'
+  pull_request:
+    paths:
+      - 'experiments/spatial-replay/**'
+      - 'experiments/society/**'
+      - 'experiments/atlas-mock/**'
+      - '.github/workflows/spatial-replay-tests.yml'
+permissions:
+  contents: read
+jobs:
+  spatial-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: experiments/spatial-replay
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: test -z "$(git status --porcelain --untracked-files=all)"

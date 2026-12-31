@@ -1,0 +1,41 @@
+name: State tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  state-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node tests/state.cjs
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+        width: [390, 1280]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/life-study-smoke" --no-save --package-lock=false --ignore-scripts --omit=optional playwright@1.58.2
+      - run: |
+          "$RUNNER_TEMP/life-study-smoke/node_modules/.bin/playwright" install --with-deps "$BROWSER"
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: |
+          export NODE_PATH="$RUNNER_TEMP/life-study-smoke/node_modules"
+          node tests/browser-smoke.cjs
+        env:
+          BROWSER: ${{ matrix.browser }}
+          VIEWPORT_WIDTH: ${{ matrix.width }}

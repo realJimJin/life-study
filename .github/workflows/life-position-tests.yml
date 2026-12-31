@@ -1,0 +1,25 @@
+name: Life position tests
+on:
+  push:
+    paths:
+      - "experiments/life-position-engine/**"
+      - "experiments/outputs/life-position-guarded-*/**"
+      - ".github/workflows/life-position-tests.yml"
+  pull_request:
+    paths:
+      - "experiments/life-position-engine/**"
+      - "experiments/outputs/life-position-guarded-*/**"
+      - ".github/workflows/life-position-tests.yml"
+permissions:
+  contents: read
+jobs:
+  deterministic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - run: node --test experiments/life-position-engine/*.test.mjs experiments/life-position-engine/position02/*.test.mjs experiments/outputs/life-position-guarded-policy/*.test.mjs
+      - run: node experiments/outputs/life-position-guarded-replay-ui/verify-replay.mjs

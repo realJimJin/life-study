@@ -1,0 +1,721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "life-position-guarded-recorded-replay-v1"
+        },
+        "fictional": {
+          "const": true
+        },
+        "mode": {
+          "const": "recorded_local_inference_replay_not_live"
+        },
+        "model": {
+          "const": "Qwen2.5-1.5B-Instruct Q4_K_M"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "privateEvidenceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "privateRecordDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "protocolSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "manifestSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "runnerSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "guardSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "engineSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "searchSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "weightsSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "binarySha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "privateEvidenceSha256",
+            "privateRecordDigest",
+            "protocolSha256",
+            "manifestSha256",
+            "runnerSha256",
+            "guardSha256",
+            "engineSha256",
+            "searchSha256",
+            "weightsSha256",
+            "binarySha256"
+          ],
+          "additionalProperties": false
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "cases": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "modelSuggestions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rawFeasible": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rawOptimal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "modelRetained": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "deterministicFallback": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "finalFeasible": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "finalOptimal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "replans": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "priorIllegal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "enumeratedLines": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sdkSpans": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "inferenceSpans": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "cases",
+            "modelSuggestions",
+            "rawFeasible",
+            "rawOptimal",
+            "modelRetained",
+            "deterministicFallback",
+            "finalFeasible",
+            "finalOptimal",
+            "replans",
+            "priorIllegal",
+            "enumeratedLines",
+            "sdkSpans",
+            "inferenceSpans"
+          ],
+          "additionalProperties": false
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^P[1-4]-(before|after)$"
+              },
+              "replans": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^P[1-4]-(before|after)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "changedAssumption": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Availability changed: week 0 unavailable",
+                      "Availability changed: weeks 0 and 8 unavailable",
+                      "Explicit reply changed to accept",
+                      "Explicit reply changed to push_back"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "position": {
+                "type": "object",
+                "properties": {
+                  "horizon": {
+                    "enum": [
+                      7,
+                      30,
+                      90
+                    ]
+                  },
+                  "response": {
+                    "enum": [
+                      "accept",
+                      "push_back",
+                      "no_reply"
+                    ]
+                  },
+                  "support": {
+                    "enum": [
+                      "none",
+                      "rotation",
+                      "funded"
+                    ]
+                  },
+                  "freeSaturdayHours": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "protectedHours": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "translationHours": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unavailableWeeks": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 12
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "horizon",
+                  "response",
+                  "support",
+                  "freeSaturdayHours",
+                  "protectedHours",
+                  "translationHours",
+                  "unavailableWeeks"
+                ],
+                "additionalProperties": false
+              },
+              "goals": {
+                "type": "object",
+                "properties": {
+                  "maxMissedPromises": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "maxPersonalHours": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minRemainingFreeHours": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minTotalCoverage": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false,
+                "minProperties": 1
+              },
+              "priority": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 7,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "personalCoverage",
+                    "totalCoverage",
+                    "remainingFreeHours",
+                    "personalHours",
+                    "missedPromises",
+                    "uncovered",
+                    "smallTasks"
+                  ]
+                }
+              },
+              "considered": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "feasibleCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "candidates": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^L[1-6]$"
+                    },
+                    "lineId": {
+                      "type": "string",
+                      "pattern": "^(accept|push_back|no_reply)/(none|rotation|funded)/[ABC](/[a-z_]+){1,13}$"
+                    },
+                    "initialMove": {
+                      "enum": [
+                        "A",
+                        "B",
+                        "C"
+                      ]
+                    },
+                    "actions": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 13,
+                      "items": {
+                        "enum": [
+                          "honor",
+                          "cannot_honor",
+                          "protect_time",
+                          "offer_this_saturday",
+                          "offer_small_task"
+                        ]
+                      }
+                    },
+                    "metrics": {
+                      "type": "object",
+                      "properties": {
+                        "totalCoverage": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "remainingFreeHours": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "personalHours": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "missedPromises": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "smallTasks": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "personalCoverage": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "organizationCoverage": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "uncovered": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "totalCoverage",
+                        "remainingFreeHours",
+                        "personalHours",
+                        "missedPromises",
+                        "smallTasks",
+                        "personalCoverage",
+                        "organizationCoverage",
+                        "uncovered"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "lineId",
+                    "initialMove",
+                    "actions",
+                    "metrics"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "suggestion": {
+                "type": "object",
+                "properties": {
+                  "choice": {
+                    "type": "string",
+                    "pattern": "^L[1-6]$"
+                  },
+                  "status": {
+                    "enum": [
+                      "validated"
+                    ]
+                  },
+                  "line": {
+                    "type": "object",
+                    "properties": {
+                      "lineId": {
+                        "type": "string",
+                        "pattern": "^(accept|push_back|no_reply)/(none|rotation|funded)/[ABC](/[a-z_]+){1,13}$"
+                      },
+                      "initialMove": {
+                        "enum": [
+                          "A",
+                          "B",
+                          "C"
+                        ]
+                      },
+                      "actions": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 13,
+                        "items": {
+                          "enum": [
+                            "honor",
+                            "cannot_honor",
+                            "protect_time",
+                            "offer_this_saturday",
+                            "offer_small_task"
+                          ]
+                        }
+                      },
+                      "metrics": {
+                        "type": "object",
+                        "properties": {
+                          "totalCoverage": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "remainingFreeHours": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "personalHours": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "missedPromises": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "smallTasks": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "personalCoverage": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "organizationCoverage": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "uncovered": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "totalCoverage",
+                          "remainingFreeHours",
+                          "personalHours",
+                          "missedPromises",
+                          "smallTasks",
+                          "personalCoverage",
+                          "organizationCoverage",
+                          "uncovered"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "lineId",
+                      "initialMove",
+                      "actions",
+                      "metrics"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "feasible": {
+                    "type": "boolean"
+                  },
+                  "optimal": {
+                    "type": "boolean"
+                  },
+                  "promptSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "responseSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "choice",
+                  "status",
+                  "line",
+                  "feasible",
+                  "optimal",
+                  "promptSha256",
+                  "responseSha256"
+                ],
+                "additionalProperties": false
+              },
+              "proposedPlan": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "actual_model",
+                      "deterministic_fallback"
+                    ]
+                  },
+                  "reason": {
+                    "enum": [
+                      "model_legal_and_feasible",
+                      "model_hard_goal_violation"
+                    ]
+                  },
+                  "line": {
+                    "type": "object",
+                    "properties": {
+                      "lineId": {
+                        "type": "string",
+                        "pattern": "^(accept|push_back|no_reply)/(none|rotation|funded)/[ABC](/[a-z_]+){1,13}$"
+                      },
+                      "initialMove": {
+                        "enum": [
+                          "A",
+                          "B",
+                          "C"
+                        ]
+                      },
+                      "actions": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 13,
+                        "items": {
+                          "enum": [
+                            "honor",
+                            "cannot_honor",
+                            "protect_time",
+                            "offer_this_saturday",
+                            "offer_small_task"
+                          ]
+                        }
+                      },
+                      "metrics": {
+                        "type": "object",
+                        "properties": {
+                          "totalCoverage": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "remainingFreeHours": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "personalHours": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "missedPromises": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "smallTasks": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "personalCoverage": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "organizationCoverage": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "uncovered": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "totalCoverage",
+                          "remainingFreeHours",
+                          "personalHours",
+                          "missedPromises",
+                          "smallTasks",
+                          "personalCoverage",
+                          "organizationCoverage",
+                          "uncovered"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "lineId",
+                      "initialMove",
+                      "actions",
+                      "metrics"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "feasible": {
+                    "type": "boolean"
+                  },
+                  "optimal": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "source",
+                  "reason",
+                  "line",
+                  "feasible",
+                  "optimal"
+                ],
+                "additionalProperties": false
+              },
+              "priorPlan": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "previousCase": {
+                        "type": "string",
+                        "pattern": "^P[1-4]-(before|after)$"
+                      },
+                      "previousLineId": {
+                        "type": "string",
+                        "pattern": "^(accept|push_back|no_reply)/(none|rotation|funded)/[ABC](/[a-z_]+){1,13}$"
+                      },
+                      "previousProposalInvalidated": {
+                        "const": true
+                      },
+                      "priorLineStillLegal": {
+                        "type": "boolean"
+                      },
+                      "priorLineStillFeasible": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "previousCase",
+                      "previousLineId",
+                      "previousProposalInvalidated",
+                      "priorLineStillLegal",
+                      "priorLineStillFeasible"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "spanCounts": {
+                "type": "object",
+                "properties": {
+                  "case": {
+                    "const": 1
+                  },
+                  "inference": {
+                    "const": 1
+                  }
+                },
+                "required": [
+                  "case",
+                  "inference"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "replans",
+              "changedAssumption",
+              "position",
+              "goals",
+              "priority",
+              "considered",
+              "feasibleCount",
+              "candidates",
+              "suggestion",
+              "proposedPlan",
+              "priorPlan",
+              "spanCounts"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "fictional",
+        "mode",
+        "model",
+        "provenance",
+        "counts",
+        "cases"
+      ],
+      "additionalProperties": false
+    },
+    "recordSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "record",
+    "recordSha256"
+  ],
+  "additionalProperties": false
+}

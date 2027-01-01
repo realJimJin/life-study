@@ -3,7 +3,13 @@ const exact=(x,keys)=>obj(x)&&Object.keys(x).length===keys.length&&keys.every(k=
 const integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const str=(v,max=160)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const enumOf=(...xs)=>v=>xs.includes(v);
-const arr=(v,max,f)=>Array.isArray(v)&&v.length<=max&&v.every(f);
+const dataDescriptor=d=>d&&d.enumerable&&has(d,'value');
+const arr=(v,max,f)=>{if(!Array.isArray(v)||v.length>max)return false;for(let i=0;i<v.length;i++){const d=Object.getOwnPropertyDescriptor(v,i);if(!dataDescriptor(d)||!f(d.value))return false}return true};
+// Snapshot only bounded plain data before validation. This avoids validating a
+// getter or non-enumerable entry which structuredClone would change or omit.
+function intakeSnapshot(input){let visited=0;const visit=(v,depth)=>{if(++visited>512||depth>8)fail('Invalid fact value');if(v===null||['string','number','boolean','undefined'].includes(typeof v))return v;
+ if(Array.isArray(v)){if(v.length>32||Reflect.ownKeys(v).length!==v.length+1)fail('Invalid fact value');const out=[];for(let i=0;i<v.length;i++){const d=Object.getOwnPropertyDescriptor(v,i);if(!dataDescriptor(d))fail('Invalid fact value');out.push(visit(d.value,depth+1))}return out}
+ if(!obj(v))fail('Invalid fact value');const keys=Reflect.ownKeys(v);if(keys.length>32)fail('Invalid fact value');return Object.fromEntries(keys.map(k=>{const d=Object.getOwnPropertyDescriptor(v,k);if(typeof k!=='string'||!dataDescriptor(d))fail('Invalid fact value');return[k,visit(d.value,depth+1)]}))};return visit(input,0)}
 const validIso=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
 const num=(a,b)=>v=>integer(v,a,b);
 const numericGoals={minCash:num(0,100000),minCashFloor:num(0,100000),maxUnpaid:num(0,100000),minPrototype:num(0,12),minSkill:num(0,90),minApplications:num(0,90),minFulfilled:num(0,90),maxMissed:num(0,90),minMeetings:num(0,90),minRestDays:num(0,90),maxTimeSpent:num(0,1080)};
@@ -15,7 +21,7 @@ function effective(state,field,scope){return state.records.findLast(r=>r.field==
 export function pendingProposals(state,scope='personal'){return Object.fromEntries(FIELD_NAMES.map(f=>[f,latest(state,f,scope)?.status==='proposed'?copy(latest(state,f,scope)):null]))}
 export function current(state,scope='personal'){if(!['personal','synthetic'].includes(scope))fail('Invalid scope');return Object.fromEntries(FIELD_NAMES.map(f=>[f,copy(effective(state,f,scope))]))}
 const inputKeys=['field','scope','status','value','source','observedAt','recordedAt','confidence'];
-export function record(state,input){if(!exact(input,inputKeys)||!has(fields,input.field)||!['personal','synthetic'].includes(input.scope)||!['unknown','proposed','confirmed'].includes(input.status)||!['user_entry','user_confirmation','assistant_proposal','local_import','synthetic_fixture'].includes(input.source)||!validIso(input.recordedAt)||!(input.observedAt===null||validIso(input.observedAt))||!['exact','estimate','unknown'].includes(input.confidence))fail('Invalid record');
+export function record(state,input){if(!exact(input,inputKeys))fail('Invalid record');input=intakeSnapshot(input);if(!has(fields,input.field)||!['personal','synthetic'].includes(input.scope)||!['unknown','proposed','confirmed'].includes(input.status)||!['user_entry','user_confirmation','assistant_proposal','local_import','synthetic_fixture'].includes(input.source)||!validIso(input.recordedAt)||!(input.observedAt===null||validIso(input.observedAt))||!['exact','estimate','unknown'].includes(input.confidence))fail('Invalid record');
  if(input.source==='synthetic_fixture'&&(input.scope!=='synthetic'||input.status!=='proposed'))fail('Synthetic fixture can only propose fictional facts');
  if(input.observedAt!==null&&input.observedAt>input.recordedAt)fail('Future observation');
  if(input.status==='confirmed'&&(!['user_entry','user_confirmation'].includes(input.source)||input.observedAt===null||input.confidence==='unknown'))fail('Explicit user confirmation required');

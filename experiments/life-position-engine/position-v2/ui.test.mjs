@@ -187,3 +187,66 @@ test('known commitments distinguish required time and confirmed promises from op
   check('fulfilled','fulfilled','fulfilled',0);end();assert.equal(text($('day')),'5');check('fulfilled','fulfilled','fulfilled',0);
   reset();check('pending','pending','pending',0);money(200,0);assert.equal(text($('hours')),'4h');assert.equal(text($('journal')),'');
 });
+
+test('explicit review launches a different fictional starting hand, with active-hand reset',async()=>{
+  reset();money(200,0);assert.equal(text($('hours')),'4h');
+  assert.match(text($('active-hand')),/original fictional example/i);
+  click($('moves'),'Work shift · $80 paid day 3');money(200,80);
+  $('review-one').click();money(200,80);assert.equal(text($('hours')),'0h');
+  assert.match(text($('active-hand')),/original fictional example/i);
+  const facts=$('hand-facts').querySelectorAll('li').map(text);
+  assert.equal(facts.length,10);
+  assert.ok(facts.includes('Opening available cash: $200'));
+  assert.ok(facts.includes('Planned hours: Day 1 1h · Day 2 1h · Day 3 0h · Day 4 3h · Day 5 6h · Day 6 4h · Day 7 2h'));
+  assert.ok(facts.some(x=>/school only on Day 4, 2h, confirmed.*community only on Day 4, 1h, confirmed.*practice only on Day 2, 1h, optional/.test(x)));
+  assert.ok(facts.some(x=>/shift1 Day 1, 4h, \$80 paid Day 3.*late Day 5, 4h, \$100 paid Day 10/.test(x)));
+  assert.ok(facts.includes('Fixed expenses: bill Day 7 $60'));
+  assert.ok(facts.includes('Starting prototype tasks: 0'));assert.ok(facts.includes('Starting skill units: 0'));assert.ok(facts.includes('Horizon: 7 days'));
+  assert.ok(facts.some(x=>/Maximum missed promises 0.*Minimum available cash \$200.*Minimum prototype tasks 1/.test(x)));
+  assert.ok(facts.some(x=>/Priority order: Maximum missed promises → Minimum available cash → Minimum prototype tasks/.test(x)));
+  $('cancel-hand').click();assert.equal($('launch-hand').disabled,true);money(200,80);
+  $('review-one').click();$('launch-hand').click();
+  assert.match(text($('active-hand')),/reviewed fictional hand \(10 facts\).*Day 1 planned 1h/i);
+  assert.match(text($('hand-review-status')),/All ten fictional facts reviewed/i);
+  assert.equal(text($('day')),'1');money(200,0);assert.equal(text($('hours')),'1h');assert.equal(text($('journal')),'');
+  assert.deepEqual(moveNames(),['End day','Rest (1h)']);
+  const low=$('lines').querySelectorAll('article');
+  assert.ok(low.length>0);for(const branch of low){
+    assert.match(text(branch),/close of day 7: \$140 available cash/i);
+    assert.doesNotMatch(text(branch.querySelector('h3')),/Work shift|Build prototype|Study/i);
+    assert.doesNotMatch(text(branch.querySelectorAll('.timeline-day')[0]),/Work shift|Build prototype|Study/i);
+  }
+  click($('moves'),'Rest (1h)');end();assert.equal(text($('day')),'2');
+  reset();money(200,0);assert.equal(text($('hours')),'1h');assert.deepEqual(moveNames(),['End day','Rest (1h)']);assert.equal(text($('journal')),'');
+  $('review-four').click();assert.equal(text($('hours')),'1h');
+  $('launch-hand').click();assert.match(text($('active-hand')),/reviewed fictional hand.*Day 1 planned 4h/i);
+  assert.deepEqual(moveNames(),['End day','Rest (1h)','Build prototype (3h)','Study (2h)','Work shift · $80 paid day 3']);
+  assert.match(text(card('Work shift')),/close of day 7: \$220 available cash/i);
+  click($('moves'),'Work shift · $80 paid day 3');money(200,80);reset();assert.equal(text($('hours')),'4h');money(200,0);assert.equal(text($('journal')),'');
+
+  // The actual review screen must fail closed even if its local fixture draft expires.
+  const RealDate=globalThis.Date;let instant=RealDate.parse('2026-12-31T10:00:00.000Z');
+  try{
+    globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[instant]))}static now(){return instant}};
+    click($('moves'),'Work shift · $80 paid day 3');money(200,80);
+    $('review-one').click();instant+=11*60*1000;$('launch-hand').click();
+    assert.match(text($('hand-review-status')),/Review incomplete, expired or incompatible.*Current position unchanged/i);
+    assert.match(text($('active-hand')),/reviewed fictional hand.*Day 1 planned 4h/i);
+    assert.equal(text($('hours')),'0h');money(200,80);assert.equal($('launch-hand').disabled,true);
+  }finally{globalThis.Date=RealDate;reset()}
+
+  const {prepareFictionalHand,requireReviewedHand}=await import('./hand-review.mjs');
+  const {createPositionEvidenceSession}=await import('../connectors/source-to-position.mjs');
+  let now='2026-12-31T10:00:00.000Z';const clock=()=>now;
+  const config={schemaVersion:2,fictional:true,horizon:7,openingCash:200,dayBudgets:[4,1,0,3,6,4,2].map((hours,i)=>({day:i+1,hours})),commitments:[],income:{kind:'none',offers:[]},expenses:[],startingPrototype:0,startingSkill:0};
+  const goals={minCash:200},priority=['minCash'];
+  const invalid=createPositionEvidenceSession({scenarioId:'fictional-incomplete',fictional:true,clock});
+  const grant=invalid.grant({source:'values',allowedKinds:['position_goals'],expiresAt:'2026-12-31T11:00:00.000Z'});
+  const proposal={factId:'goal',kind:'position_goals',value:goals,sourceRef:'test-fixture',observedAt:now,expiresAt:'2026-12-31T11:00:00.000Z',inputFactIds:[]};
+  assert.throws(()=>invalid.proposeUser(grant,{...proposal,value:{minCash:-1}}));
+  invalid.proposeUser(grant,proposal);assert.equal(invalid.pendingReviews().pending.length,1);
+  assert.throws(()=>requireReviewedHand(invalid.compile(),{}),/All ten reviewed fictional facts/);
+  assert.throws(()=>prepareFictionalHand({config,goals,priority,hours:2,clock}));
+  const expiring=prepareFictionalHand({config,goals,priority,hours:1,clock});
+  assert.equal(expiring.facts().length,10);now='2026-12-31T10:11:00.000Z';assert.throws(()=>expiring.confirm());
+});

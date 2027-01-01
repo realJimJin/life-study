@@ -139,3 +139,19 @@ test('conditional continuation lists every remaining day in chronological action
   for(const branch of $('lines').querySelectorAll('article'))assert.doesNotMatch(text(branch.querySelector('details')),/Work shift · \$80 paid day 3/);
   reset();assert.equal(text($('journal')),'');
 });
+
+
+test('known fixed expense is visible before a move and accounted for at its due day',()=>{
+  reset();money(200,0);
+  assert.match(text($('expenses')),/Day 7 · \$60 fixed expense — Upcoming/i);
+  assert.match(text($('unpaid-expenses')),/Unpaid expenses now: \$0/i);
+  assert.match(text(body),/Fixed expenses are applied at the start of their due day.*amount not covered.*stays unpaid/i);
+  for(let i=0;i<5;i++)end();
+  assert.equal(text($('day')),'6');money(200,0);
+  assert.match(text($('expenses')),/Day 7 · \$60 fixed expense — Upcoming/i);
+  end();assert.equal(text($('day')),'7');money(140,0);
+  assert.match(text($('expenses')),/Day 7 · \$60 fixed expense — Due date reached \(accounted for at start of day\)/i);
+  assert.match(text($('unpaid-expenses')),/Unpaid expenses now: \$0/i);
+  end();assert.equal(text($('day')),'Done');money(140,0);
+  reset();money(200,0);assert.match(text($('expenses')),/Day 7 · \$60 fixed expense — Upcoming/i);
+});

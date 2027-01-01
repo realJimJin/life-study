@@ -155,3 +155,35 @@ test('known fixed expense is visible before a move and accounted for at its due 
   end();assert.equal(text($('day')),'Done');money(140,0);
   reset();money(200,0);assert.match(text($('expenses')),/Day 7 · \$60 fixed expense — Upcoming/i);
 });
+
+
+test('known commitments distinguish required time and confirmed promises from optional activities',()=>{
+  const commitment=(name,day,hours,kind,result)=>{
+    const row=$('commitments')?.querySelectorAll('li').find(x=>text(x).startsWith(name+' —'));
+    assert.ok(row,'missing commitment '+name);
+    assert.equal(text(row),name+' — Only on Day '+day+' · '+hours+'h · '+kind+' · '+result);
+  };
+  const check=(school,community,practice,missed)=>{
+    commitment('School',4,2,'Confirmed promise',school);
+    commitment('Community',4,1,'Confirmed promise',community);
+    commitment('Practice',2,1,'Optional activity',practice);
+    assert.equal(text($('missed-promises')),'Confirmed promises missed so far: '+missed);
+  };
+  reset();money(200,0);assert.equal(text($('hours')),'4h');
+  check('pending','pending','pending',0);
+  assert.match(text(body),/Optional activities can be skipped without counting as missed promises/i);
+  assert.match(text(body),/On-day commitments can only be done on their scheduled day/i);
+  assert.ok(moveNames().every(name=>!/Keep .* promise|Optional practice/i.test(name)));
+  end();assert.equal(text($('day')),'2');assert.ok(moveNames().includes('Optional practice (1h)'));
+  end();assert.equal(text($('day')),'3');check('pending','pending','skipped',0);
+  end();assert.equal(text($('day')),'4');assert.equal(text($('hours')),'3h');
+  assert.ok(moveNames().includes('Keep school promise (2h)'));assert.ok(moveNames().includes('Keep community promise (1h)'));
+  end();assert.equal(text($('day')),'5');check('missed','missed','skipped',2);
+  reset();end();click($('moves'),'Optional practice (1h)');assert.equal(text($('hours')),'0h');
+  check('pending','pending','fulfilled',0);end();end();assert.equal(text($('day')),'4');
+  assert.equal(text($('hours')),'3h');click($('moves'),'Keep school promise (2h)');assert.equal(text($('hours')),'1h');
+  check('fulfilled','pending','fulfilled',0);assert.ok(moveNames().includes('Keep community promise (1h)'));
+  click($('moves'),'Keep community promise (1h)');assert.equal(text($('hours')),'0h');assert.deepEqual(moveNames(),['End day']);
+  check('fulfilled','fulfilled','fulfilled',0);end();assert.equal(text($('day')),'5');check('fulfilled','fulfilled','fulfilled',0);
+  reset();check('pending','pending','pending',0);money(200,0);assert.equal(text($('hours')),'4h');assert.equal(text($('journal')),'');
+});

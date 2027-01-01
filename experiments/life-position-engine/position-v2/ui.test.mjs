@@ -93,3 +93,49 @@ test('both documented local entry pages reach interactive Position V2 and keep v
   }
   for(const entry of [resolve(engine,'index.html'),resolve(engine,'position02/index.html')])assert.ok(reachable(entry).has(target),`interactive position unreachable from ${relative(experiments,entry)}`);
 });
+
+// Compare the displayed future with the actual engine's fictional example,
+// independently replaying the events we click rather than reading UI state.
+test('conditional continuation lists every remaining day in chronological action order',async()=>{
+  const {create,step,updateActual,plan}=await import('./engine.mjs');
+  const config={schemaVersion:2,fictional:true,horizon:7,openingCash:200,
+    dayBudgets:[4,1,0,3,6,4,2].map((hours,i)=>({day:i+1,hours})),
+    commitments:[{id:'school',dueDay:4,hours:2,availability:'on_day',status:'confirmed'},{id:'community',dueDay:4,hours:1,availability:'on_day',status:'confirmed'},{id:'practice',dueDay:2,hours:1,availability:'on_day',status:'optional'}],
+    income:{kind:'variable',offers:[{id:'shift1',day:1,hours:4,pay:80,payDay:3},{id:'late',day:5,hours:4,pay:100,payDay:10}]},
+    expenses:[{id:'bill',day:7,amount:60}],startingPrototype:0,startingSkill:0};
+  const labels={end_day:'End day',build:'Build prototype (3h)',study:'Study (2h)',rest:'Rest (1h)','work:shift1':'Work shift · $80 paid day 3','work:late':'Work shift · $100 paid day 10','fulfill:school':'Keep school promise (2h)','fulfill:community':'Keep community promise (1h)','fulfill:practice':'Optional practice (1h)'};
+  const check=state=>{
+    const planned=plan(state,{goals:{maxMissed:0,minCash:200,minPrototype:1},priority:['maxMissed','minCash','minPrototype'],days:8-state.day,width:24});
+    assert.ok(planned.complete);
+    assert.equal($('lines').querySelectorAll('article').length,planned.variations.length);
+    for(const variation of planned.variations){
+      const branch=card(labels[variation.actions[0]]),details=branch.querySelector('details');
+      assert.ok(details);assert.match(text(details),/conditional continuation/i);
+      assert.match(text(branch),/close of day 7/i);
+      assert.ok(text(branch).includes('$'+variation.metrics.cash+' available cash'));
+      assert.ok(text(branch).includes('$'+variation.metrics.receivable+' earned unpaid pay'));
+      assert.ok(text(branch).includes(variation.metrics.missed+' missed promises'));
+      assert.ok(text(branch).includes(variation.metrics.prototype+' prototype tasks'));
+      const days=details.querySelectorAll('.timeline-day');
+      const future=variation.journal.slice(state.journal.length);
+      assert.deepEqual(future.map(entry=>entry.action),variation.actions);
+      assert.ok(future.every(entry=>entry.kind==='action'));
+      assert.deepEqual(days.map(row=>text(row.querySelector('b'))),Array.from({length:8-state.day},(_,i)=>'Day '+(i+state.day)));
+      for(const [i,row] of days.entries()){
+        const expected=future.filter(entry=>entry.day===i+state.day&&entry.action!=='end_day').map(entry=>labels[entry.action]);
+        assert.ok(expected.every(Boolean),'known example activity');
+        assert.deepEqual(row.querySelectorAll('li').map(text),expected);
+        if(!expected.length)assert.match(text(row),/No further activities planned/i);
+      }
+      assert.doesNotMatch(text(details),/Revised total day capacity/i);
+    }
+    assert.match(text($('result')),/Bounded search, not a global optimum/i);
+  };
+  reset();let state=create(config);check(state);card('Work shift');card('Build prototype');
+  $('shock').click();state=updateActual(state,{id:'shock-1',day:1,type:'capacity',hours:1});assert.equal(text($('hours')),'1h');assert.deepEqual(moveNames(),['End day','Rest (1h)']);check(state);
+  reset();state=create(config);
+  click(card('Work shift'),'Play first move');state=step(state,'work:shift1');money(200,80);assert.equal(text($('hours')),'0h');check(state);
+  end();state=step(state,'end_day');check(state);
+  for(const branch of $('lines').querySelectorAll('article'))assert.doesNotMatch(text(branch.querySelector('details')),/Work shift · \$80 paid day 3/);
+  reset();assert.equal(text($('journal')),'');
+});

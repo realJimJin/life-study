@@ -191,6 +191,7 @@ test('known commitments distinguish required time and confirmed promises from op
 test('explicit review launches a different fictional starting hand, with active-hand reset',async()=>{
   reset();money(200,0);assert.equal(text($('hours')),'4h');
   assert.match(text($('active-hand')),/original fictional example/i);
+  assert.match(text($('comparison-status')),/Launch another reviewed fictional hand/i);assert.equal($('hand-comparison').querySelectorAll('article').length,0);
   click($('moves'),'Work shift · $80 paid day 3');money(200,80);
   $('review-one').click();money(200,80);assert.equal(text($('hours')),'0h');
   assert.match(text($('active-hand')),/original fictional example/i);
@@ -205,9 +206,13 @@ test('explicit review launches a different fictional starting hand, with active-
   assert.ok(facts.some(x=>/Maximum missed promises 0.*Minimum available cash \$200.*Minimum prototype tasks 1/.test(x)));
   assert.ok(facts.some(x=>/Priority order: Maximum missed promises → Minimum available cash → Minimum prototype tasks/.test(x)));
   $('cancel-hand').click();assert.equal($('launch-hand').disabled,true);money(200,80);
+  end();assert.equal(text($('day')),'2');assert.equal($('hand-comparison').querySelectorAll('article').length,0);
   $('review-one').click();$('launch-hand').click();
   assert.match(text($('active-hand')),/reviewed fictional hand \(10 facts\).*Day 1 planned 1h/i);
   assert.match(text($('hand-review-status')),/All ten fictional facts reviewed/i);
+  const [originalStart,reviewedStart]=$('hand-comparison').querySelectorAll('article');
+  assert.match(text(originalStart),/Previous starting hand.*Original fictional example.*Day 1 planned 4h.*End day.*Rest.*Build prototype.*Study.*Work shift.*First displayed conditional move: Work shift.*close of day 7: \$220 available cash/i);
+  assert.match(text(reviewedStart),/Active starting hand.*Reviewed fictional hand.*Day 1 planned 1h.*Initial legal moves: End day · Rest \(1h\).*First displayed conditional move: End day.*close of day 7: \$140 available cash/i);
   assert.equal(text($('day')),'1');money(200,0);assert.equal(text($('hours')),'1h');assert.equal(text($('journal')),'');
   assert.deepEqual(moveNames(),['End day','Rest (1h)']);
   const low=$('lines').querySelectorAll('article');
@@ -249,4 +254,38 @@ test('explicit review launches a different fictional starting hand, with active-
   assert.throws(()=>prepareFictionalHand({config,goals,priority,hours:2,clock}));
   const expiring=prepareFictionalHand({config,goals,priority,hours:1,clock});
   assert.equal(expiring.facts().length,10);now='2026-12-31T10:11:00.000Z';assert.throws(()=>expiring.confirm());
+});
+
+
+test('comparison keeps only starting positions and changes solely on successful hand launch',()=>{
+  const launch=hours=>{$(hours===1?'review-one':'review-four').click();$('launch-hand').click()};
+  const cards=()=>{const node=$('hand-comparison');assert.ok(node,'missing starting hand comparison');return node.querySelectorAll('article')};
+  const values=row=>['.comparison-source','.comparison-hours','.comparison-moves','.comparison-line','.comparison-outcome','.comparison-quality'].map(selector=>text(row.querySelector(selector)));
+  const check=(a,b)=>{
+    assert.equal(cards().length,2);const [previous,current]=cards();
+    assert.equal(text(previous.querySelector('h3')),'Previous starting hand');assert.equal(text(current.querySelector('h3')),'Active starting hand');
+    for(const [row,hours] of [[previous,a],[current,b]]){
+      const [source,day,moves,first,outcome,quality]=values(row);
+      assert.match(source,/Reviewed fictional hand/i);assert.equal(day,'Day 1 planned '+hours+'h');
+      assert.equal(moves,'Initial legal moves: '+(hours===4?'End day · Rest (1h) · Build prototype (3h) · Study (2h) · Work shift · $80 paid day 3':'End day · Rest (1h)'));
+      assert.equal(first,'First displayed conditional move: '+(hours===4?'Work shift · $80 paid day 3':'End day'));
+      assert.equal(outcome,'By the close of day 7: $'+(hours===4?220:140)+' available cash · $0 earned unpaid pay · 0 missed promises · 1 prototype tasks');
+      assert.match(quality,/Bounded search, not a global optimum/i);
+    }
+    assert.match(text($('comparison-status')),/starting positions, not current progress.*not a global optimum/i);
+  };
+  reset();launch(4);launch(1);check(4,1);const initial=text($('hand-comparison'));
+  $('review-four').click();assert.equal(text($('hand-comparison')),initial);
+  $('cancel-hand').click();assert.equal(text($('hand-comparison')),initial);
+  click($('moves'),'Rest (1h)');$('shock').click();end();assert.equal(text($('day')),'2');assert.equal(text($('hand-comparison')),initial);
+  reset();assert.equal(text($('hours')),'1h');check(4,1);assert.equal(text($('hand-comparison')),initial);
+  const RealDate=globalThis.Date;let instant=RealDate.parse('2026-12-31T10:00:00.000Z');
+  try{
+    globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[instant]))}static now(){return instant}};
+    $('review-four').click();instant+=11*60*1000;$('launch-hand').click();
+    assert.match(text($('hand-review-status')),/Review incomplete, expired or incompatible.*Current position unchanged/i);
+    assert.equal(text($('hand-comparison')),initial);assert.equal(text($('hours')),'1h');
+  }finally{globalThis.Date=RealDate}
+  launch(4);check(1,4);launch(4);check(4,4);assert.deepEqual(values(cards()[0]),values(cards()[1]));
+  reset();check(4,4);assert.equal(text($('hours')),'4h');assert.equal(text($('journal')),'');
 });
